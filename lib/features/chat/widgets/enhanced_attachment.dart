@@ -134,30 +134,27 @@ class _EnhancedAttachmentState extends ConsumerState<EnhancedAttachment> {
       if (api is! ApiService) return null;
 
       final content = await api.getFileContent(widget.attachmentId);
+      if (!mounted || !identical(ref.read(apiServiceProvider), api)) return null;
       final filename = (_fileInfo?['filename'] ?? _fileInfo?['name'] ?? 'file')
           .toString();
-      final dir = await getTemporaryDirectory();
-      final filePath = '${dir.path}/$filename';
+      final root = await getTemporaryDirectory();
+      final dir = await root.createTemp('conduit-attachment-');
+      final safeName = filename.replaceAll('\\', '/').split('/').last;
+      final filePath = '${dir.path}/${safeName.isEmpty || safeName == '.' || safeName == '..' ? 'file' : safeName}';
 
       final worker = ref.read(workerManagerProvider);
-      try {
-        if (_looksLikeBase64(content)) {
-          final bytes = await worker.schedule<String, Uint8List>(
-            _decodeAttachmentBase64,
-            content,
-            debugLabel: 'attachment_decode_bytes',
-          );
-          await File(filePath).writeAsBytes(bytes, flush: true);
-        } else {
-          await File(filePath).writeAsString(content, flush: true);
-        }
-      } catch (_) {
-        await File(filePath).writeAsString(content, flush: true);
-      }
+      final bytes = await worker.schedule<String, Uint8List>(
+        _decodeAttachmentBase64,
+        content,
+        debugLabel: 'attachment_decode_bytes',
+      );
+      await File(filePath).writeAsBytes(bytes, flush: true);
 
+      if (!mounted || !identical(ref.read(apiServiceProvider), api)) return null;
       _localFilePath = filePath;
       return _localFilePath;
     } catch (e) {
+      if (!mounted) return null;
       setState(() {
         _error = 'Failed to prepare file';
       });
@@ -167,9 +164,8 @@ class _EnhancedAttachmentState extends ConsumerState<EnhancedAttachment> {
 
   Future<void> _shareFile() async {
     final path = await _ensureLocalFile();
-    if (path == null) return;
-    final filename = (_fileInfo?['filename'] ?? _fileInfo?['name'] ?? 'file')
-        .toString();
+    if (path == null || !mounted) return;
+    final filename = File(path).uri.pathSegments.last;
     await SharePlus.instance.share(
       ShareParams(files: [XFile(path, name: filename)]),
     );
@@ -378,13 +374,7 @@ class _EnhancedAttachmentState extends ConsumerState<EnhancedAttachment> {
   }
 }
 
-bool _looksLikeBase64(String content) {
-  if (content.length <= 128) return false;
-  final sanitized = content.replaceAll('\n', '');
-  return RegExp(r'^[A-Za-z0-9+/=]+$').hasMatch(sanitized);
-}
-
 Uint8List _decodeAttachmentBase64(String raw) {
-  final sanitized = raw.replaceAll('\n', '');
-  return base64Decode(sanitized);
+  final encoded = raw.startsWith('data:') ? raw.split(',').last : raw;
+  return base64Decode(encoded);
 }
