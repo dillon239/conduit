@@ -1,7 +1,16 @@
 import 'package:conduit_core/models/folder_icons.dart';
 import 'package:test/test.dart';
+import 'package:conduit_core/utils/emoji_shortcodes.dart';
 
 void main() {
+  test('curated icon aliases are unique and recognized by Open WebUI', () {
+    final aliases = <String>{};
+    for (final option in folderIconOptions) {
+      expect(aliases.add(option.alias), isTrue, reason: option.alias);
+      expect(emojiForShortcode(option.alias), isNotNull, reason: option.alias);
+    }
+  });
+
   test('every saved icon Open WebUI can show has an emoji', () {
     // One of the app's own choices.
     expect(folderIconEmoji('rocket'), '🚀');
