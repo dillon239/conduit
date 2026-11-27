@@ -1,3 +1,6 @@
+import 'package:conduit_core/models/chat_message.dart';
+import 'package:conduit_core/services/structured_output.dart';
+
 // Utility functions for handling file data in chat messages.
 // Used by both user and assistant message widgets.
 
@@ -137,4 +140,27 @@ List<dynamic> chatFilesWithShown(
     for (final file in shown)
       if (!shownIds.contains(file['id'])) file,
   ];
+}
+
+/// File IDs from the active transcript, in first-seen order. Includes uploaded
+/// files, generated attachments, and files shown by display_file.
+List<String> conversationFileIds(Iterable<ChatMessage> messages) {
+  final ids = <String>{};
+  final valid = RegExp(r'^[A-Za-z0-9_-]+$');
+  void add(Object? value) {
+    if (value is String && valid.hasMatch(value)) ids.add(value);
+  }
+
+  for (final message in messages) {
+    for (final id in message.attachmentIds ?? const <String>[]) {
+      add(id);
+    }
+    for (final file in [
+      ...?message.files,
+      ...displayedChatFiles(message.output),
+    ]) {
+      add(file['id'] ?? file['file_id'] ?? chatFileShownId(file));
+    }
+  }
+  return ids.toList(growable: false);
 }
