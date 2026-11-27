@@ -1,6 +1,7 @@
 import 'package:checks/checks.dart';
 import 'package:conduit_core/features/chat/utils/file_utils.dart';
 import 'package:test/test.dart';
+import 'package:conduit_core/models/chat_message.dart';
 
 /// A file the model showed with Open WebUI's display_file tool.
 Map<String, dynamic> shown(String id) => <String, dynamic>{
@@ -11,6 +12,27 @@ Map<String, dynamic> shown(String id) => <String, dynamic>{
 };
 
 void main() {
+  test('chat files include attachments, id-only records and deduplicated URLs', () {
+    final now = DateTime.utc(2026);
+    final messages = [
+      ChatMessage(
+        id: 'm1', role: 'user', content: '', timestamp: now,
+        attachmentIds: ['upload1'],
+      ),
+      ChatMessage(
+        id: 'm2', role: 'assistant', content: '', timestamp: now,
+        files: [
+          {'id': 'zip1', 'name': 'bundle.zip'},
+          {'url': '/api/v1/files/upload1/content'},
+          {'url': '/api/v1/files/zip2/content'},
+          {'url': 'https://example.com/other.zip'},
+          {'id': '../unsafe'},
+        ],
+      ),
+    ];
+    check(conversationFileIds(messages)).deepEquals(['upload1', 'zip1', 'zip2']);
+  });
+
   group('chatFileShownId', () {
     test('reads the id from a bare id or an Open WebUI file path', () {
       check(chatFileShownId({'url': 'f1'})).equals('f1');
