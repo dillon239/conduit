@@ -108,6 +108,12 @@ import '../../../platform/android_assistant_handler.dart';
 import '../widgets/chat_backend_not_ready_notice.dart';
 import '../widgets/chat_branch_actions.dart';
 import '../widgets/chat_export_sheet.dart';
+import '../widgets/chat_files_sheet.dart';
+import 'package:conduit_core/features/chat/utils/file_utils.dart';
+import 'package:conduit_core/features/workspace/providers/workspace_capabilities_provider.dart';
+import 'package:conduit_core/navigation/routes.dart';
+import 'package:go_router/go_router.dart';
+import '../../settings/pages/workspace_page_ids.dart';
 import '../widgets/chat_comparison_widgets.dart';
 import '../widgets/model_selector_sheet.dart';
 import '../widgets/openwebui_chat_settings_sheet.dart';
@@ -5349,6 +5355,54 @@ class _ChatPageState extends ConsumerState<ChatPage> {
         onSelected: () async {
           if (!mounted) return;
           await showOpenWebUiChatSettings(context, ref);
+        },
+      );
+    }
+
+    // Shortcut to the existing server-side model editor, not a per-chat override.
+    final selectedModel = ref.watch(selectedModelProvider);
+    final account = ref.watch(primaryAccountProvider);
+    if (account.kind == PrimaryAccountKind.openWebUi &&
+        selectedModel != null &&
+        !isHermesModel(selectedModel) &&
+        !isLibreChatModel(selectedModel) &&
+        !isTerminalAgentModelId(selectedModel.id) &&
+        !selectedModel.id.startsWith(kDirectModelIdPrefix) &&
+        ref.watch(workspaceCapabilitiesProvider).asData?.value.models.manage == true) {
+      addItem(
+        label: AppLocalizations.of(context)!.openWebuiModelSettings,
+        icon: conduitAdaptivePopupMenuIcon(
+          iosSymbol: 'slider.horizontal.3',
+          materialIcon: Icons.tune,
+        ),
+        iosSymbol: 'slider.horizontal.3',
+        onSelected: () async {
+          if (!mounted || ref.read(primaryAccountProvider) != account) return;
+          await context.pushNamed<void>(
+            RouteNames.settingsPage,
+            pathParameters: {'id': workspaceModelPageId(selectedModel.id)},
+          );
+        },
+      );
+    }
+
+    final hasChatFiles = ref.watch(chatMessagesProvider.select(
+      (messages) => conversationFileIds(messages).isNotEmpty,
+    ));
+    if (account.kind == PrimaryAccountKind.openWebUi &&
+        !isNativeHermesConversation(activeConversation) &&
+        !isLibreChatConversation(activeConversation) &&
+        hasChatFiles) {
+      addItem(
+        label: AppLocalizations.of(context)!.files,
+        icon: conduitAdaptivePopupMenuIcon(
+          iosSymbol: 'folder',
+          materialIcon: Icons.folder_open,
+        ),
+        iosSymbol: 'folder',
+        onSelected: () async {
+          if (!mounted || ref.read(primaryAccountProvider) != account) return;
+          await showChatFilesSheet(context, ref, ref.read(chatMessagesProvider));
         },
       );
     }
