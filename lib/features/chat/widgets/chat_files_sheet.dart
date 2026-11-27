@@ -6,7 +6,7 @@ import 'package:conduit_core/models/chat_message.dart';
 import 'package:conduit_core/providers/app_providers.dart';
 import 'package:conduit_core/features/chat/utils/file_utils.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/widgets.dart';
 
 import 'enhanced_attachment.dart';
 
@@ -26,7 +26,8 @@ Future<void> showChatFilesSheet(
     builder: (context) => Consumer(
       builder: (context, ref, _) {
         final l10n = AppLocalizations.of(context)!;
-        final current = identical(ref.watch(apiServiceProvider), api) &&
+        final current =
+            identical(ref.watch(apiServiceProvider), api) &&
             ref.watch(currentUserProvider2)?.id == userId;
         return ConduitModalSheetSurface(
           child: SizedBox(
