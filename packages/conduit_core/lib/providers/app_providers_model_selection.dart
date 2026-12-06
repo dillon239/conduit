@@ -299,7 +299,11 @@ final modelTerminalAutoSelectionProvider = Provider<void>((ref) {
       return null;
     }
 
-    final terminalId = infoMeta['terminalId']?.toString().trim();
+    final terminalId = (infoMeta.containsKey('machineId')
+            ? infoMeta['machineId']
+            : infoMeta['terminalId'])
+        ?.toString()
+        .trim();
     if (terminalId == null || terminalId.isEmpty) {
       return null;
     }
@@ -371,8 +375,22 @@ final modelTerminalAutoSelectionProvider = Provider<void>((ref) {
     chosen = false;
     choice = null;
     lastApplied = ref.read(selectedTerminalIdProvider);
+    final outgoing = ref.read(activeConversationProvider);
     Future.microtask(() {
-      if (ref.mounted) applyTerminalSelection(ref.read(selectedModelProvider));
+      if (!ref.mounted ||
+          !identical(ref.read(chatPicksSessionProvider), next)) return;
+      final conversation = ref.read(activeConversationProvider);
+      final metadata = conversation?.metadata;
+      if (!identical(conversation, outgoing) &&
+          metadata != null &&
+          metadata.containsKey(kConversationMachineMetadataKey)) {
+        final raw = metadata[kConversationMachineMetadataKey];
+        chosen = true;
+        choice = raw is String && raw.isNotEmpty ? raw : null;
+        lastApplied = choice;
+        ref.read(selectedTerminalIdProvider.notifier).set(choice);
+      }
+      applyTerminalSelection(ref.read(selectedModelProvider));
     });
   });
 });

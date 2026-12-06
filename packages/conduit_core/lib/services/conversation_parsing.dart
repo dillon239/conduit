@@ -35,6 +35,21 @@ const _uuid = Uuid();
 Map<String, dynamic> _chatParams(Object? chatObject) =>
     openWebUiChatParamsFrom(chatObject is Map ? chatObject['params'] : null);
 
+const kConversationMachineMetadataKey = 'openwebui_machine_id';
+
+/// A present null is an explicit choice to use no machine.
+Map<String, dynamic> _chatMachineMetadata(Object? chatObject) {
+  if (chatObject is! Map) return const {};
+  final key = chatObject.containsKey('machine_id')
+      ? 'machine_id'
+      : 'terminal_id';
+  if (!chatObject.containsKey(key)) return const {};
+  final raw = chatObject[key];
+  if (raw != null && raw is! String) return const {};
+  final id = (raw as String?)?.trim();
+  return {kConversationMachineMetadataKey: id == '' ? null : id};
+}
+
 Map<String, dynamic> parseConversationSummary(Map<String, dynamic> chatData) {
   final id = (chatData['id'] ?? '').toString();
   final title = _stringOr(chatData['title'], 'Chat');
@@ -74,6 +89,7 @@ Map<String, dynamic> parseConversationSummary(Map<String, dynamic> chatData) {
     'messages': const <Map<String, dynamic>>[],
     'metadata': {
       ..._withoutLibreChatProvenance(_coerceJsonMap(chatData['metadata'])),
+      ..._chatMachineMetadata(chatObject),
       if (chatData['tasks'] is List) 'openwebui_tasks': chatData['tasks'],
     },
     'pinned': pinned,
@@ -219,6 +235,7 @@ Map<String, dynamic> parseFullConversation(Map<String, dynamic> chatData) {
     'messages': messages,
     'metadata': {
       ..._withoutLibreChatProvenance(_coerceJsonMap(chatData['metadata'])),
+      ..._chatMachineMetadata(chatObject),
       if (chatData['tasks'] is List) 'openwebui_tasks': chatData['tasks'],
       // The full saved `chat.models` list; `model` above projects only its
       // first entry. A multi-model chat keeps one id per slot, in order.

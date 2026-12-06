@@ -588,6 +588,7 @@ Future<void> durableSend(
         viaTether: isTetherModel(selectedModel),
         now: now,
         chatParams: draftChatParams,
+        machineId: terminalIdForCompletion,
         voice: voice,
       );
       final rows = ChatBlobMapper.blobToRows(
@@ -610,6 +611,7 @@ Future<void> durableSend(
         messages: durableOptimisticMessages,
         folderId: pendingFolderId,
         chatParams: draftChatParams,
+        metadata: {kConversationMachineMetadataKey: terminalIdForCompletion},
       );
       sendHandle._bindConversation(localConversation);
       // Two empty composers look alike, so the composer is still this one only
@@ -774,10 +776,12 @@ Map<String, dynamic> _buildDurableNewChatBlob({
   required bool viaTether,
   required int now,
   Map<String, dynamic> chatParams = const <String, dynamic>{},
+  String? machineId,
   ChatSendVoiceContext? voice,
 }) {
   return <String, dynamic>{
     'title': _titleFromText(text),
+    'machine_id': machineId,
     'models': <String>[modelId],
     if (chatParams.isNotEmpty) 'params': chatParams,
     'history': <String, dynamic>{

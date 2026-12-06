@@ -482,6 +482,7 @@ Future<List<ChatSendPlaceholderHandle>> durableCompareSend(
         models: models,
         now: now,
         chatParams: draftChatParams,
+        machineId: terminalIdForCompletion,
       );
       final rows = ChatBlobMapper.blobToRows(
         chatId: localId,
@@ -500,6 +501,7 @@ Future<List<ChatSendPlaceholderHandle>> durableCompareSend(
         messages: durableOptimisticMessages,
         folderId: pendingFolderId,
         chatParams: draftChatParams,
+        metadata: {kConversationMachineMetadataKey: terminalIdForCompletion},
       );
       for (final handle in handles) {
         handle._bindConversation(localConversation);
@@ -655,11 +657,13 @@ Map<String, dynamic> _buildDurableComparisonChatBlob({
   required List<Model> models,
   required int now,
   Map<String, dynamic> chatParams = const <String, dynamic>{},
+  String? machineId,
 }) {
   final assistantIds = [for (final slot in slots) slot.assistantMessageId];
   final modelIds = [for (final slot in slots) slot.model];
   return <String, dynamic>{
     'title': _titleFromText(text),
+    'machine_id': machineId,
     'models': modelIds,
     if (chatParams.isNotEmpty) 'params': chatParams,
     'history': <String, dynamic>{

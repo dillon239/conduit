@@ -1,0 +1,57 @@
+name: Doodle Nexus Android Alpha
+
+on:
+  push:
+    branches: [doodle/machine-compatibility]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: doodle-nexus-alpha-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      ORG_GRADLE_PROJECT_conduitPushVariant: foss
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Fetch build submodules
+        run: git submodule update --init --recursive --depth 1 third_party/katex third_party/mermaid
+      - name: Resolve dependencies
+        run: flutter pub get
+      - name: Generate package and app code
+        run: |
+          for dir in packages/* apps/*; do
+            if [ -f "$dir/pubspec.yaml" ] && grep -q '^  build_runner:' "$dir/pubspec.yaml"; then
+              (cd "$dir" && dart run build_runner build)
+            fi
+          done
+          dart run build_runner build
+          flutter gen-l10n
+      - name: Check machine compatibility
+        run: |
+          (cd packages/conduit_core && dart test test/features/terminal/services/terminal_service_test.dart test/services/conversation_parsing_test.dart)
+          flutter test test/core/providers/model_terminal_auto_selection_test.dart
+      - name: Build ARM64 debug APK
+        run: flutter build apk --debug --target-platform android-arm64
+      - name: Upload test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Doodle-Nexus-Alpha-ARM64
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error

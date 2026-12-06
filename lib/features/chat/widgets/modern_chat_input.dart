@@ -29,6 +29,8 @@ import 'package:conduit_core/features/chat/services/quick_pill_catalog.dart';
 import 'package:conduit_core/features/chat/providers/personal_valves_providers.dart';
 import 'package:conduit_core/features/integrations/providers/personal_connections_providers.dart';
 import 'package:conduit_core/features/terminal/providers/terminal_providers.dart';
+import 'package:conduit_core/features/terminal/models/terminal_models.dart';
+import '../../../shared/widgets/adaptive_selection_sheet.dart';
 
 import '../services/clipboard_attachment_service.dart';
 import '../services/file_attachment_service.dart';
@@ -1248,6 +1250,63 @@ class _ModernChatInputState extends ConsumerState<ModernChatInput>
         scope: 'chat/composer',
         error: error,
       );
+    } finally {
+      _nativeConnectionToggleBusy = false;
+    }
+  }
+
+  Future<void> _showMachineSelector() async {
+    if (_nativeConnectionToggleBusy) return;
+    final owner = _captureComposerOwner();
+    final connections = readComposerPersonalConnections(ref.read);
+    final servers = connections.terminals;
+    if (servers.isEmpty) return;
+    final l10n = AppLocalizations.of(context)!;
+    final selection = await showAdaptiveSelectionSheet<int>(
+      context: context,
+      builder: (sheetContext) => AdaptiveSelectionSheet(
+        title: l10n.terminalSelectServer,
+        itemCount: servers.length + 1,
+        itemBuilder: (_, index) {
+          final server = index == 0 ? null : servers[index - 1];
+          return AdaptiveSelectionTile(
+            title: server?.displayName ?? l10n.disabled,
+            subtitle: server?.subtitle,
+            selected: connections.selectedTerminalId == server?.selectionId,
+            onTap: () => Navigator.of(sheetContext).pop(index),
+          );
+        },
+      ),
+    );
+    if (!mounted ||
+        _isDeactivated ||
+        selection == null ||
+        ref.read(isChatStreamingProvider) ||
+        _nativeConnectionToggleBusy ||
+        !connections.owner.isCurrent(ref.read) ||
+        !chatMutationTokenStillActive(ref, owner.chat)) {
+      return;
+    }
+    final current = readComposerPersonalConnections(ref.read);
+    final chosenId = selection == 0 ? null : servers[selection - 1].selectionId;
+    if (current.selectedTerminalId == chosenId) return;
+    final matches = current.terminals.where(
+      (server) => server.selectionId == chosenId,
+    ).toList();
+    if (chosenId != null && matches.length != 1) return;
+    _nativeConnectionToggleBusy = true;
+    try {
+      await ref.read(terminalSelectionControllerProvider).select(
+        chosenId == null ? null : matches.single,
+      );
+    } catch (_) {
+      if (mounted) {
+        AdaptiveSnackBar.show(
+          context,
+          message: l10n.errorMessage,
+          type: AdaptiveSnackBarType.error,
+        );
+      }
     } finally {
       _nativeConnectionToggleBusy = false;
     }
@@ -4034,6 +4093,37 @@ class _ModernChatInputState extends ConsumerState<ModernChatInput>
     final Color placeholderBase = placeholderColor;
     final Color placeholderFocused = placeholderColor;
     final List<Widget> quickPills = <Widget>[];
+    if (!isHermesComposer &&
+        !isDirectComposer &&
+        !isLibreChatComposer &&
+        ref.watch(apiServiceProvider) != null) {
+      final machines =
+          ref.watch(terminalAvailableServersProvider).asData?.value ??
+          const <TerminalServerInfo>[];
+      final selectedId = ref.watch(selectedTerminalIdProvider);
+      if (machines.isNotEmpty || selectedId != null) {
+        final selected = machines.where(
+          (server) => server.selectionId == selectedId,
+        );
+        quickPills.add(
+          _buildPillButton(
+            key: const ValueKey('composer-machine-selector'),
+            icon: Platform.isIOS
+                ? CupertinoIcons.chevron_left_slash_chevron_right
+                : Icons.terminal_rounded,
+            label: selected.isEmpty ? l10n.terminal : selected.first.displayName,
+            isActive: selectedId != null,
+            dense: true,
+            onTap: widget.enabled &&
+                    !_isRecording &&
+                    !isGenerating &&
+                    machines.isNotEmpty
+                ? () => unawaited(_showMachineSelector())
+                : null,
+          ),
+        );
+      }
+    }
 
     // The chosen pills this composer can turn on, by core's rules (the
     // desktop's composer draws the same list).

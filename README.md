@@ -1,4 +1,6 @@
-<h1 align="center">Conduit</h1>
+<h1 align="center">Doodle Nexus</h1>
+
+Doodle Nexus is an unofficial, modified fork of [Conduit](https://github.com/cogwheel0/conduit). Original copyright notices and GPL-3.0 licensing are retained. Modified December 6, 2026. Upstream store links below refer to Conduit, not this fork.
 
 <p align="center">
   <img

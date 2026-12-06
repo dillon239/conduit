@@ -239,9 +239,10 @@ String parentTerminalPath(String value) {
 String _buildSystemTerminalProxyBaseUrl(
   String apiBaseUrl,
   String systemServerId,
+  String namespace,
 ) {
   final base = _trimTrailingSlashes(apiBaseUrl);
-  return '$base/api/v1/terminals/$systemServerId';
+  return '$base/api/v1/$namespace/${Uri.encodeComponent(systemServerId)}';
 }
 
 String _toWebSocketBaseUrl(String baseUrl) {
@@ -363,7 +364,7 @@ class TerminalService {
     return server.isSystem
         ? _requestSystem(
             server,
-            '/api/v1/terminals/${Uri.encodeComponent(server.systemServerId!)}/$path',
+            '${_systemProxyPath(server)}/$path',
             method: method,
             data: data,
             queryParameters: queryParameters,
@@ -379,6 +380,15 @@ class TerminalService {
             responseType: responseType,
             sessionScopeId: scope,
           );
+  }
+
+  String _systemProxyPath(TerminalServerInfo server) {
+    final segments = server.baseUrl.pathSegments;
+    final namespace = segments.length >= 2 &&
+            segments[segments.length - 2] == 'machines'
+        ? 'machines'
+        : 'terminals';
+    return '/api/v1/$namespace/${Uri.encodeComponent(server.systemServerId!)}';
   }
 
   String get _apiBaseUrl => _trimTrailingSlashes(api.baseUrl);
@@ -431,7 +441,15 @@ class TerminalService {
   }
 
   Future<List<TerminalServerInfo>> getSystemTerminalServers() async {
-    final response = await api.dio.get('/api/v1/terminals/');
+    var namespace = 'machines';
+    Response<dynamic> response;
+    try {
+      response = await api.dio.get('/api/v1/machines/');
+    } on DioException catch (error) {
+      if (error.response?.statusCode != 404) rethrow;
+      namespace = 'terminals';
+      response = await api.dio.get('/api/v1/terminals/');
+    }
     final data = response.data;
     if (data is! List) {
       return const <TerminalServerInfo>[];
@@ -455,7 +473,7 @@ class TerminalService {
           selectionId: systemId,
           systemServerId: systemId,
           baseUrl: Uri.parse(
-            _buildSystemTerminalProxyBaseUrl(_apiBaseUrl, systemId),
+            _buildSystemTerminalProxyBaseUrl(_apiBaseUrl, systemId, namespace),
           ),
           name: _stringValue(server['name']),
           raw: server,
@@ -506,7 +524,7 @@ class TerminalService {
       final response = server.isSystem
           ? await _requestSystem(
               server,
-              '/api/v1/terminals/${server.systemServerId}/api/config',
+              '${_systemProxyPath(server)}/api/config',
               sessionScopeId: sessionScopeId,
             )
           : await _requestDirect(
@@ -535,7 +553,7 @@ class TerminalService {
     final response = server.isSystem
         ? await _requestSystem(
             server,
-            '/api/v1/terminals/${server.systemServerId}/api/terminals',
+            '${_systemProxyPath(server)}/api/terminals',
             method: 'POST',
             sessionScopeId: sessionScopeId,
           )
@@ -565,7 +583,7 @@ class TerminalService {
     );
     if (server.isSystem) {
       return Uri.parse(
-        '$wsBase/api/v1/terminals/${server.systemServerId}/api/terminals/$sessionId',
+        '$wsBase${_systemProxyPath(server)}/api/terminals/$sessionId',
       );
     }
     return Uri.parse('$wsBase/api/terminals/$sessionId');
@@ -577,7 +595,7 @@ class TerminalService {
     if (server.isSystem) {
       return Uri.parse(
         '${_toWebSocketBaseUrl(_apiBaseUrl)}'
-        '/api/v1/terminals/${server.systemServerId}/events',
+        '${_systemProxyPath(server)}/events',
       );
     }
     final base = _toWebSocketBaseUrl(server.baseUrl.toString());
@@ -635,7 +653,7 @@ class TerminalService {
     final response = server.isSystem
         ? await _requestSystem(
             server,
-            '/api/v1/terminals/${server.systemServerId}/files/cwd',
+            '${_systemProxyPath(server)}/files/cwd',
             sessionScopeId: sessionScopeId,
           )
         : await _requestDirect(
@@ -657,7 +675,7 @@ class TerminalService {
     if (server.isSystem) {
       await _requestSystem(
         server,
-        '/api/v1/terminals/${server.systemServerId}/files/cwd',
+        '${_systemProxyPath(server)}/files/cwd',
         method: 'POST',
         data: body,
         sessionScopeId: sessionScopeId,
@@ -683,7 +701,7 @@ class TerminalService {
     final response = server.isSystem
         ? await _requestSystem(
             server,
-            '/api/v1/terminals/${server.systemServerId}/files/list',
+            '${_systemProxyPath(server)}/files/list',
             queryParameters: <String, dynamic>{
               'directory': normalizedDirectory,
             },
@@ -746,7 +764,7 @@ class TerminalService {
     final response = server.isSystem
         ? await _requestSystem(
             server,
-            '/api/v1/terminals/${server.systemServerId}/files/read',
+            '${_systemProxyPath(server)}/files/read',
             queryParameters: <String, dynamic>{'path': normalizedPath},
             responseType: ResponseType.bytes,
             sessionScopeId: sessionScopeId,
@@ -789,7 +807,7 @@ class TerminalService {
     final response = server.isSystem
         ? await _requestSystem(
             server,
-            '/api/v1/terminals/${server.systemServerId}/files/view',
+            '${_systemProxyPath(server)}/files/view',
             queryParameters: <String, dynamic>{'path': normalizedPath},
             responseType: ResponseType.bytes,
             sessionScopeId: sessionScopeId,
@@ -858,7 +876,7 @@ class TerminalService {
     if (server.isSystem) {
       await _requestSystem(
         server,
-        '/api/v1/terminals/${server.systemServerId}/files/upload',
+        '${_systemProxyPath(server)}/files/upload',
         method: 'POST',
         queryParameters: <String, dynamic>{'directory': normalizedDirectory},
         data: formData,
@@ -886,7 +904,7 @@ class TerminalService {
     if (server.isSystem) {
       await _requestSystem(
         server,
-        '/api/v1/terminals/${server.systemServerId}/files/mkdir',
+        '${_systemProxyPath(server)}/files/mkdir',
         method: 'POST',
         data: body,
         sessionScopeId: sessionScopeId,
@@ -912,7 +930,7 @@ class TerminalService {
     if (server.isSystem) {
       await _requestSystem(
         server,
-        '/api/v1/terminals/${server.systemServerId}/files/delete',
+        '${_systemProxyPath(server)}/files/delete',
         method: 'DELETE',
         queryParameters: <String, dynamic>{'path': normalizedPath},
         sessionScopeId: sessionScopeId,
@@ -942,7 +960,7 @@ class TerminalService {
     if (server.isSystem) {
       await _requestSystem(
         server,
-        '/api/v1/terminals/${server.systemServerId}/files/move',
+        '${_systemProxyPath(server)}/files/move',
         method: 'POST',
         data: body,
         sessionScopeId: sessionScopeId,
@@ -966,7 +984,7 @@ class TerminalService {
     final response = server.isSystem
         ? await _requestSystem(
             server,
-            '/api/v1/terminals/${server.systemServerId}/ports',
+            '${_systemProxyPath(server)}/ports',
             sessionScopeId: sessionScopeId,
           )
         : await _requestDirect(
@@ -992,7 +1010,7 @@ class TerminalService {
     final response = server.isSystem
         ? await _requestSystem(
             server,
-            '/api/v1/terminals/${server.systemServerId}/browser/sessions',
+            '${_systemProxyPath(server)}/browser/sessions',
             method: 'POST',
             data: body,
             sessionScopeId: sessionScopeId,
@@ -1031,7 +1049,7 @@ class TerminalService {
     if (server.isSystem) {
       await _requestSystem(
         server,
-        '/api/v1/terminals/${server.systemServerId}/$path',
+        '${_systemProxyPath(server)}/$path',
         method: 'DELETE',
         sessionScopeId: sessionScopeId,
       );

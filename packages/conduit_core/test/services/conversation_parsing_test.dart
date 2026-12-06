@@ -175,6 +175,24 @@ void main() {
   });
 
   group('parseFullConversation', () {
+    test('preserves modern machine choice, legacy choice and explicit off', () {
+      for (final entry in <(Map<String, dynamic>, String?)>[
+        ({'machine_id': 'new-box', 'terminal_id': 'old-box'}, 'new-box'),
+        ({'terminal_id': 'old-box'}, 'old-box'),
+        ({'machine_id': null, 'terminal_id': 'old-box'}, null),
+      ]) {
+        final parsed = parseFullConversation({'id': 'chat', 'chat': entry.$1});
+        final metadata = parsed['metadata'] as Map;
+        expect(metadata.containsKey(kConversationMachineMetadataKey), isTrue);
+        expect(metadata[kConversationMachineMetadataKey], entry.$2);
+      }
+      final parsed = parseFullConversation({'id': 'chat', 'chat': {}});
+      expect(
+        (parsed['metadata'] as Map).containsKey(kConversationMachineMetadataKey),
+        isFalse,
+      );
+    });
+
     group('parses read state', () {
       test('from snake_case last_read_at', () {
         final result = parseFullConversation({
