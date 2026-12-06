@@ -319,7 +319,7 @@ String buildSystemTerminalProxyBaseUrlForTest(
   String apiBaseUrl,
   String systemServerId,
 ) {
-  return _buildSystemTerminalProxyBaseUrl(apiBaseUrl, systemServerId);
+  return _buildSystemTerminalProxyBaseUrl(apiBaseUrl, systemServerId, 'terminals');
 }
 
 @visibleForTesting
