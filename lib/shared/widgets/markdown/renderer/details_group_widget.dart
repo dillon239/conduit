@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:conduit/l10n/app_localizations.dart';
+import 'package:conduit/shared/widgets/platform_ui/platform_ui.dart';
 
 import '../../../theme/theme_extensions.dart';
 import '../../assistant_detail_header.dart';
@@ -51,7 +52,9 @@ class MarkdownDetailsGroup extends StatefulWidget {
 }
 
 class _MarkdownDetailsGroupState extends State<MarkdownDetailsGroup> {
+  static const _pageSize = 24;
   var _isExpanded = false;
+  int? _selectedPage;
   String? _restoredStateId;
 
   @override
@@ -65,6 +68,7 @@ class _MarkdownDetailsGroupState extends State<MarkdownDetailsGroup> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.stateId != widget.stateId) {
       _restoredStateId = null;
+      _selectedPage = null;
       _restoreExpansionStateIfNeeded();
     }
   }
@@ -127,6 +131,13 @@ class _MarkdownDetailsGroupState extends State<MarkdownDetailsGroup> {
   @override
   Widget build(BuildContext context) {
     final theme = context.conduitTheme;
+    final l10n = AppLocalizations.of(context)!;
+    final pageCount = widget.items.isEmpty
+        ? 1
+        : (widget.items.length - 1) ~/ _pageSize + 1;
+    final last = pageCount - 1;
+    final page = (_selectedPage ?? last).clamp(0, last).toInt();
+    final visibleItems = widget.items.skip(page * _pageSize).take(_pageSize);
 
     return Padding(
       padding: const EdgeInsets.only(bottom: Spacing.xs),
@@ -150,6 +161,40 @@ class _MarkdownDetailsGroupState extends State<MarkdownDetailsGroup> {
               isExpanded: _isExpanded,
             ),
           ),
+          if (pageCount > 1)
+            Wrap(
+              spacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                AdaptiveButton(
+                  label: l10n.largeResponseFirstPage,
+                  enabled: page > 0,
+                  onPressed: () => setState(() => _selectedPage = 0),
+                  size: AdaptiveButtonSize.small,
+                ),
+                AdaptiveButton(
+                  label: l10n.previousLabel,
+                  enabled: page > 0,
+                  onPressed: () => setState(() => _selectedPage = page - 1),
+                  size: AdaptiveButtonSize.small,
+                ),
+                Text('${page + 1} / $pageCount'),
+                AdaptiveButton(
+                  label: l10n.nextLabel,
+                  enabled: page < last,
+                  onPressed: () => setState(
+                    () => _selectedPage = page + 1 == last ? null : page + 1,
+                  ),
+                  size: AdaptiveButtonSize.small,
+                ),
+                AdaptiveButton(
+                  label: l10n.largeResponseLatestPage,
+                  enabled: _selectedPage != null && page < last,
+                  onPressed: () => setState(() => _selectedPage = null),
+                  size: AdaptiveButtonSize.small,
+                ),
+              ],
+            ),
           if (_isExpanded)
             Padding(
               padding: const EdgeInsets.only(top: Spacing.xs, left: Spacing.sm),
@@ -164,8 +209,9 @@ class _MarkdownDetailsGroupState extends State<MarkdownDetailsGroup> {
                 child: Padding(
                   padding: const EdgeInsets.only(left: Spacing.sm),
                   child: Column(
+                    key: ValueKey('details-page-$page'),
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: widget.items
+                    children: visibleItems
                         .map(
                           (item) => MarkdownDetailsGroupRenderScope(
                             mode: MarkdownDetailsGroupRenderMode.details,
@@ -180,8 +226,9 @@ class _MarkdownDetailsGroupState extends State<MarkdownDetailsGroup> {
           MarkdownDetailsGroupRenderScope(
             mode: MarkdownDetailsGroupRenderMode.previewsOnly,
             child: Column(
+              key: ValueKey('previews-page-$page'),
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: widget.items
+              children: visibleItems
                   .map((item) => Builder(builder: item.childBuilder))
                   .toList(growable: false),
             ),

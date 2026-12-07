@@ -3,6 +3,7 @@ import 'package:conduit/l10n/app_localizations.dart';
 import 'package:conduit/l10n/conduit_localizations.dart';
 import 'package:conduit/shared/theme/app_theme.dart';
 import 'package:conduit/shared/theme/tweakcn_themes.dart';
+import 'package:conduit/shared/widgets/markdown/renderer/details_group_widget.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -30,6 +31,41 @@ void main() {
     expect(largeResponsePage(content, 1), '😀tail');
     expect(largeResponsePageCount(''), 1);
     expect(largeResponsePage('', 0), '');
+  });
+
+  testWidgets('large tool groups mount only the selected page', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light(TweakcnThemes.t3Chat),
+        localizationsDelegates: conduitLocalizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: MarkdownDetailsGroup(
+              items: List.generate(
+                700,
+                (i) => MarkdownDetailsGroupItem(
+                  type: 'tool_calls',
+                  name: 'lookup',
+                  childBuilder: (_) => Text('tool-$i'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('tool-699'), findsOneWidget);
+    expect(find.text('tool-0'), findsNothing);
+    await tester.tap(find.text('First'));
+    await tester.pump();
+    expect(find.text('tool-0'), findsOneWidget);
+    expect(find.text('tool-24'), findsNothing);
+    expect(find.text('tool-699'), findsNothing);
+    await tester.tap(find.text('Latest'));
+    await tester.pump();
+    expect(find.text('tool-699'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('pages stay bounded, streaming refreshes are coalesced',
