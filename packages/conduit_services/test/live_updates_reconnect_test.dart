@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:conduit_core/models/socket_transport_availability.dart';
 import 'package:conduit_core/providers/app_providers.dart'
     show
+        activeChatIdsProvider,
         socketServiceManagerProvider,
         socketServiceProvider,
         socketTransportOptionsProvider;
@@ -107,12 +108,13 @@ void main() {
   }
 
   /// Reports the network [online] or not, as the window does, and completes
-  /// once the core reads it so.
+  /// once the core reads it so, which its own probes of the server may have
+  /// made it already.
   Future<void> reportNetwork({required bool online}) {
     final read = Completer<void>();
     final watch = runtime.container.listen<bool>(isOnlineProvider, (_, next) {
       if (next == online && !read.isCompleted) read.complete();
-    });
+    }, fireImmediately: true);
     runtime.reportNetwork(online: online);
     return read.future.whenComplete(watch.close);
   }
@@ -129,6 +131,35 @@ void main() {
     });
     return failed.future;
   }
+
+  test('a chat a send marked answering stops once the server says its last '
+      'task ended, after the answer\'s own stream is gone', () async {
+    await liveUpdates(connected: true);
+    final active = runtime.container.read(activeChatIdsProvider.notifier);
+    // As a send marks its chat, before the server says anything.
+    active.setActive('chat-a');
+    // Open WebUI ends a chat's last task after its answer is done, and only
+    // then says so. A second chat's word, heard after it, means the first's
+    // was heard by everything listening.
+    final heard = Completer<void>();
+    final listening = runtime.container
+        .read(socketServiceProvider)!
+        .addChatEventHandler(
+          requireFocus: false,
+          handler: (event, _) {
+            if (event['chat_id'] == 'chat-b' && !heard.isCompleted) {
+              heard.complete();
+            }
+          },
+        );
+    addTearDown(listening.dispose);
+    owui.chats
+      ..chatActive('chat-a', active: false)
+      ..chatActive('chat-b', active: false);
+    await heard.future;
+
+    expect(runtime.container.read(activeChatIdsProvider), isEmpty);
+  });
 
   test('a websocket-only server is never asked for a polling handshake: '
       'not while the way to it drops connections, nor once the network is '
@@ -154,12 +185,14 @@ void main() {
 
     await reportNetwork(online: false);
     chats.startServer();
-    final back = chats.nextSocketHandshakes(1);
+    // Whichever comes first brings the socket back: the report, or a probe
+    // of the server that finds it.
     await reportNetwork(online: true);
-    expect(await back, ['websocket']);
 
     await liveUpdates(connected: true);
-    expect((await retry).connected, isTrue);
+    // Its answer depends on its own wait of the wall clock, so only its end
+    // is awaited.
+    await retry;
     expect(chats.socketHandshakes, isNot(contains('polling')));
   });
 

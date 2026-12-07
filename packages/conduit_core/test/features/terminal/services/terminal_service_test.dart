@@ -9,55 +9,6 @@ import 'package:conduit_core/services/worker_manager.dart';
 import 'package:test/test.dart';
 
 void main() {
-  for (final legacy in [false, true]) {
-    test('discovers and uses the ${legacy ? 'legacy terminal' : 'machine'} API', () async {
-      final http = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
-      addTearDown(() => http.close(force: true));
-      final paths = <String>[];
-      final namespace = legacy ? 'terminals' : 'machines';
-      http.listen((request) async {
-        final path = request.uri.path;
-        paths.add(path);
-        final listing = path == '/api/v1/$namespace/';
-        final session = path == '/api/v1/$namespace/box/api/terminals';
-        request.response
-          ..statusCode = listing || session ? HttpStatus.ok : HttpStatus.notFound
-          ..headers.contentType = ContentType.json
-          ..write(jsonEncode(listing
-              ? [{'id': 'box', 'name': 'Test machine'}]
-              : session ? {'id': 'session-1'} : {'detail': 'Not found'}));
-        await request.response.close();
-      });
-      final service = TerminalService(ApiService(
-        serverConfig: ServerConfig(
-          id: 'owui',
-          name: 'Synthetic',
-          url: 'http://127.0.0.1:${http.port}',
-        ),
-        authToken: 'synthetic-token',
-        workerManager: WorkerManager(),
-      ));
-      final servers = await service.getSystemTerminalServers();
-      final server = servers.single;
-      expect(server.selectionId, 'box');
-      expect(server.displayName, 'Test machine');
-      expect(server.baseUrl.path, '/api/v1/$namespace/box');
-      expect(
-        (await service.createSession(server, sessionScopeId: 'saved-chat')).sessionId,
-        'session-1',
-      );
-      expect(service.buildWebSocketUri(server, 'session-1').path,
-          '/api/v1/$namespace/box/api/terminals/session-1');
-      expect(service.buildEventsWebSocketUri(server).path,
-          '/api/v1/$namespace/box/events');
-      expect(paths, [
-        '/api/v1/machines/',
-        if (legacy) '/api/v1/terminals/',
-        '/api/v1/$namespace/box/api/terminals',
-      ]);
-    });
-  }
-
   test("the server's terminal opens outside a chat and inside one", () async {
     // As Open WebUI 0.13.4's terminal proxy does: an id without a
     // `local:`, `temporary:` or `channel:` prefix names a saved chat, and
@@ -109,6 +60,65 @@ void main() {
     expect(chat.sessionId, 'session-1');
     expect(sent.last, 'saved-chat');
   });
+
+  // Open WebUI 0.13.5 serves them at `/api/v1/machines`, an older one at
+  // `/api/v1/terminals`. A route a server lacks answers with its web client's
+  // page.
+  for (final (version, root) in [
+    ('0.13.5', '/api/v1/machines'),
+    ('0.13.4', '/api/v1/terminals'),
+    (null, '/api/v1/terminals'),
+  ]) {
+    test("the server's own terminals are reached at $root on "
+        '${version ?? 'a server whose version cannot be told'}', () async {
+      final http = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(() => http.close(force: true));
+      final paths = <String>[];
+      http.listen((request) async {
+        final path = request.uri.path;
+        paths.add(path);
+        final Object? body = switch (path) {
+          '/api/config' => {'version': ?version},
+          _ when path == '$root/' => [
+            {'id': 'box', 'name': 'Box'},
+          ],
+          _ when path == '$root/box/api/terminals' => {'id': 'session-1'},
+          _ => null,
+        };
+        request.response
+          ..headers.contentType = body == null
+              ? ContentType.html
+              : ContentType.json
+          ..write(body == null ? '<!doctype html>' : jsonEncode(body));
+        await request.response.close();
+      });
+      final service = TerminalService(
+        ApiService(
+          serverConfig: ServerConfig(
+            id: 'owui',
+            name: 'Synthetic',
+            url: 'http://127.0.0.1:${http.port}',
+          ),
+          authToken: 'synthetic-token',
+          workerManager: WorkerManager(),
+        ),
+      );
+
+      final box = (await service.getSystemTerminalServers()).single;
+      final session = await service.createSession(
+        box,
+        sessionScopeId: 'saved-chat',
+      );
+
+      expect(box.baseUrl.path, '$root/box');
+      expect(session.sessionId, 'session-1');
+      expect(
+        service.buildWebSocketUri(box, 'session-1').path,
+        '$root/box/api/terminals/session-1',
+      );
+      expect(paths.last, '$root/box/api/terminals');
+    });
+  }
 
   test('parses chat context availability and saved-chat scoping', () {
     expect(parseTerminalChatContextForTest(null), (

@@ -2,10 +2,14 @@
 library;
 
 import 'dart:async';
+import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:conduit_core/features/hermes/models/hermes_bot.dart' as core;
 import 'package:conduit_core/features/hermes/models/hermes_config.dart';
 import 'package:conduit_core/features/hermes/models/hermes_room.dart' as core;
+import 'package:conduit_core/features/hermes/models/hermes_session.dart'
+    show HermesSessionSummary;
 import 'package:conduit_core/features/hermes/models/hermes_room_log.dart'
     as core;
 import 'package:conduit_core/features/hermes/providers/hermes_providers.dart';
@@ -19,8 +23,11 @@ import 'package:conduit_protocol/conduit_protocol.dart';
 import 'package:conduit_services/conduit_services.dart';
 import 'package:conduit_services/src/hermes_connection.dart';
 import 'package:conduit_services/src/hermes_rooms_service.dart';
+import 'package:dio/dio.dart';
 import 'package:riverpod/riverpod.dart';
+import 'package:stream_channel/stream_channel.dart';
 import 'package:test/test.dart';
+import 'package:web_socket_channel/web_socket_channel.dart';
 
 /// A synthetic two-bot room on a gateway that runs rooms.
 Map<String, Object?> _roomJson({
@@ -227,9 +234,145 @@ HermesDesktopApiService _gateway(String address) {
   return service;
 }
 
+final class _FakeWsChannel with StreamChannelMixin<dynamic> implements WebSocketChannel {
+  _FakeWsChannel(this._incoming, this._outgoing);
+
+  final StreamController<dynamic> _incoming;
+  final StreamController<dynamic> _outgoing;
+
+  @override
+  Stream<dynamic> get stream => _incoming.stream;
+
+  @override
+  WebSocketSink get sink => _FakeWsSink(_outgoing);
+
+  @override
+  Future<void> get ready => Future<void>.value();
+
+  @override
+  int? get closeCode => null;
+
+  @override
+  String? get closeReason => null;
+
+  @override
+  String? get protocol => null;
+}
+
+final class _FakeWsSink implements WebSocketSink {
+  _FakeWsSink(this._controller);
+
+  final StreamController<dynamic> _controller;
+
+  @override
+  void add(dynamic data) => _controller.add(data);
+
+  @override
+  void addError(Object error, [StackTrace? stackTrace]) =>
+      _controller.addError(error, stackTrace);
+
+  @override
+  Future<void> addStream(Stream<dynamic> stream) => _controller.addStream(stream);
+
+  @override
+  Future<void> close([int? closeCode, String? closeReason]) => _controller.close();
+
+  @override
+  Future<void> get done => _controller.done;
+}
+
+final class _StatusOkAdapter implements HttpClientAdapter {
+  @override
+  void close({bool force = false}) {}
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async => ResponseBody.fromString(
+    jsonEncode({'auth_required': false, 'gateway_running': true}),
+    200,
+    headers: {
+      Headers.contentTypeHeader: [Headers.jsonContentType],
+    },
+  );
+}
+
+HermesDesktopApiService _scriptedBotGateway({
+  Map<String, Object?>? resumeError,
+  bool closeOnResume = false,
+}) {
+  final service = HermesDesktopApiService(
+    config: HermesConfig(
+      enabled: true,
+      baseUrl: 'https://hermes.example',
+      mode: HermesBackendMode.desktopGateway,
+      desktopCredentials: HermesDesktopCredentials(legacyToken: 'token'),
+    ),
+    dio: Dio()..httpClientAdapter = _StatusOkAdapter(),
+    rpc: HermesDesktopRpcClient(
+      channelFactory: (_, _, {httpClient}) {
+        final incoming = StreamController<dynamic>.broadcast();
+        final outgoing = StreamController<dynamic>();
+        outgoing.stream.listen((raw) {
+          final frame = jsonDecode(raw as String) as Map<String, dynamic>;
+          final id = frame['id'];
+          final method = frame['method'];
+          if (id == null) return;
+          if (method == 'session.resume') {
+            if (closeOnResume) {
+              unawaited(incoming.close());
+              return;
+            }
+            if (resumeError != null) {
+              incoming.add(
+                jsonEncode({'jsonrpc': '2.0', 'id': id, 'error': resumeError}),
+              );
+              return;
+            }
+          }
+          incoming.add(
+            jsonEncode({'jsonrpc': '2.0', 'id': id, 'result': const {}}),
+          );
+        });
+        scheduleMicrotask(() {
+          if (!incoming.isClosed) {
+            incoming.add(
+              jsonEncode({
+                'jsonrpc': '2.0',
+                'method': 'event',
+                'params': {
+                  'type': 'gateway.ready',
+                  'payload': {'session_authority': true},
+                },
+              }),
+            );
+          }
+        });
+        return _FakeWsChannel(incoming, outgoing);
+      },
+    ),
+  );
+  addTearDown(service.close);
+  return service;
+}
+
 /// What a read changed has gone out: the service sends a room's view from
 /// a microtask, which runs before this one.
 Future<void> _sent() => Future<void>.microtask(() {});
+
+/// Lists session `s-1` under the title [title] gives at each read.
+final class _ListedSessions extends HermesSessionsController {
+  _ListedSessions(this.title);
+
+  final String Function() title;
+
+  @override
+  Future<List<HermesSessionSummary>> build() async => [
+    HermesSessionSummary(id: 's-1', title: title()),
+  ];
+}
 
 void main() {
   late EventBus events;
@@ -531,6 +674,127 @@ void main() {
       ('fern', 'bc-1'),
       ('moss', null),
     ]);
+  });
+
+  test('a canonical_session roster row matches botOf and botDto before open', () async {
+    final canonicalBot = core.HermesBot.fromJson({
+      'name': 'fern',
+      'ui_meta': {
+        'hermes-bots': {'title': 'Fern'},
+      },
+      'canonical_session': {
+        'id': 'bc-root',
+        'resolved_id': 'bc-tip-4',
+        'preview': 'Latest canonical reply',
+        'last_active': 1767225600,
+      },
+    })!;
+    final canonicalContainer = ProviderContainer(
+      overrides: [
+        hermesApiServiceProvider.overrideWith((ref) => ref.watch(_connection)),
+        hermesBotsProvider.overrideWith((ref) async => [canonicalBot]),
+      ],
+    );
+    addTearDown(canonicalContainer.dispose);
+    canonicalContainer
+        .read(_connection.notifier)
+        .use(_gateway('https://hermes.example'));
+    final canonicalRooms = HermesRoomsService(canonicalContainer, events);
+    addTearDown(canonicalRooms.dispose);
+
+    final listed = await canonicalRooms.bots();
+    expect(listed.bots.single.sessionId, 'bc-tip-4');
+    expect(canonicalRooms.botOf('bc-tip-4')?.title, 'Fern');
+    expect(canonicalRooms.botOf('bc-root')?.title, 'Fern');
+    expect(canonicalRooms.botMetadataOf('bc-tip-4')['hermesBotTitle'], 'Fern');
+    expect(canonicalRooms.botMetadataOf('bc-root')['hermesBotTitle'], 'Fern');
+  });
+
+  // Hermes names a chat during its turn: the windows read the list and the
+  // chat again once the list has the new title.
+  test('a title Hermes gives a session reaches its windows', () async {
+    final titles = StreamController<({String sessionId, String title})>();
+    addTearDown(titles.close);
+    var listed = 'Is the tide out?';
+    final titled = ProviderContainer(
+      overrides: [
+        hermesApiServiceProvider.overrideWithValue(null),
+        hermesSessionTitleChangesProvider.overrideWith((ref) => titles.stream),
+        hermesSessionsProvider.overrideWith(
+          () => _ListedSessions(() => listed),
+        ),
+      ],
+    );
+    addTearDown(titled.dispose);
+    final hermes = HermesService(titled, events: events);
+    addTearDown(hermes.dispose);
+    await titled.read(hermesSessionsProvider.future);
+    seen.clear();
+
+    // The chat's notice is the last thing told.
+    final told = Completer<void>();
+    addTearDown(
+      events.tap((event, _, _) {
+        if (event == ConduitEvents.chatsChanged && !told.isCompleted) {
+          told.complete();
+        }
+      }),
+    );
+
+    listed = 'Tide pool survey';
+    titled.invalidate(hermesSessionsProvider);
+    titles.add((sessionId: 's-1', title: 'Tide pool survey'));
+    await told.future;
+
+    expect(
+      seen.map((e) => e.event),
+      containsAll(<String>[
+        ConduitEvents.hermesChanged,
+        ConduitEvents.chatsChanged,
+      ]),
+    );
+    final chat = seen.firstWhere((e) => e.event == ConduitEvents.chatsChanged);
+    expect(ChatsChanged.fromJson(chat.payload).chatId, 'local:hermes_s-1');
+    expect(await hermes.titleOf('s-1'), 'Tide pool survey');
+  });
+
+  test('openBot surfaces gateway RPC refusal detail and omits detail on disconnect', () async {
+    final hermes = HermesService(container, events: events);
+    addTearDown(hermes.dispose);
+
+    final failingGateway = _scriptedBotGateway(
+      resumeError: const {
+        'code': 4001,
+        'message': 'profile_mismatch',
+        'data': {'reason': 'profile_mismatch'},
+      },
+    );
+    container.read(_connection.notifier).use(failingGateway);
+
+    await expectLater(
+      rooms.openBot('fern', hermes),
+      throwsA(
+        isA<RpcError>()
+            .having((e) => e.code, 'code', ConduitErrorCodes.conflict)
+            .having(
+              (e) => e.args['detail'],
+              'detail',
+              'profile_mismatch (4001)',
+            ),
+      ),
+    );
+
+    final disconnectedGateway = _scriptedBotGateway(closeOnResume: true);
+    container.read(_connection.notifier).use(disconnectedGateway);
+
+    await expectLater(
+      rooms.openBot('fern', hermes),
+      throwsA(
+        isA<RpcError>()
+            .having((e) => e.code, 'code', ConduitErrorCodes.connectionFailed)
+            .having((e) => e.args['detail'], 'detail', isNull),
+      ),
+    );
   });
 
   test('a connection has its own name, and a request under the last one is '

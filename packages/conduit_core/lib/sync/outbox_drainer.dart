@@ -111,10 +111,23 @@ class OutboxDrainer {
   /// [_claimTail] so a returned op is reserved in this set before any other
   /// worker can claim.
   final Set<String> _busy = <String>{};
+
+  /// Queue domains whose op met an ended session in this drain
+  /// ([_endedSession]): not claimed again until the next drain.
+  final Set<String> _heldThisDrain = <String>{};
   Future<void> _claimTail = Future<void>.value();
 
   bool _draining = false;
   bool _rerun = false;
+
+  /// Completes as the running drain ends.
+  Completer<void>? _drained;
+
+  /// The ops whose attempt is under way, and those of them that were as the
+  /// connection came back ([onConnectivityRegained]): the backoff reset
+  /// passed them by, so one whose attempt fails goes again at once.
+  final Set<int> _underWay = <int>{};
+  final Set<int> _dueOnFailure = <int>{};
 
   /// Completed by a drain asked for while one waits on a re-arm.
   Completer<void>? _rerunAsked;
@@ -124,6 +137,9 @@ class OutboxDrainer {
   bool _drainAsked = false;
 
   bool get isDraining => _draining;
+
+  /// Completes as the running drain ends; null while none runs.
+  Future<void>? get whenDrained => _drained?.future;
 
   /// Stranded-`inFlight` recovery runs exactly once per process, before the
   /// first claim of the first drain (§7.2/§11 crash recovery). Guarded so a
@@ -163,6 +179,8 @@ class OutboxDrainer {
       return;
     }
     _draining = true;
+    _heldThisDrain.clear();
+    final drained = _drained = Completer<void>();
     try {
       await _recoverStrandedOnce();
       while (true) {
@@ -191,8 +209,16 @@ class OutboxDrainer {
       rethrow;
     } finally {
       _draining = false;
+      _drained = null;
+      drained.complete();
     }
   }
+
+  /// When an attempt of [op] that did not go through is next due: [later],
+  /// or now, once, if the connection came back while it was under way, as
+  /// the reset made every op that was waiting.
+  int _retryAt(OutboxOp op, int later) =>
+      _dueOnFailure.remove(op.seq) ? _clock.nowEpochSeconds() : later;
 
   void _askRerun() {
     _rerun = true;
@@ -223,13 +249,23 @@ class OutboxDrainer {
   /// now) so they re-run immediately, re-arm the parked ops that can go
   /// again, then drain (A6/A7).
   Future<void> onConnectivityRegained() async {
-    final now = _clock.nowEpochSeconds();
-    await _db.outboxDao.resetBackoffForPending(nowEpochSeconds: now);
+    await resetBackoff();
     _parkedRechecks = 0;
     // A first drain re-arms them itself. A re-arm running now may have asked
     // before the connection returned, so another follows it.
     if (_recovered) _requestRearm(again: true);
     await drain();
+  }
+
+  /// The connection is back: every op waiting out a retry delay is due now,
+  /// and one whose attempt is under way goes again at once if that attempt
+  /// does not go through. For a host that drains this outbox its own way
+  /// once the reset is done.
+  Future<void> resetBackoff() async {
+    _dueOnFailure.addAll(_underWay);
+    await _db.outboxDao.resetBackoffForPending(
+      nowEpochSeconds: _clock.nowEpochSeconds(),
+    );
   }
 
   void _recheckParkedIfDue() {
@@ -329,9 +365,12 @@ class OutboxDrainer {
       if (op == null) return;
 
       final busyKey = OutboxDao.busyKeyFor(op);
+      _underWay.add(op.seq);
       try {
         await _process(op);
       } finally {
+        _underWay.remove(op.seq);
+        _dueOnFailure.remove(op.seq);
         _busy.remove(busyKey);
       }
     }
@@ -346,7 +385,7 @@ class OutboxDrainer {
       try {
         final op = await _db.outboxDao.claimNextRunnable(
           nowEpochSeconds: _clock.nowEpochSeconds(),
-          busyChatIds: _busy,
+          busyChatIds: {..._busy, ..._heldThisDrain},
         );
         if (op != null) {
           _busy.add(OutboxDao.busyKeyFor(op));
@@ -431,7 +470,7 @@ class OutboxDrainer {
       await _db.outboxDao.markDeferred(
         op.seq,
         error: error.toString(),
-        nextAttemptAt: _clock.nowEpochSeconds() + 1,
+        nextAttemptAt: _retryAt(op, _clock.nowEpochSeconds() + 1),
       );
       return true;
     }
@@ -500,7 +539,22 @@ class OutboxDrainer {
       await _db.outboxDao.markDeferred(
         op.seq,
         error: message,
-        nextAttemptAt: _clock.nowEpochSeconds() + 1,
+        nextAttemptAt: _retryAt(op, _clock.nowEpochSeconds() + 1),
+      );
+      return;
+    }
+
+    if (_endedSession(kind, error)) {
+      DebugLogger.error(
+        'outbox op met an ended session',
+        scope: 'outbox/drain',
+        data: {'seq': op.seq, 'kind': kind.name},
+      );
+      _heldThisDrain.add(OutboxDao.busyKeyFor(op));
+      await _db.outboxDao.markDeferred(
+        op.seq,
+        error: message,
+        nextAttemptAt: _clock.nowEpochSeconds(),
       );
       return;
     }
@@ -538,14 +592,26 @@ class OutboxDrainer {
     // whole second forward guarantees forward progress out of this pass while
     // still honoring the schedule (the op waits until the clock advances).
     final delaySeconds = (delayMs / 1000).ceil();
-    final nextAttemptAt =
-        _clock.nowEpochSeconds() + (delaySeconds < 1 ? 1 : delaySeconds);
+    final nextAttemptAt = _retryAt(
+      op,
+      _clock.nowEpochSeconds() + (delaySeconds < 1 ? 1 : delaySeconds),
+    );
     await _db.outboxDao.markFailedRetryable(
       op.seq,
       error: message,
       nextAttemptAt: nextAttemptAt,
     );
   }
+
+  /// Open WebUI's note and folder routes answer 401 when the session has
+  /// ended (its token revoked or expired), not to refuse the change. The op
+  /// keeps its place and its attempts, waits out the rest of this drain, and
+  /// goes with the next one, which a sign-in asks for. Chat routes also
+  /// answer 401 for a chat that is gone, so chat kinds keep their rules.
+  static bool _endedSession(OutboxKind kind, Object error) =>
+      error is SyncTerminalException &&
+      error.statusCode == 401 &&
+      (kind.isNoteKind || kind.isFolderKind);
 
   /// Per-kind terminal (non-retryable) server-error handling (A7, §B).
   /// Delete 404s are absorbed inside [SyncApiClient] delete methods as

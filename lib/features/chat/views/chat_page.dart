@@ -29,7 +29,7 @@ import 'package:conduit_core/features/chat/models/model_selector_layout.dart';
 import 'package:conduit_core/ports/app_lifecycle.dart';
 import 'package:conduit_core/providers/app_providers.dart';
 import 'package:conduit_core/providers/host_ports.dart'
-    show appLifecycleProvider;
+    show viewLifecycleProvider;
 import 'package:conduit_core/providers/primary_account_providers.dart';
 
 import 'package:conduit_core/services/interaction_activity.dart';
@@ -66,6 +66,7 @@ import 'package:conduit_core/features/chat/providers/openwebui_chat_prompt_provi
 import 'package:conduit_core/features/chat/providers/openwebui_prompt_resolution.dart';
 import 'package:conduit_core/features/chat/providers/temporary_chat_save.dart';
 
+import 'package:conduit_core/features/hermes/models/hermes_files_rule.dart';
 import 'package:conduit_core/features/hermes/models/hermes_model.dart';
 import 'package:conduit_core/features/hermes/models/hermes_config.dart';
 import 'package:conduit_core/features/hermes/providers/hermes_background_work_providers.dart';
@@ -106,6 +107,7 @@ import 'package:conduit_markdown/conduit_markdown.dart';
 
 import '../../../platform/android_assistant_handler.dart';
 import '../widgets/chat_backend_not_ready_notice.dart';
+import '../widgets/hermes_files_refused_notice.dart';
 import '../widgets/chat_branch_actions.dart';
 import '../widgets/chat_export_sheet.dart';
 import '../widgets/chat_comparison_widgets.dart';
@@ -796,6 +798,7 @@ class _ChatPageState extends ConsumerState<ChatPage> {
   void startNewChat() {
     clearHermesTrayForNewChat(ref);
     resetHermesForNewChat(ref);
+    resetDirectRunsForNewChat(ref);
     clearSelectedFiltersForConversationBoundary(ref);
 
     _saveCurrentScrollAnchor();
@@ -959,9 +962,11 @@ class _ChatPageState extends ConsumerState<ChatPage> {
     _livePromptNotifier = ref.read(openWebUiLivePromptProvider.notifier);
     _shownChats = ref.read(shownChatsProvider.notifier);
     _providers = ProviderScope.containerOf(context, listen: false);
-    final appLifecycle = ref.read(appLifecycleProvider);
-    _appResumed = _isResumed(appLifecycle.current);
-    _appLifecycleSub = appLifecycle.changes.listen((phase) {
+    // The view's: a native screen over this page hides the chat, although
+    // the app stays in front.
+    final viewLifecycle = ref.read(viewLifecycleProvider);
+    _appResumed = _isResumed(viewLifecycle.current);
+    _appLifecycleSub = viewLifecycle.changes.listen((phase) {
       _appResumed = _isResumed(phase);
       _reportShownChat();
     });
@@ -1274,11 +1279,14 @@ class _ChatPageState extends ConsumerState<ChatPage> {
               sessionId: storedId,
             );
       var messages =
-          hermesMessagesToChatMessages(
-            raw,
-            modelId: model.id,
-            trustedLocalDocumentKeys: trustedKeys,
-            sensitiveValues: service.config.sensitiveValues,
+          keepShownHermesMessageIds(
+            hermesMessagesToChatMessages(
+              raw,
+              modelId: model.id,
+              trustedLocalDocumentKeys: trustedKeys,
+              sensitiveValues: service.config.sensitiveValues,
+            ),
+            shownBefore,
           )..addAll(
             hermesPendingDesktopDecisionMessages(pending, modelId: model.id),
           );
@@ -1595,6 +1603,24 @@ class _ChatPageState extends ConsumerState<ChatPage> {
       // Collect uploaded file IDs (including data URLs for images)
       final attachedFiles = sentFiles?.attachments ?? const <FileUploadState>[];
       final mediaUploadController = ref.read(mediaUploadControllerProvider);
+      var retiredSentFiles = false;
+      void retireSentFilesOnce() {
+        if (retiredSentFiles || sentFiles == null) return;
+        retiredSentFiles = true;
+        unawaited(
+          mediaUploadController.retireAttachmentOwnership(sentFiles).catchError(
+            (Object error, StackTrace stackTrace) {
+              DebugLogger.error(
+                'sent-attachment-cleanup-failed',
+                scope: 'chat/attachment',
+                error: error,
+                stackTrace: stackTrace,
+              );
+            },
+          ),
+        );
+      }
+
       final uploadedFileIds = attachedFiles
           .where(
             (file) =>
@@ -1613,6 +1639,9 @@ class _ChatPageState extends ConsumerState<ChatPage> {
           !ref.read(reviewerModeProvider) &&
           !ref.read(temporaryChatEnabledProvider) &&
           !isTemporaryChat(ref.read(activeConversationProvider)?.id);
+
+      var admissionConfirmed = false;
+      var signalsTurnStart = false;
 
       // Durable send: persists rows + outbox op in one tx (survives a
       // force-quit) and drives streaming via the requestCompletion op.
@@ -1636,19 +1665,20 @@ class _ChatPageState extends ConsumerState<ChatPage> {
           settleImmediately: settlePinImmediately,
         );
       } else {
-        var admissionConfirmed = false;
         final directBinding = ref
             .read(directModelRegistryProvider)
             .resolve(selectedModel);
         // A Hermes or device Direct turn says when it goes to its run; an
         // Open WebUI Direct one, sent through the server, does not.
-        final signalsTurnStart =
+        signalsTurnStart =
             isHermesModel(selectedModel) ||
             directBinding?.source == DirectModelSource.device;
         // Every Direct binding is sent inline, with no outbox receipt.
         final usesOutbox =
             hasDurableOutbox &&
             !isHermesModel(selectedModel) &&
+            !isLibreChatModel(selectedModel) &&
+            !isLibreChatConversation(ref.read(activeConversationProvider)) &&
             directBinding == null;
         await durableSend(
           ref,
@@ -1669,15 +1699,17 @@ class _ChatPageState extends ConsumerState<ChatPage> {
           onAdmissionCommitted: usesOutbox && onDraftCommitted != null
               ? (_) {
                   admissionConfirmed = true;
+                  retireSentFilesOnce();
                   onDraftCommitted(pendingSend!);
                 }
               : null,
-          // A Hermes or Direct send lasts the whole turn: its words leave
-          // the composer once the turn is handed to its run, not when an
+          // A Hermes or Direct send lasts the whole turn: its words and files
+          // leave the composer once the turn is handed to its run, not when an
           // approval or question that holds the turn open is answered.
           onTurnStarted: () {
             if (admissionConfirmed || pendingSend == null) return;
             admissionConfirmed = true;
+            retireSentFilesOnce();
             onDraftCommitted?.call(pendingSend!);
           },
         );
@@ -1695,19 +1727,8 @@ class _ChatPageState extends ConsumerState<ChatPage> {
       // by the message/outbox. Retire only the exact identities/generations
       // captured for this send: a paste or picker result published while the
       // send awaited still belongs to the next composer turn.
-      if (sentFiles != null) {
-        unawaited(
-          mediaUploadController.retireAttachmentOwnership(sentFiles).catchError(
-            (Object error, StackTrace stackTrace) {
-              DebugLogger.error(
-                'sent-attachment-cleanup-failed',
-                scope: 'chat/attachment',
-                error: error,
-                stackTrace: stackTrace,
-              );
-            },
-          ),
-        );
+      if (compareModels != null || !signalsTurnStart || admissionConfirmed) {
+        retireSentFilesOnce();
       }
 
       if (wasOffline && hasDurableOutbox && mounted) {
@@ -1722,6 +1743,10 @@ class _ChatPageState extends ConsumerState<ChatPage> {
       // Refused before anything was written; the draft stays for once the
       // backend is signed in or set up.
       if (mounted) showChatBackendNotReady(context, error.reason);
+      return false;
+    } on HermesFilesRefusedException catch (error) {
+      // Refused before anything was written; the draft and its files stay.
+      if (mounted) showHermesFilesRefused(context, error.reason);
       return false;
     } on ComparisonAdmissionException catch (error) {
       // Refused before anything was written; the composer text is still there
@@ -1788,7 +1813,27 @@ class _ChatPageState extends ConsumerState<ChatPage> {
 
   // Inline voice input now handled directly inside ModernChatInput.
 
+  /// Whether a Hermes model's files are refused in the open chat, which its
+  /// server keeps with its files ([hermesFilesAllowedInChat]): then says so,
+  /// before a picker opens or anything is read.
+  bool _refuseHermesFilesHere() {
+    final model = ref.read(selectedModelProvider);
+    if (model == null ||
+        !isHermesModel(model) ||
+        hermesFilesAllowedInChat(ref.read(activeConversationProvider)?.id)) {
+      return false;
+    }
+    _showHermesFilesOnlyInHermesChats();
+    return true;
+  }
+
+  void _showHermesFilesOnlyInHermesChats() {
+    if (!mounted) return;
+    showHermesFilesRefused(context, HermesFilesRefusal.notItsOwnChat);
+  }
+
   void _handleFileAttachment() async {
+    if (_refuseHermesFilesHere()) return;
     // Check if selected model supports file upload
     final fileUploadCapableModels = ref.read(fileUploadCapableModelsProvider);
     if (fileUploadCapableModels.isEmpty) {
@@ -1920,6 +1965,7 @@ class _ChatPageState extends ConsumerState<ChatPage> {
       'Starting image attachment process - fromCamera: $fromCamera',
       scope: 'chat/page',
     );
+    if (_refuseHermesFilesHere()) return;
 
     // Check if selected model supports vision
     final visionCapableModels = ref.read(visionCapableModelsProvider);
@@ -2843,6 +2889,21 @@ class _ChatPageState extends ConsumerState<ChatPage> {
     WidgetsBinding.instance.scheduleFrame();
   }
 
+  /// A pin outlives its turn's reply, keeping a viewport of room below the
+  /// prompt. Once the prompt leaves the chat (an undo, a delete, a shorter
+  /// branch) that room would be all the screen shows, so the chat rests on
+  /// its latest message instead, as when it is opened.
+  void _releasePinWhosePromptLeft(List<ChatMessage> messages) {
+    final pinnedId = _wantsPinToTop ? _pinnedUserMessageId : null;
+    if (pinnedId == null) return;
+    for (var index = messages.length - 1; index >= 0; index--) {
+      if (messages[index].id == pinnedId) return;
+    }
+    _bottomAnchorController.requestBottomAnchor();
+    _clearPinToTopAnchor();
+    _scheduleScrollToBottomVisibilitySync();
+  }
+
   void _releasePinForUserDrag() {
     _cancelExplicitLatestNavigation();
     final shouldReleasePin =
@@ -3076,6 +3137,7 @@ class _ChatPageState extends ConsumerState<ChatPage> {
     // History is already in memory. Let the sliver lazily build the full list
     // so revealing earlier messages cannot change the scrollbar's range.
     final messages = watchRef.read(chatMessagesProvider);
+    _releasePinWhosePromptLeft(messages);
     final pinnedAssistantId = _pinnedStreamingMessageId;
     final pinnedAssistantPhase = pinnedAssistantId == null
         ? null
@@ -3765,6 +3827,7 @@ class _ChatPageState extends ConsumerState<ChatPage> {
               groupIds.isEmpty ? <String>[messageId] : groupIds,
             )
           : null,
+      citations: rowRef.watch(chatConversationCitationsProvider),
     );
   }
 
