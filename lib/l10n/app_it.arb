@@ -5392,5 +5392,8 @@
   "labsTitle": "Laboratorio",
   "labsArchivedChats": "Chat archiviate native",
   "labsFooter": "Prova le versioni native di alcune schermate. Potrebbero cambiare o scomparire. Le sessioni Hermes mantengono il proprio elenco Archiviati.",
-  "archivedChatsEmpty": "Nessuna chat archiviata"
+  "archivedChatsEmpty": "Nessuna chat archiviata",
+  "largeResponseSafeMode": "Risposta lunga · testo semplice (cronologia conservata)",
+  "largeResponseFirstPage": "Prima",
+  "largeResponseLatestPage": "Ultima"
 }

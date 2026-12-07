@@ -5392,5 +5392,8 @@
   "labsTitle": "Labo",
   "labsArchivedChats": "Discussions archivées natives",
   "labsFooter": "Essayez les versions natives de certains écrans. Elles peuvent changer ou disparaître. Les sessions Hermes conservent leur propre liste Archivé.",
-  "archivedChatsEmpty": "Aucune discussion archivée"
+  "archivedChatsEmpty": "Aucune discussion archivée",
+  "largeResponseSafeMode": "Réponse longue · texte brut (historique conservé)",
+  "largeResponseFirstPage": "Première",
+  "largeResponseLatestPage": "Dernière"
 }

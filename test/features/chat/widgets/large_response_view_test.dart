@@ -1,0 +1,74 @@
+import 'package:conduit/features/chat/widgets/large_response_view.dart';
+import 'package:conduit/l10n/app_localizations.dart';
+import 'package:conduit/l10n/conduit_localizations.dart';
+import 'package:conduit/shared/theme/app_theme.dart';
+import 'package:conduit/shared/theme/tweakcn_themes.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  test('large tool transcripts are paged without dropping any content', () {
+    final content = List.filled(
+      700,
+      '<details type="tool_calls" done="true">${'x' * 11200}</details>\n',
+    ).join();
+    expect(content.length, greaterThan(7800000));
+    expect(needsLargeResponseView(content), isTrue);
+    final pages = List.generate(
+      largeResponsePageCount(content),
+      (page) => largeResponsePage(content, page),
+    );
+    expect(pages.every((page) => page.length <= largeResponsePageSize + 1),
+        isTrue);
+    expect(pages.join(), content);
+    expect(needsLargeResponseView('x' * largeResponseLimit), isFalse);
+  });
+
+  test('page boundaries preserve surrogate pairs and empty content', () {
+    final content = '${'x' * (largeResponsePageSize - 1)}😀tail';
+    expect(largeResponsePage(content, 0), 'x' * (largeResponsePageSize - 1));
+    expect(largeResponsePage(content, 1), '😀tail');
+    expect(largeResponsePageCount(''), 1);
+    expect(largeResponsePage('', 0), '');
+  });
+
+  testWidgets('pages stay bounded, streaming refreshes are coalesced',
+      (tester) async {
+    final prefix = 'x' * largeResponsePageSize;
+    Future<void> show(String content, {bool streaming = true}) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light(TweakcnThemes.t3Chat),
+          localizationsDelegates: conduitLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: LargeResponseView(
+                content: content,
+                isStreaming: streaming,
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    await show('${prefix}old');
+    expect(find.text('old'), findsOneWidget);
+    await show('${prefix}new');
+    expect(find.text('old'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('new'), findsOneWidget);
+    await show('${prefix}final', streaming: false);
+    expect(find.text('final'), findsOneWidget);
+    await tester.tap(find.text('Prev'));
+    await tester.pump();
+    expect(find.text(prefix), findsOneWidget);
+    // Return to the latest page without tapping below a long text block.
+    await tester.tap(find.text('Latest'));
+    await tester.pump();
+    expect(find.text('final'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+}

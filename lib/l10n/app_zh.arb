@@ -5392,5 +5392,8 @@
   "labsTitle": "实验室",
   "labsArchivedChats": "原生已存档聊天",
   "labsFooter": "试用部分界面的原生版本。它们可能会更改或移除。Hermes 会话有自己的“已存档”列表。",
-  "archivedChatsEmpty": "没有已存档的聊天"
+  "archivedChatsEmpty": "没有已存档的聊天",
+  "largeResponseSafeMode": "长回复 · 纯文本视图（保留历史记录）",
+  "largeResponseFirstPage": "首页",
+  "largeResponseLatestPage": "最新"
 }

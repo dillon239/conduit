@@ -5391,5 +5391,8 @@
   "labsTitle": "Lab",
   "labsArchivedChats": "Native gearchiveerde chats",
   "labsFooter": "Probeer native versies van sommige schermen. Ze kunnen veranderen of verdwijnen. Hermes-sessies houden hun eigen lijst Gearchiveerd.",
-  "archivedChatsEmpty": "Geen gearchiveerde chats"
+  "archivedChatsEmpty": "Geen gearchiveerde chats",
+  "largeResponseSafeMode": "Lang antwoord · platte tekst (geschiedenis behouden)",
+  "largeResponseFirstPage": "Eerste",
+  "largeResponseLatestPage": "Laatste"
 }

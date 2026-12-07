@@ -2,7 +2,7 @@ name: Doodle Nexus Android Alpha
 
 on:
   push:
-    branches: [doodle/machine-compatibility]
+    branches: [doodle/machine-compatibility, doodle/large-chat-performance]
   workflow_dispatch:
 
 permissions:
@@ -47,6 +47,8 @@ jobs:
         run: |
           (cd packages/conduit_core && dart test test/features/terminal/services/terminal_service_test.dart test/services/conversation_parsing_test.dart test/utils/server_version_compat_test.dart)
           flutter test test/core/providers/model_terminal_auto_selection_test.dart test/shared/widgets/server_version_warning_card_test.dart
+      - name: Check large chat rendering
+        run: flutter test test/features/chat/widgets/large_response_view_test.dart test/features/chat/widgets/assistant_message_widget_streaming_test.dart
       - name: Build ARM64 debug APK
         run: flutter build apk --debug --target-platform android-arm64
       - name: Upload test APK

@@ -7520,5 +7520,8 @@
   "labsTitle": "Laboratórium",
   "labsArchivedChats": "Natívne archivované chaty",
   "labsFooter": "Vyskúšajte natívne verzie niektorých obrazoviek. Môžu sa zmeniť alebo zmiznúť. Relácie Hermes majú vlastný zoznam Archivované.",
-  "archivedChatsEmpty": "Žiadne archivované chaty"
+  "archivedChatsEmpty": "Žiadne archivované chaty",
+  "largeResponseSafeMode": "Dlhá odpoveď · obyčajný text (história zachovaná)",
+  "largeResponseFirstPage": "Prvá",
+  "largeResponseLatestPage": "Najnovšia"
 }

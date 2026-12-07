@@ -12205,5 +12205,11 @@
   "archivedChatsEmpty": "No archived chats",
   "@archivedChatsEmpty": {
     "description": "Shown on the native Archived chats screen when no chat is archived, for example after the last one was unarchived."
-  }
+  },
+  "largeResponseSafeMode": "Large response · plain text view (history preserved)",
+  "@largeResponseSafeMode": {"description": "Label for the paged plain text fallback for unusually large assistant replies."},
+  "largeResponseFirstPage": "First",
+  "largeResponseLatestPage": "Latest",
+  "@largeResponseFirstPage": {"description": "Button to jump to the first page of a large response."},
+  "@largeResponseLatestPage": {"description": "Button to jump to and follow the latest page of a large response."}
 }

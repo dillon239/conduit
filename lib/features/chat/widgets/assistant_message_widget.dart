@@ -55,6 +55,7 @@ import 'image_gallery_scope.dart';
 import 'package:conduit/l10n/app_localizations.dart';
 
 import 'enhanced_attachment.dart';
+import 'large_response_view.dart';
 
 import 'package:conduit/shared/widgets/chat_action_button.dart';
 
@@ -1023,7 +1024,9 @@ class _AssistantMessageWidgetState extends ConsumerState<AssistantMessageWidget>
         final body = _buildMessageContent(
           displayedContent,
           responseBuilder: responseBuilder,
-          activeSources: sourcesFor(displayedContent),
+          activeSources: needsLargeResponseView(displayedContent)
+              ? const <ChatSourceReference>[]
+              : sourcesFor(displayedContent),
         );
         // Always wrap in a FadeTransition with a stable key/type so the widget
         // at this slot survives the streaming/completed boundary.
@@ -2007,6 +2010,14 @@ class _AssistantMessageWidgetState extends ConsumerState<AssistantMessageWidget>
   }) {
     if (content.trim().isEmpty) {
       return const SizedBox.shrink();
+    }
+
+    if (needsLargeResponseView(content)) {
+      return LargeResponseView(
+        key: ValueKey(_markdownStateScopeId()),
+        content: content,
+        isStreaming: _uiTreatsAsStreaming,
+      );
     }
 
     // Keep the raw markdown intact so the shared renderer can parse

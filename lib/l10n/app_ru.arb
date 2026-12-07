@@ -5429,5 +5429,8 @@
   "labsTitle": "Лаборатория",
   "labsArchivedChats": "Нативные архивные чаты",
   "labsFooter": "Попробуйте нативные версии некоторых экранов. Они могут измениться или исчезнуть. У сеансов Hermes свой список «Архивировано».",
-  "archivedChatsEmpty": "Нет архивных чатов"
+  "archivedChatsEmpty": "Нет архивных чатов",
+  "largeResponseSafeMode": "Длинный ответ · обычный текст (история сохранена)",
+  "largeResponseFirstPage": "Первая",
+  "largeResponseLatestPage": "Последняя"
 }

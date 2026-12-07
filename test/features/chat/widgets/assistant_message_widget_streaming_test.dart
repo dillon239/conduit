@@ -11,6 +11,7 @@ import 'package:conduit_core/services/settings_service.dart';
 import 'package:conduit_core/features/chat/providers/chat_providers.dart';
 import 'package:conduit/features/chat/providers/text_to_speech_provider.dart';
 import 'package:conduit/features/chat/widgets/assistant_message_widget.dart';
+import 'package:conduit/features/chat/widgets/large_response_view.dart';
 import 'package:conduit/l10n/app_localizations.dart';
 import 'package:conduit/l10n/conduit_localizations.dart';
 import 'package:conduit/platform/flutter_flush_scheduler.dart';
@@ -182,6 +183,17 @@ void main() {
         expect(container.read(streamingContentProvider), isNull);
         expect(find.byType(MarkdownDetailsBlock), findsOneWidget);
         expect(find.text('Answer.', findRichText: true), findsOneWidget);
+        final largeContent = 'x' * (largeResponseLimit + 1);
+        notifier.updateMessageById(
+          'assistant',
+          (message) => message.copyWith(content: largeContent),
+        );
+        await tester.pump();
+        await tester.pump();
+        expect(find.byType(LargeResponseView), findsOneWidget);
+        expect(find.byType(MarkdownDetailsBlock), findsNothing);
+        expect(container.read(chatMessagesProvider).last.content, largeContent);
+        expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox.shrink());
       },
     );
