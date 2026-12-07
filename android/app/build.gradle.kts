@@ -7,6 +7,16 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+val nexusSigningRequired = providers.environmentVariable("DOODLE_NEXUS_SIGNING_REQUIRED").orNull == "true"
+val nexusSigningFile = providers.environmentVariable("DOODLE_NEXUS_KEYSTORE").orNull
+val nexusSigningPassword = providers.environmentVariable("DOODLE_NEXUS_KEYSTORE_PASSWORD").orNull
+if (nexusSigningRequired) {
+    require(!nexusSigningFile.isNullOrBlank() && file(nexusSigningFile).isFile &&
+        !nexusSigningPassword.isNullOrBlank()) {
+        "Doodle Nexus signing key is missing; refusing to use an ephemeral debug key."
+    }
+}
+
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
@@ -96,6 +106,14 @@ android {
     }
 
     signingConfigs {
+        if (nexusSigningRequired) {
+            create("nexusAlpha") {
+                storeFile = file(requireNotNull(nexusSigningFile))
+                storePassword = requireNotNull(nexusSigningPassword)
+                keyAlias = "doodle-nexus"
+                keyPassword = requireNotNull(nexusSigningPassword)
+            }
+        }
         if (keystorePropertiesFile.exists()) {
             create("release") {
                 storeFile = file(keystoreProperties["storeFile"] as String)
@@ -122,7 +140,7 @@ android {
             }
         }
         getByName("debug") {
-            // signingConfig = signingConfigs.getByName("debug")
+            if (nexusSigningRequired) signingConfig = signingConfigs.getByName("nexusAlpha")
             applicationIdSuffix = ".debug"
         }
     }

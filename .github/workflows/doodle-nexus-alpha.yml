@@ -49,8 +49,30 @@ jobs:
           flutter test test/core/providers/model_terminal_auto_selection_test.dart test/shared/widgets/server_version_warning_card_test.dart
       - name: Check large chat rendering
         run: flutter test test/features/chat/widgets/large_response_view_test.dart test/features/chat/widgets/assistant_message_widget_streaming_test.dart
-      - name: Build ARM64 debug APK
-        run: flutter build apk --debug --target-platform android-arm64
+      - name: Build and verify signed ARM64 APK
+        env:
+          DOODLE_NEXUS_SIGNING_REQUIRED: 'true'
+          DOODLE_NEXUS_KEYSTORE_PASSWORD: ${{ secrets.NEXUS_ALPHA_KEYSTORE_PASSWORD }}
+          NEXUS_KEYSTORE_B64: ${{ secrets.NEXUS_ALPHA_KEYSTORE_B64 }}
+          NEXUS_CERT_SHA256: ${{ vars.NEXUS_ALPHA_CERT_SHA256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${DOODLE_NEXUS_KEYSTORE_PASSWORD:?Configure Nexus signing secrets first}"
+          : "${NEXUS_KEYSTORE_B64:?Configure Nexus signing secrets first}"
+          : "${NEXUS_CERT_SHA256:?Configure Nexus certificate fingerprint first}"
+          umask 077
+          export DOODLE_NEXUS_KEYSTORE="$RUNNER_TEMP/nexus-alpha.jks"
+          trap 'rm -f "$DOODLE_NEXUS_KEYSTORE"' EXIT
+          printf '%s' "$NEXUS_KEYSTORE_B64" | base64 --decode > "$DOODLE_NEXUS_KEYSTORE"
+          unset NEXUS_KEYSTORE_B64
+          flutter build apk --debug --target-platform android-arm64 --build-number "$((10000 + GITHUB_RUN_NUMBER))"
+          signer="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)"
+          test -x "$signer"
+          result="$("$signer" verify --print-certs build/app/outputs/flutter-apk/app-debug.apk)"
+          actual="$(printf '%s\n' "$result" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')"
+          test "${actual,,}" = "${NEXUS_CERT_SHA256,,}" || { echo 'APK signing certificate mismatch'; exit 1; }
+          echo "Verified Nexus signing certificate: $actual"
       - name: Upload test APK
         uses: actions/upload-artifact@v4
         with:
