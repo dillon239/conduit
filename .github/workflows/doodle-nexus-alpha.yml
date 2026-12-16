@@ -34,6 +34,27 @@ jobs:
         run: git submodule update --init --recursive --depth 1 third_party/katex third_party/mermaid
       - name: Resolve dependencies
         run: flutter pub get
+      - name: Prepare Android NDK with bounded download retries
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          for version in 28.2.13676358 29.0.14206865; do
+            ndk="$ANDROID_HOME/ndk/$version"
+            if [[ -f "$ndk/source.properties" && -x "$ndk/ndk-build" ]]; then
+              echo "NDK $version already installed"
+              continue
+            fi
+            for attempt in 1 2 3; do
+              if "$sdkmanager" --install "ndk;$version" && [[ -f "$ndk/source.properties" && -x "$ndk/ndk-build" ]]; then
+                break
+              fi
+              echo "NDK $version installation failed (attempt $attempt)"
+              rm -rf -- "$ndk"
+              if [[ "$attempt" == 3 ]]; then exit 1; fi
+              sleep "$((attempt * 10))"
+            done
+          done
       - name: Generate package and app code
         run: |
           for dir in packages/* apps/*; do
