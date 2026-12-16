@@ -93,20 +93,38 @@ jobs:
           key_digest="$(keytool -exportcert -keystore "$DOODLE_NEXUS_KEYSTORE" -alias doodle-nexus -storepass:env DOODLE_NEXUS_KEYSTORE_PASSWORD | openssl dgst -sha256 -r | awk '{print $1}' | normalize_digest)"
           test "$key_digest" = "$expected" || { echo "Configured signing key does not match pinned Nexus certificate (key: $key_digest; expected: $expected)"; exit 1; }
           echo "Verified signing key certificate: $key_digest"
-          flutter build apk --debug --target-platform android-arm64 --build-number "$((10000 + GITHUB_RUN_NUMBER))"
           signer="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)"
           test -x "$signer"
-          apk=build/app/outputs/flutter-apk/app-debug.apk
-          apk_digest() {
-            local result count
-            result="$("$signer" verify --print-certs "$1")" || return 1
-            count="$(printf '%s\n' "$result" | grep -Ec '^Signer #[0-9]+ certificate SHA-256 digest:' || true)"
-            test "$count" = 1 || return 1
-            printf '%s\n' "$result" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | normalize_digest
+          jar="$(dirname "$signer")/lib/apksigner.jar"
+          test -f "$jar"
+          cat > "$RUNNER_TEMP/NexusVerify.java" <<'JAVA'
+          import com.android.apksig.ApkVerifier;
+          import java.io.File;
+          import java.security.MessageDigest;
+          import java.util.HexFormat;
+          class NexusVerify {
+            public static void main(String[] args) throws Exception {
+              var result = new ApkVerifier.Builder(new File(args[0])).build().verify();
+              if (!result.isVerified() || result.getSignerCertificates().size() != 1) {
+                System.err.println("APK verification failed: " + result.getErrors());
+                System.err.println("Signer count: " + result.getSignerCertificates().size());
+                System.exit(1);
+              }
+              var certificate = result.getSignerCertificates().get(0);
+              System.out.println(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(certificate.getEncoded())));
+            }
           }
+          JAVA
+          # Compile verifier before the expensive build so API errors fail early.
+          javac -cp "$jar" -d "$RUNNER_TEMP" "$RUNNER_TEMP/NexusVerify.java"
+          apk_digest() {
+            java -cp "$RUNNER_TEMP:$jar" NexusVerify "$1"
+          }
+          flutter build apk --debug --target-platform android-arm64 --build-number "$((10000 + GITHUB_RUN_NUMBER))"
+          apk=build/app/outputs/flutter-apk/app-debug.apk
           actual="$(apk_digest "$apk" || true)"
+          echo "Gradle APK certificate: ${actual:-verification failed}"
           if [[ "$actual" != "$expected" ]]; then
-            echo "Gradle APK signer did not match pinned Nexus identity (actual: ${actual:-unavailable}); explicitly signing final APK with verified persistent key."
             signed="$RUNNER_TEMP/nexus-signed.apk"
             "$signer" sign --ks "$DOODLE_NEXUS_KEYSTORE" --ks-key-alias doodle-nexus --ks-pass env:DOODLE_NEXUS_KEYSTORE_PASSWORD --key-pass env:DOODLE_NEXUS_KEYSTORE_PASSWORD --out "$signed" "$apk"
             actual="$(apk_digest "$signed")"
