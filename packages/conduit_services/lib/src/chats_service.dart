@@ -6,6 +6,7 @@ import 'package:dio/dio.dart' show DioException, DioExceptionType;
 import 'package:conduit_core/features/chat/providers/chat_providers.dart'
     show
         archiveConversation,
+        archiveOpenWebUiConversation,
         copyLibreChatConversation,
         pinConversation,
         OpenWebUiAccountChangedException,
@@ -29,8 +30,12 @@ import 'package:conduit_core/features/chat/providers/chat_providers.dart'
         shareConversationLink;
 import 'package:conduit_core/features/librechat/providers/librechat_providers.dart'
     show libreChatCapabilitiesProvider;
+import 'package:conduit_core/features/librechat/providers/librechat_sync_providers.dart'
+    show libreChatSyncEngineProvider;
 import 'package:conduit_core/features/librechat/services/librechat_errors.dart'
     show LibreChatApiException;
+import 'package:conduit_core/features/librechat/services/librechat_sync_engine.dart'
+    show LibreChatSyncEngine;
 import 'package:conduit_core/services/connectivity_service.dart'
     show isOnlineProvider;
 import 'package:conduit_core/features/chat/providers/conversation_title_generation.dart';
@@ -49,6 +54,8 @@ import 'package:conduit_core/features/direct_connections/providers/direct_connec
     show directContextLengthOverridesProvider;
 import 'package:conduit_core/features/direct_connections/services/direct_chat_bridge.dart'
     show directModelAdvertisedContextLength;
+import 'package:conduit_core/features/navigation/providers/drawer_section_notifiers.dart'
+    show expandedFoldersProvider;
 import 'package:conduit_core/features/sharing/models/resource_access.dart';
 import 'package:conduit_core/features/sharing/providers/resource_access_controller.dart';
 import 'package:conduit_core/features/workspace/models/workspace_common.dart'
@@ -77,6 +84,12 @@ import 'package:conduit_core/database/mappers/chat_blob_mapper.dart'
     show contextSummariesOfBlob;
 import 'package:conduit_core/models/openwebui_compaction.dart';
 import 'package:conduit_core/services/api_service.dart';
+import 'package:conduit_core/services/chat_search.dart'
+    show
+        ChatSearchAnswer,
+        RecentServerSearch,
+        TagSearchUnavailable,
+        searchChats;
 import 'package:conduit_core/services/conversation_parsing.dart'
     show kMessageRatingMetadataKey;
 import 'package:conduit_core/sync/chat_locks.dart' show chatLocksProvider;
@@ -110,6 +123,7 @@ import 'package:riverpod/misc.dart' show ProviderListenable;
 import 'package:riverpod/riverpod.dart';
 
 import 'account_scope.dart';
+import 'block_parser_worker.dart';
 import 'chat_settings_service.dart';
 import 'event_bus.dart';
 import 'message_blocks.dart';
@@ -210,6 +224,16 @@ abstract interface class ChatTurns {
     required String connection,
     required int revision,
   });
+
+  /// Updates [chatId]'s open scope when older pages are fetched remotely.
+  /// [wholeWindow] marks a reply that is every row the chat holds, whose
+  /// scope-only messages stay where the chat shows them.
+  void prependOpenMessages(
+    String chatId,
+    List<core.ChatMessage> messages, {
+    bool reset = false,
+    bool wholeWindow = false,
+  });
 }
 
 /// [folder] as the sidebar shows it, with whose it is when it is another
@@ -227,26 +251,6 @@ FolderSummary folderSummaryOf(Folder folder) => FolderSummary(
   // web, such as `fire`).
   icon: folderIconEmoji(folder.meta?['icon']?.toString()),
 );
-
-/// [rootId] and every folder under it, at any depth: what deleting it
-/// deletes on the server. A parent cycle, which a half-applied sync can
-/// briefly produce, ends the walk rather than looping.
-Set<String> folderSubtree(List<FolderSummary> folders, String rootId) {
-  final subtree = <String>{rootId};
-  var grew = true;
-  while (grew) {
-    grew = false;
-    for (final folder in folders) {
-      final parent = folder.parentId;
-      if (parent != null &&
-          subtree.contains(parent) &&
-          subtree.add(folder.id)) {
-        grew = true;
-      }
-    }
-  }
-  return subtree;
-}
 
 /// [chats] as `chats.folder` lists the folder [folderId]: each in it (the
 /// server's shared-chats route does not always name the folder) and, when
@@ -281,11 +285,14 @@ final class ChatsService {
     TemporaryChats? temporary,
     HermesService? hermes,
     MessageBlocks? blocks,
+    BlockParser? blockParser,
     QueuedCompletionsService? queued,
   }) : _events = events,
        _hermes = hermes,
        _queued = queued,
        blocks = blocks ?? MessageBlocks(),
+       _blockParser = blockParser ?? BlockParserWorker(),
+       _ownsBlockParser = blockParser == null,
        _now = now ?? DateTime.now,
        _pause = pause ?? Future<void>.delayed,
        _temporary = temporary ?? TemporaryChats() {
@@ -308,6 +315,8 @@ final class ChatsService {
 
   /// Each assistant message's display blocks, kept between `chats.get`s.
   final MessageBlocks blocks;
+  final BlockParser _blockParser;
+  final bool _ownsBlockParser;
 
   /// Whether this computer has a network at all, as the port last said.
   bool _online = true;
@@ -343,6 +352,7 @@ final class ChatsService {
   void dispose() {
     unawaited(_connectivity?.cancel());
     unawaited(_remaps?.cancel());
+    if (_ownsBlockParser) _blockParser.close();
   }
 
   StreamSubscription<RemapEvent>? _remaps;
@@ -355,6 +365,9 @@ final class ChatsService {
         .remapEvents
         .where((event) => event.entityKind == 'chat')
         .listen((event) {
+          // Stored there now, it no longer counts as made here: the server's
+          // last search answer, from before, does not have it.
+          _recentSearch.forget();
           _events?.emit(
             ConduitEventSpecs.routeRemap,
             RouteRemap(fromId: event.fromId, toId: event.toId),
@@ -422,10 +435,13 @@ final class ChatsService {
       });
     }
 
-    void follow<T>(ProviderListenable<T> provider) {
+    void follow<T>(ProviderListenable<T> provider, {bool foundBy = false}) {
       try {
         _container.listen<T>(provider, (previous, next) {
-          if (previous != next) relist();
+          if (previous == next) return;
+          // The server's last search answer predates it.
+          if (foundBy) _recentSearch.forget();
+          relist();
         });
       } on Object catch (error) {
         DebugLogger.error(
@@ -441,9 +457,11 @@ final class ChatsService {
     follow(chatMarkUnreadSupportedProvider);
     follow(foldersAvailableProvider);
     follow(isOnlineProvider);
-    // A chat that starts or stops answering, or waiting for an approval.
-    follow(answeringChatIdsProvider);
-    follow(awaitingApprovalChatIdsProvider);
+    // A chat that starts or stops answering, or waiting for an approval: an
+    // answer that lands, whichever host or backend wrote it, changes what a
+    // search finds.
+    follow(answeringChatIdsProvider, foundBy: true);
+    follow(awaitingApprovalChatIdsProvider, foundBy: true);
   }
 
   final ProviderContainer _container;
@@ -467,6 +485,9 @@ final class ChatsService {
   /// Shared chats opened from their links, read-only.
   final SharedLinkChats _sharedLinks = SharedLinkChats();
 
+  /// The server's last search answer, reused for a few seconds.
+  late final RecentServerSearch _recentSearch = RecentServerSearch(now: _now);
+
   Conversations get _conversations =>
       _container.read(conversationsProvider.notifier);
 
@@ -489,11 +510,14 @@ final class ChatsService {
 
   /// The list as this device has it now, asking for no pull.
   Future<ChatList> _listed() async {
-    final conversations = await readSettled(
-      _container,
-      conversationsProvider.future,
+    final results = await Future.wait<Object?>(<Future<Object?>>[
+      readSettled(_container, conversationsProvider.future),
+      _folders(),
+    ]);
+    return _project(
+      results[0]! as List<Conversation>,
+      results[1]! as List<FolderSummary>,
     );
-    return _project(conversations, await _folders());
   }
 
   /// How long a list-prompted pull suppresses the next.
@@ -551,8 +575,12 @@ final class ChatsService {
   Future<List<FolderSummary>> _folders() async {
     try {
       final folders = await readSettled(_container, foldersProvider.future);
+      // Open or closed as the phone's sidebar shows it now, where one is.
+      final shown = _container.read(expandedFoldersProvider);
       return <FolderSummary>[
-        for (final folder in folders) folderSummaryOf(folder),
+        for (final folder in folders)
+          folderSummaryOf(folder)
+              .copyWith(expanded: shown[folder.id] ?? folder.isExpanded),
       ];
     } on Object catch (error) {
       DebugLogger.error('folders-failed', scope: 'daemon/chats', error: error);
@@ -605,6 +633,32 @@ final class ChatsService {
     return _listed();
   }
 
+  /// Fetches the next older page of messages for a remotely paged chat.
+  Future<ChatOlderResult> loadOlder(String id) async {
+    if (_moved(id) case final moved?) id = await moved;
+    if (hermesSessionOf(id) case final sessionId? when _hermes != null) {
+      final page = await _hermes.loadOlder(sessionId);
+      turns?.prependOpenMessages(
+        id,
+        page.messages,
+        reset: page.reset,
+        wholeWindow: !page.hasOlder,
+      );
+      // A reset replaces the window's messages: the scope's, which keep what
+      // only this chat holds (a prompt kept off a declined model switch, its
+      // note, the turn running here), not the server's rows alone.
+      final messages = page.reset
+          ? turns?.openMessages(id) ?? page.messages
+          : page.messages;
+      return ChatOlderResult(
+        messages: await _messages(messages),
+        hasOlder: page.hasOlder,
+        reset: page.reset,
+      );
+    }
+    return const ChatOlderResult();
+  }
+
   /// The account in charge now, for a request that checks it again after
   /// its wait.
   AccountScope captureAccount() => AccountScope.capture(_container);
@@ -617,9 +671,15 @@ final class ChatsService {
   Future<ChatDetail?> get(String id) async {
     // A shared chat opened from its link: what was read then, read-only.
     if (mutations.isSharedLinkChatId(id)) {
+      final account = captureAccount();
       final shared = _sharedLinks.read(id);
       if (shared == null) return null;
       final conversation = shared.conversation;
+      final parsedMessages = await _messages(
+        conversation.messages,
+        conversation: conversation,
+      );
+      if (!account.isCurrent || _sharedLinks.read(id) == null) return null;
       return ChatDetail(
         summary: ChatSummary(
           id: id,
@@ -627,7 +687,7 @@ final class ChatsService {
           updatedAtMs: conversation.updatedAt.millisecondsSinceEpoch,
           readOnly: true,
         ),
-        messages: _messages(conversation.messages, conversation: conversation),
+        messages: parsedMessages,
         readOnly: true,
         // Open WebUI's shared page offers Run as a chat does.
         abilities: ChatAbilities(runCode: _runsCode(conversation)),
@@ -646,69 +706,88 @@ final class ChatsService {
       // turn, with all it showed, under the names the scope answers to.
       // Hermes's record has a row a tool step, which a turn's last row
       // only partly says.
-      List<core.ChatMessage>? shown;
-      while (shown == null) {
+      while (true) {
+        final connection = hermes.connection.gateway;
+        final List<core.ChatMessage> messages;
+        final int forgotten;
+        final int? revision;
         final open = turns?.openMessages(id);
         if (open != null && open.isNotEmpty) {
-          shown = open;
-          break;
+          forgotten = hermes.forgets(sessionId);
+          revision = turns?.staleHermesRevision(id);
+          messages = open;
+        } else {
+          final staleRevision = turns?.staleHermesRevision(id);
+          if (staleRevision == null) {
+            forgotten = hermes.forgets(sessionId);
+            final read = await hermes.transcript(sessionId);
+            // A restore or undo while this read was out: it may hold turns
+            // that one took off. The chat is read again as it is now.
+            if (hermes.forgets(sessionId) != forgotten) continue;
+            revision = null;
+            messages = read;
+          } else {
+            // A chat a restore or undo left stale is shown only as the
+            // gateway has it: a read that failed, or one no client was there
+            // to make, shows nothing of what it held before.
+            final List<core.ChatMessage>? read;
+            try {
+              read = await hermes.gatewayTranscript(sessionId);
+            } on Object catch (error) {
+              throw _staleNotRead(error);
+            }
+            if (read == null) throw _staleNotRead(null);
+            // Another restore or undo since this read began: it may hold turns
+            // that one took off, so it is neither installed nor shown. The chat
+            // is read again as it is now.
+            if (turns?.staleHermesRevision(id) != staleRevision) continue;
+            turns?.adoptHermesRead(
+              id,
+              read,
+              connection: connection,
+              revision: staleRevision,
+            );
+            forgotten = hermes.forgets(sessionId);
+            revision = turns?.staleHermesRevision(id);
+            messages = read;
+          }
         }
-        final connection = hermes.connection.gateway;
-        final revision = turns?.staleHermesRevision(id);
-        if (revision == null) {
-          final forgotten = hermes.forgets(sessionId);
-          final read = await hermes.transcript(sessionId);
-          // A restore or undo while this read was out: it may hold turns
-          // that one took off. The chat is read again as it is now.
-          if (hermes.forgets(sessionId) != forgotten) continue;
-          shown = read;
-          break;
+        final window = hermes.pagedWindow(sessionId);
+        final title =
+            await hermes.titleOf(sessionId) ??
+            (messages.isEmpty ? '' : messages.first.content.split('\n').first);
+        final parsedMessages = await _messages(messages);
+        // A restore, undo, or gateway reconnect while title or parsing ran:
+        // the transcript read above may include removed turns, so read again.
+        // So too an older page that came in meanwhile: what this answer says
+        // of older rows is the window's as it is now.
+        if (hermes.forgets(sessionId) != forgotten ||
+            turns?.staleHermesRevision(id) != revision ||
+            hermes.connection.gateway != connection ||
+            !identical(hermes.pagedWindow(sessionId), window)) {
+          continue;
         }
-        // A chat a restore or undo left stale is shown only as the
-        // gateway has it: a read that failed, or one no client was there
-        // to make, shows nothing of what it held before.
-        final List<core.ChatMessage>? read;
-        try {
-          read = await hermes.gatewayTranscript(sessionId);
-        } on Object catch (error) {
-          throw _staleNotRead(error);
-        }
-        if (read == null) throw _staleNotRead(null);
-        // Another restore or undo since this read began: it may hold turns
-        // that one took off, so it is neither installed nor shown. The chat
-        // is read again as it is now.
-        if (turns?.staleHermesRevision(id) != revision) continue;
-        shown = read;
-        turns?.adoptHermesRead(
-          id,
-          read,
-          connection: connection,
-          revision: revision,
+        return ChatDetail(
+          summary: ChatSummary(
+            id: id,
+            title: title,
+            updatedAtMs: DateTime.now().millisecondsSinceEpoch,
+          ),
+          messages: parsedMessages,
+          // Its history's actions, its agent's work, and its context
+          // window and usage.
+          abilities: hermes.abilities(sessionId),
+          hermes: hermes.chatState(sessionId),
+          hasOlder: hermes.hasOlder(sessionId),
         );
       }
-      final messages = shown;
-      return ChatDetail(
-        summary: ChatSummary(
-          id: id,
-          title:
-              await hermes.titleOf(sessionId) ??
-              (messages.isEmpty
-                  ? ''
-                  : messages.first.content.split('\n').first),
-          updatedAtMs: DateTime.now().millisecondsSinceEpoch,
-        ),
-        messages: _messages(messages),
-        // Its history's actions, its agent's work, and its context
-        // window and usage.
-        abilities: hermes.abilities(sessionId),
-        hermes: hermes.chatState(sessionId),
-      );
     }
     // Never in the database, so never in the list. The transcript lives
     // only in the daemon's memory. Known by membership rather than by the
     // `local:` prefix, which a direct chat awaiting its first sync to Open
     // WebUI also carries -- and that one *is* in the database.
     if (_temporary.contains(id)) {
+      final account = captureAccount();
       final messages = _temporary.transcript(id);
       final now = DateTime.now();
       final title = messages.isEmpty
@@ -721,21 +800,29 @@ final class ChatsService {
         updatedAt: now,
         messages: messages,
       );
+      final parsedMessages = await _messages(
+        messages,
+        conversation: conversation,
+      );
+      final abilities = await _abilities(conversation, temporary: true);
+      if (!account.isCurrent || !_temporary.contains(id)) return null;
       return ChatDetail(
         summary: ChatSummary(
           id: id,
           title: title,
           updatedAtMs: now.millisecondsSinceEpoch,
         ),
-        messages: _messages(messages, conversation: conversation),
+        messages: parsedMessages,
         temporary: true,
-        abilities: await _abilities(conversation, temporary: true),
+        abilities: abilities,
       );
     }
+    final account = captureAccount();
     final conversations = await readSettled(
       _container,
       conversationsProvider.future,
     );
+    if (!account.isCurrent) return null;
     // Only the pages the sidebar has loaded. A conversation further back --
     // a search hit, a `conduit://` link, a notification -- is still one to
     // open, so its absence here only means loading it without an envelope.
@@ -781,16 +868,19 @@ final class ChatsService {
     final shareId = conversation.shareId;
     final queued =
         await _queued?.forChat(id) ?? const <String, QueuedCompletionDto>{};
+    final parsedMessages = await _messages(
+      conversation.messages,
+      conversation: conversation,
+      queued: queued,
+    );
+    final abilities = await _abilities(conversation);
+    if (!account.isCurrent) return null;
     return ChatDetail(
       summary: opened,
-      messages: _messages(
-        conversation.messages,
-        conversation: conversation,
-        queued: queued,
-      ),
+      messages: parsedMessages,
       systemPrompt: prompt == null || prompt.isEmpty ? null : prompt,
       readOnly: opened.readOnly,
-      abilities: await _abilities(conversation),
+      abilities: abilities,
       shareId: shareId == null || shareId.isEmpty ? null : shareId,
       tasks: chatTaskDtos(conversation.metadata),
     );
@@ -897,10 +987,7 @@ final class ChatsService {
       stale: (offered) => !offered,
     );
     account.require('running the code');
-    if (api == null ||
-        auth == null ||
-        !offered ||
-        !_runsCode(conversation)) {
+    if (api == null || auth == null || !offered || !_runsCode(conversation)) {
       throw const RpcError(
         code: ConduitErrorCodes.unsupported,
         debugMessage: 'this chat\'s server does not run code',
@@ -984,12 +1071,18 @@ final class ChatsService {
     };
   }
 
-  /// Full-text search over titles and message bodies.
+  /// The core's chat search ([searchChats]), as the phone's sidebar runs
+  /// it: the account in charge's server while it answers, merged with the
+  /// chats kept on this device; this device's copy without it.
   ///
-  /// Uses the database's FTS index rather than filtering the loaded page in
-  /// memory: the sidebar holds one page, and a search that only looked at
-  /// what is already on screen would silently miss everything older -- which
-  /// is worse than no search, because it looks like it worked.
+  /// Each hit carries the chat's summary when the list holds it, for a
+  /// row's menus and markers, and the list's title and time. A newer query
+  /// does not cancel an older one here: several windows and the palette
+  /// search at once, and each drops the answers it no longer wants.
+  ///
+  /// A window searches again on every `chats.changed` and sync step, which
+  /// come a chat at a time during a pull: the server's answer to the same
+  /// words is reused for a few seconds ([_recentSearch]).
   Future<ChatSearchResults> search(ChatSearchQuery query) async {
     final trimmed = query.query.trim();
     // An empty query is not a search for everything. Returning the whole
@@ -997,79 +1090,114 @@ final class ChatsService {
     // slowest things the app can do.
     if (trimmed.isEmpty) return const ChatSearchResults();
 
-    // `tag:name` is a filter, not a phrase: Open WebUI's own search box
-    // reads it the same way. The server answers it, because the local list
-    // deliberately does not carry each chat's tags.
-    if (trimmed.toLowerCase().startsWith('tag:')) {
-      return _searchByTag(trimmed.substring(4).trim(), limit: query.limit);
+    final account = AccountScope.capture(_container);
+    // Read, whole, before the search reads the stores: a pull that ends
+    // after this did not fill what the search reads, and only makes this
+    // say "not complete". A read that fails says so too.
+    final copyComplete = await _storedCopyCompleteOrNot();
+    // That read waits on the database: another account in charge since is
+    // not asked these words.
+    account.require('the search began');
+    final ChatSearchAnswer answer;
+    try {
+      answer = await searchChats(
+        _container.read(chatSearchSourcesProvider),
+        trimmed,
+        limit: query.limit,
+        recent: _recentSearch,
+      );
+    } on TagSearchUnavailable {
+      throw const RpcError(
+        code: ConduitErrorCodes.unauthenticated,
+        debugMessage: 'sign in to Open WebUI to search by tag',
+      );
     }
-
-    // The account in charge's: LibreChat's own database while it owns the
-    // chats.
-    final libreChat =
-        _container.read(primaryAccountKindProvider) ==
-        PrimaryAccountKind.libreChat;
-    final database = libreChat
-        ? _container
-              .read(chatDatabaseRepositoryProvider)
-              .libreChatLocation
-              ?.database
-        : _container.read(appDatabaseProvider);
-    if (database == null) {
-      // No local database yet -- the account has not been certified. Falling
-      // back to a title scan of the loaded page would be worse than saying
-      // nothing, because a few results look like all of them.
-      return const ChatSearchResults(complete: false);
-    }
-
-    final hits = await database.searchDao.search(trimmed, limit: query.limit);
-    final sync = _container.read(syncEngineProvider);
+    // Asked again for a local-only answer: a pull that started after the
+    // first check may still be bringing chats in. Before the account check
+    // below, as it waits on the database.
+    final complete =
+        !answer.unreadStore &&
+        (!answer.localOnly ||
+            (copyComplete && await _storedCopyCompleteOrNot()));
+    // Found for the account that was in charge, not this one.
+    account.require('the search answered');
+    final listed = <String, Conversation>{
+      for (final conversation
+          in _container.read(conversationsProvider).value ??
+              const <Conversation>[])
+        conversationScopedId(conversation): conversation,
+    };
     return ChatSearchResults(
-      // Incomplete until a full sync has succeeded at least once, and while
-      // one is running. The watermark is only set by a successful cycle, so
-      // its absence means the index has never been known complete.
-      // LibreChat's list is whole once its sync has pulled it, which the
-      // list answering already waited for.
-      complete:
-          libreChat ||
-          (sync.phase == SyncPhase.idle &&
-              sync.lastSuccessUpdatedAtWatermark != null),
-      hits: hits
-          .map(
-            (hit) => ChatSearchHit(
-              chatId: hit.chatId,
-              title: hit.title,
+      complete: complete,
+      hits: <ChatSearchHit>[
+        for (final found in answer.chats)
+          if (listed[conversationScopedId(found.conversation)]
+              case final conversation?)
+            // The list's own copy: a server answer reused for a few seconds
+            // may predate a rename.
+            ChatSearchHit(
+              chatId: found.conversation.id,
+              title: conversation.title,
               // As the index produced it. Re-deriving a snippet in the UI
               // would mean reimplementing the tokenizer to agree with it.
-              snippet: hit.snippet,
-              // `SearchHit.updatedAt` is epoch *seconds* -- the chat rows
-              // store Open WebUI's own units -- while the wire carries
-              // milliseconds. Passing it through unscaled dates every result
-              // to 1970.
-              updatedAtMs: hit.updatedAt * 1000,
+              snippet: found.snippet,
+              updatedAtMs: conversation.updatedAt.millisecondsSinceEpoch,
+              summary: _summarize(conversation),
+            )
+          else
+            ChatSearchHit(
+              chatId: found.conversation.id,
+              title: found.conversation.title,
+              snippet: found.snippet,
+              updatedAtMs: found.conversation.updatedAt.millisecondsSinceEpoch,
             ),
-          )
-          .toList(growable: false),
+      ],
     );
   }
 
-  Future<ChatSearchResults> _searchByTag(
-    String name, {
-    required int limit,
-  }) async {
-    if (name.isEmpty) return const ChatSearchResults();
-    final rows = await _api.getChatsByTag(name, limit: limit);
-    return ChatSearchResults(
-      hits: <ChatSearchHit>[
-        for (final row in rows)
-          ChatSearchHit(
-            chatId: '${row['id']}',
-            title: '${row['title'] ?? ''}',
-            // Epoch seconds from the server, like the local rows.
-            updatedAtMs: ((row['updated_at'] as num?) ?? 0).toInt() * 1000,
-          ),
-      ],
-    );
+  /// Tells the windows of a change made here to the account's chats, and
+  /// forgets the server's last search answer, which predates it.
+  void _announceChange(ChatsChanged changed) {
+    _recentSearch.forget();
+    _events?.emit(ConduitEventSpecs.chatsChanged, changed);
+  }
+
+  /// [_storedCopyComplete], a read that fails counting as "not complete".
+  Future<bool> _storedCopyCompleteOrNot() =>
+      _storedCopyComplete().catchError((Object error) {
+        DebugLogger.error(
+          'copy-complete-failed',
+          scope: 'daemon/chats',
+          error: error,
+        );
+        return false;
+      });
+
+  /// Whether this device's copy of the account's chats has had its first
+  /// full pull: its store is open, a pull of every list it syncs (for
+  /// LibreChat, the live list and the archive) has succeeded, and none runs
+  /// now. Each list's watermark is only set by a successful pass. A chat a
+  /// later pull could not fetch is not looked for here.
+  Future<bool> _storedCopyComplete() async {
+    final repository = _container.read(chatDatabaseRepositoryProvider);
+    if (_container.read(primaryAccountKindProvider) ==
+        PrimaryAccountKind.libreChat) {
+      final database = repository.libreChatLocation?.database;
+      if (database == null) return false;
+      // The archive is listed and pulled apart, with a marker of its own.
+      for (final key in const [
+        LibreChatSyncEngine.watermarkKey,
+        LibreChatSyncEngine.archivedWatermarkKey,
+      ]) {
+        if (await database.syncMetaDao.getValue(key) == null) return false;
+      }
+      // After the reads: a pull that started during them is seen.
+      return !(_container.read(libreChatSyncEngineProvider)?.pulling ?? false);
+    }
+    if (repository.openWebUiLocation == null) return false;
+    final sync = _container.read(syncEngineProvider);
+    return sync.phase == SyncPhase.idle &&
+        sync.lastSuccessUpdatedAtWatermark != null;
   }
 
   // -----------------------------------------------------------------------
@@ -1162,7 +1290,7 @@ final class ChatsService {
     }
     if (changedAccount()) return;
     _container.invalidate(loadConversationProvider(chatId));
-    _events?.emit(ConduitEventSpecs.chatsChanged, ChatsChanged(chatId: chatId));
+    _announceChange(ChatsChanged(chatId: chatId));
   }
 
   static List<TagDto> _tagsFrom(List<Map<String, dynamic>> rows) => <TagDto>[
@@ -1245,7 +1373,8 @@ final class ChatsService {
   }
 
   /// Direct's local chats and LibreChat's are archived where they are kept;
-  /// the rest on the server.
+  /// the rest on the server. Each leaves the chat the app shows, by the
+  /// core's rule, once archived.
   Future<void> _archive(String id, bool value) async {
     if (_isDirectLocal(id)) {
       return mutations.archiveConversation(_container, id, value);
@@ -1253,7 +1382,14 @@ final class ChatsService {
     if (_isLibreChat(id)) {
       return archiveConversation(_container, _libreChatScoped(id), value);
     }
-    await _onServer(id, (api) => api.archiveConversation(id, value));
+    // The chat the app shows leaves the screen by the core's rule, as the
+    // sidebar's archive leaves it.
+    await archiveOpenWebUiConversation(
+      _container,
+      id,
+      value,
+      () => _onServer(id, (api) => api.archiveConversation(id, value)),
+    );
   }
 
   /// Makes [change], a pin or archive of Open WebUI chat [id] that this
@@ -1570,9 +1706,7 @@ final class ChatsService {
       }
       if (!account.isCurrent) return;
       try {
-        await _container
-            .read(syncEngineProvider.notifier)
-            .pullChatNow(current);
+        await _container.read(syncEngineProvider.notifier).pullChatNow(current);
       } on Object catch (error) {
         DebugLogger.error('pull-failed', scope: 'daemon/chats', error: error);
       }
@@ -1747,7 +1881,7 @@ final class ChatsService {
         request.chatId,
         upToMessageId: request.messageId,
       );
-      _events?.emit(ConduitEventSpecs.chatsChanged, const ChatsChanged());
+      _announceChange(const ChatsChanged());
       return ChatForked(chatId: copy.id);
     }
     final conversation = await _load(request.chatId);
@@ -1761,7 +1895,7 @@ final class ChatsService {
     } on ChatBranchException catch (error) {
       throw branchError(error);
     }
-    _events?.emit(ConduitEventSpecs.chatsChanged, const ChatsChanged());
+    _announceChange(const ChatsChanged());
     return ChatForked(chatId: outcome.chatId);
   }
 
@@ -1772,14 +1906,14 @@ final class ChatsService {
   Future<ChatForked> clone(String chatId) async {
     final account = AccountScope.capture(_container);
     if (_moved(chatId) case final moved?) chatId = await moved;
-    _refuseWhileAnswering(chatId);
     if (_isLibreChat(chatId)) {
+      _refuseWhileAnswering(chatId);
       try {
         final copy = await copyLibreChatConversation(_container, chatId);
         // The copy is the asking account's: another in charge since hears
         // nothing of it.
         if (account.isCurrent) {
-          _events?.emit(ConduitEventSpecs.chatsChanged, const ChatsChanged());
+          _announceChange(const ChatsChanged());
         }
         return ChatForked(chatId: copy.id);
       } on LibreChatApiException catch (error) {
@@ -1790,19 +1924,21 @@ final class ChatsService {
         );
       }
     }
-    // What this device changed goes first: the server copies its own copy.
-    await _drain();
     final conversation = await _loadFor(account, chatId);
     final String copyId;
     try {
-      copyId = await cloneChatOnServer(_container, conversation: conversation);
+      copyId = await cloneChatOnServer(
+        _container,
+        conversation: conversation,
+        answering: () => turns?.isRunning(chatId) ?? false,
+      );
     } on ChatBranchException catch (error) {
       throw branchError(error);
     }
     // The copy is the asking account's: another in charge since hears
     // nothing of it.
     if (account.isCurrent) {
-      _events?.emit(ConduitEventSpecs.chatsChanged, const ChatsChanged());
+      _announceChange(const ChatsChanged());
     }
     return ChatForked(chatId: copyId);
   }
@@ -1924,7 +2060,7 @@ final class ChatsService {
     // The copy is the asking account's: another in charge since hears
     // nothing of it.
     if (account.isCurrent) {
-      _events?.emit(ConduitEventSpecs.chatsChanged, const ChatsChanged());
+      _announceChange(const ChatsChanged());
     }
     return ChatForked(chatId: copyId);
   }
@@ -2044,7 +2180,7 @@ final class ChatsService {
     if (!account.isCurrent) return null;
     turns?.forgetIdle(chatId);
     _container.invalidate(loadConversationProvider(chatId));
-    _events?.emit(ConduitEventSpecs.chatsChanged, ChatsChanged(chatId: chatId));
+    _announceChange(ChatsChanged(chatId: chatId));
     final chat = await get(chatId);
     // Read after a wait: another account in charge by then is not answered
     // with its chat of that id. The change landed; no chat says so.
@@ -2319,19 +2455,12 @@ final class ChatsService {
               .read(syncEngineProvider.notifier)
               .pullChatNow(current);
         } on Object catch (error) {
-          DebugLogger.error(
-            'pull-failed',
-            scope: 'daemon/chats',
-            error: error,
-          );
+          DebugLogger.error('pull-failed', scope: 'daemon/chats', error: error);
         }
         if (account.isCurrent) {
           turns?.forgetIdle(current);
           _container.invalidate(loadConversationProvider(current));
-          _events?.emit(
-            ConduitEventSpecs.chatsChanged,
-            ChatsChanged(chatId: current),
-          );
+          _announceChange(ChatsChanged(chatId: current));
         }
       }
       final chat = account.isCurrent ? await get(current) : null;
@@ -2516,59 +2645,78 @@ final class ChatsService {
 
   /// Renames a folder the account owns.
   Future<ChatList> renameFolder(RenameFolder request) async {
-    final name = _folderName(request.name);
-    final folders = await _folders();
-    final folder = _ownFolder(folders, request.id);
-    if (folder.name == name) return list();
-    _refuseTakenName(
-      folders,
-      name: name,
-      parentId: folder.parentId,
-      except: folder.id,
+    final changed = await _folderAction(
+      (folders) => folders.renameFolder(request.id, request.name),
     );
-    await _api.updateFolder(folder.id, name: name);
-    _container
-        .read(foldersProvider.notifier)
-        .updateFolderFromRemote(
-          folder.id,
-          (current) => current.copyWith(name: name, updatedAt: _now()),
-        );
-    _afterFolderChange();
+    if (changed) _folderChanged();
     return list();
   }
 
-  /// Deletes a folder the account owns, and its subfolders with it.
-  ///
-  /// Their chats are kept, out of any folder: the sync engine's own folder
-  /// delete asks the server for exactly that (`delete_contents=false`), and
-  /// a folder is a way of filing chats, not a reason to lose them. Open
-  /// WebUI moves them without touching their `updated_at`, so no pull would
-  /// notice; the loaded ones are moved here too.
-  Future<ChatList> deleteFolder(String folderId) async {
-    final folders = await _folders();
-    final folder = _ownFolder(folders, folderId);
-    final subtree = folderSubtree(folders, folder.id);
-    final conversations = await readSettled(
-      _container,
-      conversationsProvider.future,
+  /// Moves a folder the account owns into another of its own, or to the top
+  /// level.
+  Future<ChatList> moveFolder(MoveFolder request) async {
+    final changed = await _folderAction(
+      (folders) => folders.moveFolder(request.id, request.parentId),
     );
-    final kept = <String>[
-      for (final chat in conversations)
-        if (subtree.contains(chat.folderId)) chat.id,
-    ];
-    await _api.deleteFolderRaw(folder.id, deleteContents: false);
-    final notifier = _container.read(foldersProvider.notifier);
-    for (final id in subtree) {
-      notifier.removeFolderFromRemote(id);
-    }
-    for (final id in kept) {
-      _conversations.updateConversationFromRemote(
-        id,
-        (chat) => chat.copyWith(folderId: null),
-      );
-    }
-    _afterFolderChange();
+    if (changed) _folderChanged();
     return list();
+  }
+
+  /// Deletes a folder the account owns, and its subfolders with it. Their
+  /// chats are kept, out of any folder (the core's `Folders.deleteFolder`).
+  Future<ChatList> deleteFolder(String folderId) async {
+    await _folderAction((folders) => folders.deleteFolder(folderId));
+    _folderChanged();
+    return list();
+  }
+
+  /// Opens or closes a folder, as the phone's sidebar does: on the phone's
+  /// own host that sidebar follows, and the choice is kept on the server.
+  Future<ChatList> setFolderExpanded(SetFolderExpanded request) async {
+    await _folderAction((folders) async {
+      // Loaded first, so a folder that is not there is refused.
+      await _folders();
+      await folders.setFolderExpanded(request.id, request.expanded);
+    });
+    _folderChanged();
+    return list();
+  }
+
+  /// Runs a folder action of the core, with its refusals as the errors the
+  /// other `folders.*` methods answer with.
+  Future<T> _folderAction<T>(Future<T> Function(Folders folders) run) async {
+    try {
+      return await run(_container.read(foldersProvider.notifier));
+    } on FolderActionException catch (error) {
+      throw switch (error.reason) {
+        FolderActionFailure.unavailable => const RpcError(
+          code: ConduitErrorCodes.unsupported,
+          debugMessage: 'folders are off for this account or server',
+        ),
+        FolderActionFailure.notFound => const RpcError(
+          code: ConduitErrorCodes.notFound,
+          debugMessage: 'no such folder',
+        ),
+        FolderActionFailure.notOwner => const RpcError(
+          code: ConduitErrorCodes.unsupported,
+          debugMessage:
+              "only a folder's owner may rename, move or delete it, "
+              'and only into its own folders',
+        ),
+        FolderActionFailure.emptyName => const RpcError(
+          code: ConduitErrorCodes.invalidParams,
+          debugMessage: 'a folder name must not be empty',
+        ),
+        FolderActionFailure.nameTaken => const RpcError(
+          code: ConduitErrorCodes.conflict,
+          debugMessage: 'a folder of that name is already there',
+        ),
+        FolderActionFailure.intoItself => const RpcError(
+          code: ConduitErrorCodes.invalidParams,
+          debugMessage: 'a folder cannot go into itself or a subfolder',
+        ),
+      };
+    }
   }
 
   /// [name] trimmed, or refused when that leaves nothing.
@@ -2581,25 +2729,6 @@ final class ChatsService {
       );
     }
     return trimmed;
-  }
-
-  /// The account's own folder [id]: another user's, shared with it, takes
-  /// no rename or delete from anyone but its owner.
-  static FolderSummary _ownFolder(List<FolderSummary> folders, String id) {
-    final folder = folders.where((f) => f.id == id).firstOrNull;
-    if (folder == null) {
-      throw RpcError(
-        code: ConduitErrorCodes.notFound,
-        debugMessage: 'no folder $id',
-      );
-    }
-    if (folder.shared) {
-      throw const RpcError(
-        code: ConduitErrorCodes.unsupported,
-        debugMessage: "only a folder's owner may rename or delete it",
-      );
-    }
-    return folder;
   }
 
   /// Open WebUI keeps one folder of a name (in any case) per parent, and
@@ -2632,6 +2761,11 @@ final class ChatsService {
     refreshConversationsCache(_container, includeFolders: true);
     _events?.emit(ConduitEventSpecs.chatsChanged, const ChatsChanged());
   }
+
+  /// After a folder action of the core, which refreshed what it caches:
+  /// every window lists again.
+  void _folderChanged() =>
+      _events?.emit(ConduitEventSpecs.chatsChanged, const ChatsChanged());
 
   Future<ChatList> move(MoveChat request) async {
     if (_moved(request.chatId) case final moved?) {
@@ -2841,6 +2975,8 @@ final class ChatsService {
   /// of the local database, so invalidating alone would re-read the same
   /// stale rows and report the rename as having done nothing.
   Future<ChatList> _refresh() async {
+    // The server's answer to a search predates this change.
+    _recentSearch.forget();
     await _pull('chats.mutation');
     _container.invalidate(conversationsProvider);
     return list();
@@ -2890,26 +3026,81 @@ final class ChatsService {
   /// chat they belong to, which decides whether a failed answer offers Retry
   /// Without Reasoning Effort. [queued] holds the answers waiting to go out,
   /// by id.
-  List<ChatMessageDto> _messages(
+  Future<List<ChatMessageDto>> _messages(
     List<core.ChatMessage> messages, {
     Conversation? conversation,
     Map<String, QueuedCompletionDto> queued =
         const <String, QueuedCompletionDto>{},
-  }) {
+  }) async {
     final byId = <String, core.ChatMessage>{
       for (final message in messages) message.id: message,
     };
     final models = _modelsById();
     final citations = ConversationCitations(messages);
+
+    final carriedByMessage = <List<core.ChatSourceReference>>[];
+    final versionCarriedByMessage = <List<List<core.ChatSourceReference>>>[];
+    final entries = <PreparedBlockEntry>[];
+    final messageEntryIndex = List<int>.filled(messages.length, -1);
+    final versionEntryIndices = <List<int>>[];
+
+    for (var i = 0; i < messages.length; i++) {
+      final message = messages[i];
+      final assistant = message.role == 'assistant';
+      final carriedHere = assistant
+          ? citations.carriedSources(message)
+          : const <core.ChatSourceReference>[];
+      carriedByMessage.add(carriedHere);
+      final vCarried = <List<core.ChatSourceReference>>[
+        for (final version in message.versions)
+          assistant
+              ? citations.carriedSources(
+                  message,
+                  content: version.content,
+                  sources: version.sources,
+                )
+              : const <core.ChatSourceReference>[],
+      ];
+      versionCarriedByMessage.add(vCarried);
+      final vIndices = List<int>.filled(message.versions.length, -1);
+      if (assistant) {
+        for (var v = 0; v < message.versions.length; v++) {
+          vIndices[v] = entries.length;
+          entries.add(
+            MessageBlocks.entryForVersion(
+              message,
+              message.versions[v],
+              carried: vCarried[v],
+            ),
+          );
+        }
+        messageEntryIndex[i] = entries.length;
+        entries.add(
+          MessageBlocks.entryForMessage(message, carried: carriedHere),
+        );
+      }
+      versionEntryIndices.add(vIndices);
+    }
+
+    final prepared = await blocks.prepare(entries, _blockParser);
+
     return <ChatMessageDto>[
-      for (final message in messages)
+      for (var i = 0; i < messages.length; i++)
         _message(
-          message,
-          parent: byId[message.metadata?['parentId']?.toString()],
+          messages[i],
+          parent: byId[messages[i].metadata?['parentId']?.toString()],
           conversation: conversation,
           models: models,
-          queued: queued[message.id],
-          citations: citations,
+          queued: queued[messages[i].id],
+          carriedHere: carriedByMessage[i],
+          versionsCarried: versionCarriedByMessage[i],
+          parsedMessage: messageEntryIndex[i] >= 0
+              ? prepared[messageEntryIndex[i]]
+              : null,
+          parsedVersions: <ParsedBlocks?>[
+            for (final idx in versionEntryIndices[i])
+              idx >= 0 ? prepared[idx] : null,
+          ],
         ),
     ];
   }
@@ -2943,20 +3134,12 @@ final class ChatsService {
     Conversation? conversation,
     Map<String, Model> models = const <String, Model>{},
     QueuedCompletionDto? queued,
-    required ConversationCitations citations,
+    required List<core.ChatSourceReference> carriedHere,
+    required List<List<core.ChatSourceReference>> versionsCarried,
+    required ParsedBlocks? parsedMessage,
+    required List<ParsedBlocks?> parsedVersions,
   }) {
     final assistant = message.role == 'assistant';
-    List<core.ChatSourceReference> carried({
-      String? content,
-      List<core.ChatSourceReference>? sources,
-    }) => assistant
-        ? citations.carriedSources(message, content: content, sources: sources)
-        : const <core.ChatSourceReference>[];
-    final carriedHere = carried();
-    final versionsCarried = [
-      for (final version in message.versions)
-        carried(content: version.content, sources: version.sources),
-    ];
     // A question more than one model answered: its answers, by column.
     final group = assistant && message.versions.isNotEmpty
         ? ChatComparisonGroup.fromMessage(message)
@@ -2994,16 +3177,9 @@ final class ChatsService {
               version.usage,
               contextLength: _contextLength(version.model, models),
             ),
-            blocks: assistant
-                ? blocks.forVersion(
-                    message,
-                    version,
-                    carried: versionsCarried[index],
-                  )
-                : const <MessageBlockDto>[],
-            artifacts: assistant
-                ? MessageBlocks.artifacts(version.content)
-                : const <ArtifactDto>[],
+            blocks: parsedVersions[index]?.blocks ?? const <MessageBlockDto>[],
+            artifacts:
+                parsedVersions[index]?.artifacts ?? const <ArtifactDto>[],
             slot: compared ? (version.modelIdx ?? 0) : null,
             merged: _mergedText(version.merged),
             streaming: unfinished.contains(version.id),
@@ -3022,10 +3198,8 @@ final class ChatsService {
         _ => null,
       },
       files: chatFileDtos(message.files),
-      blocks: blocks.forMessage(message, carried: carriedHere),
-      artifacts: assistant
-          ? MessageBlocks.artifacts(message.content)
-          : const <ArtifactDto>[],
+      blocks: parsedMessage?.blocks ?? const <MessageBlockDto>[],
+      artifacts: parsedMessage?.artifacts ?? const <ArtifactDto>[],
       parentId: message.metadata?['parentId']?.toString(),
       slot: compared ? message.modelSlot : null,
       merged: merged == null || merged.isEmpty ? null : merged,

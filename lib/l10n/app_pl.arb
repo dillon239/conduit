@@ -763,9 +763,13 @@
     "description": "Header for toggle filters section."
   },
   "composerDraftLoadFailed": "Nie udało się wczytać zapisanej wersji roboczej. Spróbuj ponownie, zanim ją zastąpisz.",
-  "@composerDraftLoadFailed": {"description": "Local input draft could not be read; retry leaves the stored draft untouched."},
+  "@composerDraftLoadFailed": {
+    "description": "Local input draft could not be read; retry leaves the stored draft untouched."
+  },
   "composerDraftSaveFailed": "Nie udało się zapisać wersji roboczej na tym urządzeniu. Pozostaw aplikację otwartą i spróbuj ponownie.",
-  "@composerDraftSaveFailed": {"description": "Local composer draft persistence failed; the unsent input remains on screen."},
+  "@composerDraftSaveFailed": {
+    "description": "Local composer draft persistence failed; the unsent input remains on screen."
+  },
   "savedRecording": "Zapisane nagranie",
   "recordingDiscard": "Odrzuć nagranie",
   "recordingTranscriptionFailed": "Nie udało się utworzyć transkrypcji. Nagranie jest zapisane. Spróbuj ponownie lub wybierz inną metodę transkrypcji.",
@@ -1793,17 +1797,29 @@
     "description": "Explains what the server-provided model setting does."
   },
   "messageActionsAutomatic": "Automatyczne działania",
-  "@messageActionsAutomatic": {"description": "Toggle for choosing response actions automatically from the actions eligible for each message."},
+  "@messageActionsAutomatic": {
+    "description": "Toggle for choosing response actions automatically from the actions eligible for each message."
+  },
   "messageActionsTitle": "Działania wiadomości",
-  "@messageActionsTitle": {"description": "Response action customization in Chat settings."},
+  "@messageActionsTitle": {
+    "description": "Response action customization in Chat settings."
+  },
   "messageActionsDescription": "Wybierz działania widoczne pod odpowiedziami. Przeciągnij włączone działania, aby zmienić ich kolejność. Pozostałe znajdziesz w menu Więcej.",
-  "@messageActionsDescription": {"description": "Response action customization in Chat settings."},
+  "@messageActionsDescription": {
+    "description": "Response action customization in Chat settings."
+  },
   "messageActionsInline": "Pod odpowiedziami",
-  "@messageActionsInline": {"description": "Section containing visible response actions in their chosen order."},
+  "@messageActionsInline": {
+    "description": "Section containing visible response actions in their chosen order."
+  },
   "messageActionsReorder": "Przeciągnij, aby zmienić kolejność",
-  "@messageActionsReorder": {"description": "Accessibility label for a response-action drag handle."},
+  "@messageActionsReorder": {
+    "description": "Accessibility label for a response-action drag handle."
+  },
   "messageActionsReset": "Przywróć domyślne",
-  "@messageActionsReset": {"description": "Response action customization in Chat settings."},
+  "@messageActionsReset": {
+    "description": "Response action customization in Chat settings."
+  },
   "chatSettings": "Czat",
   "@chatSettings": {
     "description": "Section header for chat-related customization options."
@@ -2006,9 +2022,13 @@
     "description": "Title for preview button."
   },
   "ttsAllLanguages": "Wszystkie języki",
-  "@ttsAllLanguages": {"description": "Short voice catalog filter label that includes every language."},
+  "@ttsAllLanguages": {
+    "description": "Short voice catalog filter label that includes every language."
+  },
   "ttsSearchVoices": "Szukaj głosów",
-  "@ttsSearchVoices": {"description": "Search field hint in the voice picker."},
+  "@ttsSearchVoices": {
+    "description": "Search field hint in the voice picker."
+  },
   "ttsSystemDefault": "Domyślny systemowy",
   "@ttsSystemDefault": {
     "description": "Label for system default voice option."
@@ -2998,9 +3018,24 @@
   "chatSettingErrorNotANumber": "Wpisz liczbę.",
   "chatSettingErrorNotAWholeNumber": "Wpisz liczbę całkowitą.",
   "chatSettingErrorRange": "Wpisz wartość od {min} do {max}.",
-  "@chatSettingErrorRange": {"placeholders": {"min": {"type": "String"}, "max": {"type": "String"}}},
+  "@chatSettingErrorRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "chatSettingErrorMinimum": "Wpisz {min} lub więcej.",
-  "@chatSettingErrorMinimum": {"placeholders": {"min": {"type": "String"}}},
+  "@chatSettingErrorMinimum": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
   "chatSettingErrorNotJson": "Wpisz słowo, np. json, lub prawidłowy schemat JSON.",
   "chatSettingErrorNotAChoice": "Wybierz obsługiwaną wartość.",
   "personalConnectionsTitle": "Połączenia osobiste",
@@ -4174,7 +4209,9 @@
     "description": "Socket health status when disconnected."
   },
   "liveConnectionRetryFailed": "Aktualizacje na żywo nadal są rozłączone. Stuknij ikonę połączenia, aby spróbować ponownie.",
-  "@liveConnectionRetryFailed": {"description": "Live update socket connection recovery in the chat toolbar."},
+  "@liveConnectionRetryFailed": {
+    "description": "Live update socket connection recovery in the chat toolbar."
+  },
   "liveConnectionDetails": "Aktualizacje na żywo są rozłączone. Wyświetl szczegóły połączenia.",
   "liveConnectionDetailsTitle": "Aktualizacje na żywo",
   "liveConnectionDetailsMessage": "Aktualizacje na żywo są rozłączone. Odpowiedzi i zmiany w czacie mogą być opóźnione. Sprawdź połączenie lub spróbuj połączyć się ponownie.",
@@ -4821,7 +4858,13 @@
   "notificationTargetTestFailed": "Nie udało się dostarczyć powiadomienia testowego.",
   "notificationTargetDelete": "Usuń miejsce docelowe",
   "notificationTargetDeleteConfirm": "Usunąć {name}? Serwer przestanie wysyłać tam powiadomienia.",
-  "@notificationTargetDeleteConfirm": {"placeholders":{"name":{"type":"String"}}},
+  "@notificationTargetDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "@notificationSystemSettingsOpenFailed": {
     "description": "Shown when the OS notification settings screen could not be launched."
   },
@@ -5054,7 +5097,9 @@
   },
   "workspaceModelBaseModelNone": "Brak (własny)",
   "workspaceModelBaseModelRequired": "Wybierz model bazowy.",
-  "@workspaceModelBaseModelRequired": {"description": "Validation shown when a non-admin model create or protected edit has no base model."},
+  "@workspaceModelBaseModelRequired": {
+    "description": "Validation shown when a non-admin model create or protected edit has no base model."
+  },
   "@workspaceModelBaseModelNone": {
     "description": "Base-model option meaning no base model is used."
   },
@@ -6626,7 +6671,9 @@
   "@applePccQuotaResetsAt": {
     "description": "Apple PCC quota reset time.",
     "placeholders": {
-      "time": {"type": "String"}
+      "time": {
+        "type": "String"
+      }
     }
   },
   "applePccShowQuotaOptions": "Pokaż opcje użycia",
@@ -6649,14 +6696,18 @@
   "@applePccContextSize": {
     "description": "Apple PCC context size label.",
     "placeholders": {
-      "tokens": {"type": "String"}
+      "tokens": {
+        "type": "String"
+      }
     }
   },
   "directContextLimit": "Limit kontekstu: {tokens}",
   "@directContextLimit": {
     "description": "Provider-neutral model context limit label.",
     "placeholders": {
-      "tokens": {"type": "String"}
+      "tokens": {
+        "type": "String"
+      }
     }
   },
   "directContextCompactionTitle": "Kompaktowanie kontekstu",
@@ -6740,11 +6791,17 @@
     "description": "Fallback description for a Hermes approval request."
   },
   "openWebUiPromptOther": "Inne",
-  "@openWebUiPromptOther": {"description": "Label for a free-form answer to an Open WebUI ask-user question."},
+  "@openWebUiPromptOther": {
+    "description": "Label for a free-form answer to an Open WebUI ask-user question."
+  },
   "openWebUiPromptAnswerHint": "Wpisz odpowiedź",
-  "@openWebUiPromptAnswerHint": {"description": "Placeholder for a free-form Open WebUI ask-user answer."},
+  "@openWebUiPromptAnswerHint": {
+    "description": "Placeholder for a free-form Open WebUI ask-user answer."
+  },
   "openWebUiPromptSubmit": "Prześlij",
-  "@openWebUiPromptSubmit": {"description": "Action that submits all answers to an Open WebUI ask-user prompt."},
+  "@openWebUiPromptSubmit": {
+    "description": "Action that submits all answers to an Open WebUI ask-user prompt."
+  },
   "hermesApprovalApproved": "Zatwierdzono ✓",
   "@hermesApprovalApproved": {
     "description": "Resolved status for an approved Hermes request."
@@ -6853,6 +6910,8 @@
   "@hermesConversationsLoadError": {
     "description": "Error shown when Hermes conversations cannot be loaded."
   },
+  "hermesSearchTitlesOnlyNoServerSearch": "To połączenie Hermes nie umie przeszukiwać treści czatów, więc przeszukiwane są tylko tytuły.",
+  "hermesSearchTitlesOnlyUnreachable": "Wyszukiwanie Hermes jest teraz niedostępne, więc przeszukiwane są tylko tytuły już wczytanych czatów.",
   "hermesSchedulesLoading": "Wczytywanie harmonogramów…",
   "@hermesSchedulesLoading": {
     "description": "Status shown while Hermes schedules are loading."
@@ -7073,6 +7132,8 @@
   "hermesAuthNative": "Natywne",
   "hermesAuthDashboard": "Panel",
   "hermesNativeSignIn": "Zaloguj się przez Hermes",
+  "hermesSwitchToNativeSignIn": "Przełącz na Zaloguj się przez Hermes",
+  "hermesNativeSignInOffer": "Ten serwer oferuje też Zaloguj się przez Hermes, które łączy się bezpośrednio, a nie przez stronę panelu. Zalogujesz się jeszcze raz; czaty i ustawienia tego połączenia pozostaną.",
   "hermesDashboardSignIn": "Otwórz logowanie do panelu",
   "hermesGatewayAccessHeaders": "Nagłówki i certyfikaty",
   "hermesGatewayAccessHeadersHelp": "Niestandardowe nagłówki żądań i zaufanie TLS dla chronionego serwera Hermes.",
@@ -7328,6 +7389,10 @@
   "@voiceBargeInDescription": {
     "description": "Explains the voice barge-in setting."
   },
+  "voiceBargeInDeviceOnlyDescription": "Wymaga rozpoznawania mowy na urządzeniu.",
+  "@voiceBargeInDeviceOnlyDescription": {
+    "description": "Explains that voice barge-in is unavailable while server speech recognition is selected."
+  },
   "voiceCallSpeakerOn": "Włącz głośnik",
   "@voiceCallSpeakerOn": {
     "description": "Tooltip for routing a voice call through the loudspeaker."
@@ -7336,46 +7401,155 @@
   "@voiceCallSpeakerOff": {
     "description": "Tooltip for disabling the loudspeaker during a voice call."
   },
-  "directMcpServersTitle": "Serwery MCP", "directMcpEmptyTitle": "Brak serwerów MCP", "directMcpReachabilityHelp": "Dodaj punkt końcowy Streamable HTTP, do którego to urządzenie ma dostęp.", "directMcpEditorTitle": "Edytuj serwer MCP", "directMcpAddTitle": "Dodaj serwer MCP", "directMcpName": "Nazwa serwera", "directMcpEndpoint": "Punkt końcowy Streamable HTTP", "directMcpBearerToken": "Token Bearer (opcjonalnie)", "directMcpCustomHeaders": "Własne nagłówki (opcjonalnie)", "directMcpCustomHeadersHint": "Jeden na wiersz: Nazwa: Wartość", "directMcpTestConnection": "Testuj połączenie", "directMcpTesting": "Testowanie połączenia…", "directMcpTestSucceeded": "{count, plural, one{Połączono — znaleziono {count} narzędzie.} few{Połączono — znaleziono {count} narzędzia.} many{Połączono — znaleziono {count} narzędzi.} other{Połączono — znaleziono {count} narzędzia.}}", "@directMcpTestSucceeded": {"placeholders":{"count":{"type":"int"}}}, "directMcpTestFailed": "Nie udało się pobrać listy narzędzi z tego serwera MCP.", "directMcpSaveFailed": "Nie można zapisać tego serwera MCP.", "directMcpLoadFailed": "Nie udało się wczytać serwerów MCP z bezpiecznego magazynu.", "directMcpMissing": "Ten serwer MCP już nie istnieje.", "directMcpCredentialTransferTitle": "Użyć danych logowania z nowym serwerem?", "directMcpCredentialTransferMessage": "Spowoduje to wysłanie tokena Bearer i własnych nagłówków do nowego serwera. Kontynuuj tylko wtedy, gdy mu ufasz. Anuluj zapisuje serwer bez danych logowania.", "directMcpCredentialTransferConfirm": "Użyj danych logowania", "directMcpDeleteTitle": "Usunąć serwer MCP?", "directMcpDeleteMessage": "Spowoduje to usunięcie serwera „{name}” i jego danych logowania z tego urządzenia.", "@directMcpDeleteMessage": {"placeholders":{"name":{"type":"String"}}}, "directMcpDeleteFailed": "Nie można usunąć tego serwera MCP.", "directMcpAuthMode": "Uwierzytelnianie", "directMcpAuthNone": "Brak", "directMcpAuthBearer": "Token Bearer", "directMcpAuthOAuth": "OAuth", "directMcpOAuthConnect": "Połącz w przeglądarce", "directMcpOAuthReconnect": "Połącz ponownie w przeglądarce", "directMcpOAuthDisconnect": "Rozłącz OAuth", "directMcpOAuthPending": "Oczekiwanie na autoryzację w przeglądarce…", "directMcpOAuthConnected": "Połączono przez OAuth.", "directMcpOAuthConnectionDetails": "Połączono z {issuerHost} · {scopes}", "@directMcpOAuthConnectionDetails": {"placeholders":{"issuerHost":{"type":"String"},"scopes":{"type":"String"}}}, "directMcpOAuthNoScopes": "Nie zgłoszono zakresów", "directMcpOAuthConnectFailed": "Nie udało się połączyć tego serwera MCP przez OAuth.", "directMcpOAuthDisconnectFailed": "Nie udało się rozłączyć OAuth od tego serwera MCP.", "directMcpApprovalTitle": "Zgoda na narzędzie", "directMcpApprovalAllowOnce": "Zezwól raz", "directMcpApprovalAllowSession": "Zezwól na czas sesji", "directMcpApprovalAllowAlways": "Zawsze zezwalaj", "directMcpApprovalAlwaysTitle": "Zawsze zezwalać na to narzędzie?", "directMcpApprovalAlwaysMessage": "{serverName} będzie mógł uruchamiać {toolName} bez ponownego pytania. Zgoda zostanie automatycznie cofnięta, jeśli zmieni się schemat narzędzia.", "@directMcpApprovalAlwaysMessage": {"placeholders":{"serverName":{"type":"String"},"toolName":{"type":"String"}}}, "directMcpApprovalSaveFailed": "Nie udało się zapamiętać tej zgody. Możesz spróbować ponownie lub wybrać inną opcję.", "directMcpApprovalDeny": "Odrzuć", "directMcpApprovalAllowed": "Zezwolono raz", "directMcpApprovalAllowedSession": "Zezwolono na czas sesji", "directMcpApprovalAllowedAlways": "Zawsze dozwolone", "directMcpApprovalDenied": "Odrzucono", "directMcpApprovalExpired": "Zgoda wygasła", "directMcpRememberedApprovalsTitle": "Zawsze dozwolone narzędzia", "directMcpRememberedApprovalsSubtitle": "Właśnie te narzędzia mogą działać bez pytania, dopóki ich serwer i schemat wejściowy pozostają bez zmian.", "directMcpRememberedApprovalRevoke": "Cofnij", "directMcpRememberedApprovalsRevokeAll": "Cofnij wszystkie", "directMcpRememberedApprovalRevokeFailed": "Nie udało się cofnąć zapamiętanej zgody."
-  ,"directMcpContentAction": "Zawartość MCP"
-  ,"directMcpContentTitle": "Zawartość MCP"
-  ,"directMcpContentServer": "Serwer MCP"
-  ,"directMcpContentSearch": "Szukaj promptów i zasobów"
-  ,"directMcpContentPrompts": "Prompty"
-  ,"directMcpContentResources": "Zasoby"
-  ,"directMcpContentEmpty": "Ten serwer nie ma promptów ani zasobów."
-  ,"directMcpContentNoMatches": "Brak pasujących promptów lub zasobów."
-  ,"directMcpContentLoadFailed": "Nie udało się wczytać zawartości z tego serwera MCP."
-  ,"directMcpContentRefresh": "Odśwież zawartość MCP"
-  ,"directMcpContentPreviewTitle": "Podgląd"
-  ,"directMcpContentInsert": "Wstaw"
-  ,"directMcpContentPromptHeading": "Prompt MCP z serwera {serverName}: {promptName}"
-  ,"@directMcpContentPromptHeading": {"placeholders":{"serverName":{"type":"String"},"promptName":{"type":"String"}}}
-  ,"directMcpContentResourceHeading": "Zasób MCP z serwera {serverName}: {resourceUri}"
-  ,"@directMcpContentResourceHeading": {"placeholders":{"serverName":{"type":"String"},"resourceUri":{"type":"String"}}}
-  ,"directMcpContentRoleUser": "Użytkownik"
-  ,"directMcpContentRoleAssistant": "Asystent"
-  ,"directMcpContentRequestFailed": "Nie udało się wczytać tej zawartości MCP. Spróbuj ponownie."
-  ,"directMcpContentUnsupported": "Ten element jest binarny lub nieobsługiwany. Wybierz prompt tekstowy lub zasób tekstowy."
-  ,"directMcpContentChanged": "Ten element zmienił się na serwerze. Odśwież i wybierz go ponownie."
-  ,"directMcpContentTooLarge": "Ta zawartość jest za duża, aby ją wstawić."
-  ,"directMcpContentComposerTooLarge": "Szkic i ta zawartość przekraczają limit wiadomości 256 KiB. Skróć szkic lub zawartość i spróbuj ponownie."
-  ,"directMcpContentLoading": "Wczytywanie zawartości MCP…"
-  ,"directMcpInsecureCredentialsTitle": "Wysłać dane uwierzytelniające bez szyfrowania?"
-  ,"directMcpInsecureCredentialsMessage": "Ten serwer używa nieszyfrowanego HTTP. Twój token bearer, token OAuth i niestandardowe nagłówki mogą zostać odczytane lub zmienione w sieci."
-  ,"directMcpInsecureCredentialsConfirm": "Wyślij bez szyfrowania"
-  ,"hermesSessionTooLarge": "Ta rozmowa jest zbyt duża, aby wczytać ją na tym urządzeniu."
-  ,"hermesSessionNotFound": "Ta rozmowa nie jest już dostępna na serwerze Hermes."
-  ,"hermesSessionLoadFailedDetail": "Nie można wczytać tej rozmowy: {detail}"
-  ,"@hermesSessionLoadFailedDetail": {
+  "voiceCallStopSpeaking": "Zatrzymaj mówienie",
+  "@voiceCallStopSpeaking": {
+    "description": "Tooltip for stopping the assistant's spoken reply during a voice call and returning to listening."
+  },
+  "directMcpServersTitle": "Serwery MCP",
+  "directMcpEmptyTitle": "Brak serwerów MCP",
+  "directMcpReachabilityHelp": "Dodaj punkt końcowy Streamable HTTP, do którego to urządzenie ma dostęp.",
+  "directMcpEditorTitle": "Edytuj serwer MCP",
+  "directMcpAddTitle": "Dodaj serwer MCP",
+  "directMcpName": "Nazwa serwera",
+  "directMcpEndpoint": "Punkt końcowy Streamable HTTP",
+  "directMcpBearerToken": "Token Bearer (opcjonalnie)",
+  "directMcpCustomHeaders": "Własne nagłówki (opcjonalnie)",
+  "directMcpCustomHeadersHint": "Jeden na wiersz: Nazwa: Wartość",
+  "directMcpTestConnection": "Testuj połączenie",
+  "directMcpTesting": "Testowanie połączenia…",
+  "directMcpTestSucceeded": "{count, plural, one{Połączono — znaleziono {count} narzędzie.} few{Połączono — znaleziono {count} narzędzia.} many{Połączono — znaleziono {count} narzędzi.} other{Połączono — znaleziono {count} narzędzia.}}",
+  "@directMcpTestSucceeded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "directMcpTestFailed": "Nie udało się pobrać listy narzędzi z tego serwera MCP.",
+  "directMcpSaveFailed": "Nie można zapisać tego serwera MCP.",
+  "directMcpLoadFailed": "Nie udało się wczytać serwerów MCP z bezpiecznego magazynu.",
+  "directMcpMissing": "Ten serwer MCP już nie istnieje.",
+  "directMcpCredentialTransferTitle": "Użyć danych logowania z nowym serwerem?",
+  "directMcpCredentialTransferMessage": "Spowoduje to wysłanie tokena Bearer i własnych nagłówków do nowego serwera. Kontynuuj tylko wtedy, gdy mu ufasz. Anuluj zapisuje serwer bez danych logowania.",
+  "directMcpCredentialTransferConfirm": "Użyj danych logowania",
+  "directMcpDeleteTitle": "Usunąć serwer MCP?",
+  "directMcpDeleteMessage": "Spowoduje to usunięcie serwera „{name}” i jego danych logowania z tego urządzenia.",
+  "@directMcpDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "directMcpDeleteFailed": "Nie można usunąć tego serwera MCP.",
+  "directMcpAuthMode": "Uwierzytelnianie",
+  "directMcpAuthNone": "Brak",
+  "directMcpAuthBearer": "Token Bearer",
+  "directMcpAuthOAuth": "OAuth",
+  "directMcpOAuthConnect": "Połącz w przeglądarce",
+  "directMcpOAuthReconnect": "Połącz ponownie w przeglądarce",
+  "directMcpOAuthDisconnect": "Rozłącz OAuth",
+  "directMcpOAuthPending": "Oczekiwanie na autoryzację w przeglądarce…",
+  "directMcpOAuthConnected": "Połączono przez OAuth.",
+  "directMcpOAuthConnectionDetails": "Połączono z {issuerHost} · {scopes}",
+  "@directMcpOAuthConnectionDetails": {
+    "placeholders": {
+      "issuerHost": {
+        "type": "String"
+      },
+      "scopes": {
+        "type": "String"
+      }
+    }
+  },
+  "directMcpOAuthNoScopes": "Nie zgłoszono zakresów",
+  "directMcpOAuthConnectFailed": "Nie udało się połączyć tego serwera MCP przez OAuth.",
+  "directMcpOAuthDisconnectFailed": "Nie udało się rozłączyć OAuth od tego serwera MCP.",
+  "directMcpApprovalTitle": "Zgoda na narzędzie",
+  "directMcpApprovalAllowOnce": "Zezwól raz",
+  "directMcpApprovalAllowSession": "Zezwól na czas sesji",
+  "directMcpApprovalAllowAlways": "Zawsze zezwalaj",
+  "directMcpApprovalAlwaysTitle": "Zawsze zezwalać na to narzędzie?",
+  "directMcpApprovalAlwaysMessage": "{serverName} będzie mógł uruchamiać {toolName} bez ponownego pytania. Zgoda zostanie automatycznie cofnięta, jeśli zmieni się schemat narzędzia.",
+  "@directMcpApprovalAlwaysMessage": {
+    "placeholders": {
+      "serverName": {
+        "type": "String"
+      },
+      "toolName": {
+        "type": "String"
+      }
+    }
+  },
+  "directMcpApprovalSaveFailed": "Nie udało się zapamiętać tej zgody. Możesz spróbować ponownie lub wybrać inną opcję.",
+  "directMcpApprovalDeny": "Odrzuć",
+  "directMcpApprovalAllowed": "Zezwolono raz",
+  "directMcpApprovalAllowedSession": "Zezwolono na czas sesji",
+  "directMcpApprovalAllowedAlways": "Zawsze dozwolone",
+  "directMcpApprovalDenied": "Odrzucono",
+  "directMcpApprovalExpired": "Zgoda wygasła",
+  "directMcpRememberedApprovalsTitle": "Zawsze dozwolone narzędzia",
+  "directMcpRememberedApprovalsSubtitle": "Właśnie te narzędzia mogą działać bez pytania, dopóki ich serwer i schemat wejściowy pozostają bez zmian.",
+  "directMcpRememberedApprovalRevoke": "Cofnij",
+  "directMcpRememberedApprovalsRevokeAll": "Cofnij wszystkie",
+  "directMcpRememberedApprovalRevokeFailed": "Nie udało się cofnąć zapamiętanej zgody.",
+  "directMcpContentAction": "Zawartość MCP",
+  "directMcpContentTitle": "Zawartość MCP",
+  "directMcpContentServer": "Serwer MCP",
+  "directMcpContentSearch": "Szukaj promptów i zasobów",
+  "directMcpContentPrompts": "Prompty",
+  "directMcpContentResources": "Zasoby",
+  "directMcpContentEmpty": "Ten serwer nie ma promptów ani zasobów.",
+  "directMcpContentNoMatches": "Brak pasujących promptów lub zasobów.",
+  "directMcpContentLoadFailed": "Nie udało się wczytać zawartości z tego serwera MCP.",
+  "directMcpContentRefresh": "Odśwież zawartość MCP",
+  "directMcpContentPreviewTitle": "Podgląd",
+  "directMcpContentInsert": "Wstaw",
+  "directMcpContentPromptHeading": "Prompt MCP z serwera {serverName}: {promptName}",
+  "@directMcpContentPromptHeading": {
+    "placeholders": {
+      "serverName": {
+        "type": "String"
+      },
+      "promptName": {
+        "type": "String"
+      }
+    }
+  },
+  "directMcpContentResourceHeading": "Zasób MCP z serwera {serverName}: {resourceUri}",
+  "@directMcpContentResourceHeading": {
+    "placeholders": {
+      "serverName": {
+        "type": "String"
+      },
+      "resourceUri": {
+        "type": "String"
+      }
+    }
+  },
+  "directMcpContentRoleUser": "Użytkownik",
+  "directMcpContentRoleAssistant": "Asystent",
+  "directMcpContentRequestFailed": "Nie udało się wczytać tej zawartości MCP. Spróbuj ponownie.",
+  "directMcpContentUnsupported": "Ten element jest binarny lub nieobsługiwany. Wybierz prompt tekstowy lub zasób tekstowy.",
+  "directMcpContentChanged": "Ten element zmienił się na serwerze. Odśwież i wybierz go ponownie.",
+  "directMcpContentTooLarge": "Ta zawartość jest za duża, aby ją wstawić.",
+  "directMcpContentComposerTooLarge": "Szkic i ta zawartość przekraczają limit wiadomości 256 KiB. Skróć szkic lub zawartość i spróbuj ponownie.",
+  "directMcpContentLoading": "Wczytywanie zawartości MCP…",
+  "directMcpInsecureCredentialsTitle": "Wysłać dane uwierzytelniające bez szyfrowania?",
+  "directMcpInsecureCredentialsMessage": "Ten serwer używa nieszyfrowanego HTTP. Twój token bearer, token OAuth i niestandardowe nagłówki mogą zostać odczytane lub zmienione w sieci.",
+  "directMcpInsecureCredentialsConfirm": "Wyślij bez szyfrowania",
+  "hermesSessionTooLarge": "Ta rozmowa jest zbyt duża, aby wczytać ją na tym urządzeniu.",
+  "hermesSessionNotFound": "Ta rozmowa nie jest już dostępna na serwerze Hermes.",
+  "hermesSessionLoadFailedDetail": "Nie można wczytać tej rozmowy: {detail}",
+  "@hermesSessionLoadFailedDetail": {
     "placeholders": {
       "detail": {
         "type": "String"
       }
     }
-  }
-  ,"directBearerDescription": "Wysyła dane logowania w nagłówku Authorization: Bearer. Większość serwerów zgodnych z OpenAI (llama.cpp, vLLM, LM Studio, Ollama) tego oczekuje."
-  ,"directApiKeyHeaderAzureOnlyDescription": "Wysyła dane logowania w nagłówku api-key. Używaj tego tylko dla Azure OpenAI; inne serwery zgodne z OpenAI oczekują tokenu Bearer.",
+  },
+  "directBearerDescription": "Wysyła dane logowania w nagłówku Authorization: Bearer. Większość serwerów zgodnych z OpenAI (llama.cpp, vLLM, LM Studio, Ollama) tego oczekuje.",
+  "directApiKeyHeaderAzureOnlyDescription": "Wysyła dane logowania w nagłówku api-key. Używaj tego tylko dla Azure OpenAI; inne serwery zgodne z OpenAI oczekują tokenu Bearer.",
   "chatTaskProgress": "Zadania: ukończono {completed} z {total}",
   "@chatTaskProgress": {
     "description": "Summary of the Open WebUI task checklist above the chat composer.",
@@ -7394,7 +7568,15 @@
   "chatTaskCancelled": "Anulowane",
   "webSearchSettingsFooterAuto": "Używane przez modele Direct bez własnego wyszukiwania w sieci. Wyszukiwanie odbywa się z tego urządzenia: zapytania trafiają do DuckDuckGo, a jeśli nie odpowie — do Brave, Bing, Mojeek lub Wikipedii. Strony czytane przez model również są pobierane z tego urządzenia.",
   "webSearchSettingsFooterEngine": "Używane przez modele Direct bez własnego wyszukiwania w sieci. Wyszukiwanie odbywa się z tego urządzenia, a zapytania trafiają tylko do {engine}. Strony czytane przez model również są pobierane z tego urządzenia.",
-  "@webSearchSettingsFooterEngine": {"description": "Footer under the on-device web search settings when one engine is chosen; {engine} is a brand name such as DuckDuckGo.", "placeholders": {"engine": {"type": "String", "example": "DuckDuckGo"}}},
+  "@webSearchSettingsFooterEngine": {
+    "description": "Footer under the on-device web search settings when one engine is chosen; {engine} is a brand name such as DuckDuckGo.",
+    "placeholders": {
+      "engine": {
+        "type": "String",
+        "example": "DuckDuckGo"
+      }
+    }
+  },
   "webSearchEngineLabel": "Wyszukiwarka",
   "webSearchEngineAuto": "Automatycznie",
   "webSearchSafeSearchLabel": "Bezpieczne wyszukiwanie",
@@ -7413,9 +7595,28 @@
   "heldReplyStillRunning": "Serwer wciąż pracuje nad tą odpowiedzią. Otwórz ten czat ponownie później, aby ją zobaczyć.",
   "directContextLimitOllamaNote": "W przypadku modeli Ollama na własnym serwerze wybrany tutaj limit jest też rozmiarem okna kontekstu, z jakim Ollama ładuje model. Większe okno zużywa więcej pamięci.",
   "directContextCompactionModelCount": "{count, plural, one{{count} model} few{{count} modele} many{{count} modeli} other{{count} modelu}}",
-  "@directContextCompactionModelCount": {"description": "Row value on Direct Connections that opens the list of models needing a context limit.", "placeholders": {"count": {"type": "int", "example": "42"}}},
+  "@directContextCompactionModelCount": {
+    "description": "Row value on Direct Connections that opens the list of models needing a context limit.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
   "imageViewerPosition": "{current} z {total}",
-  "@imageViewerPosition": {"placeholders": {"current": {"type": "int", "example": "2"}, "total": {"type": "int", "example": "5"}}},
+  "@imageViewerPosition": {
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
   "saveImage": "Zapisz obraz",
   "imageSaved": "Obraz zapisany",
   "imageSaveFailed": "Nie udało się zapisać obrazu.",
@@ -7442,11 +7643,17 @@
     "description": "Long-press menu action that puts the selected answer text into the chat composer to ask about it."
   },
   "voiceCallStartTimeout": "Rozpoczęcie połączenia głosowego trwało zbyt długo. Spróbuj ponownie.",
-  "@voiceCallStartTimeout": {"description": "Error shown when starting a voice call takes too long."},
+  "@voiceCallStartTimeout": {
+    "description": "Error shown when starting a voice call takes too long."
+  },
   "voiceCallNoSpeech": "Nie wykryto mowy.",
-  "@voiceCallNoSpeech": {"description": "Message shown when the voice call heard no speech for several tries."},
+  "@voiceCallNoSpeech": {
+    "description": "Message shown when the voice call heard no speech for several tries."
+  },
   "voiceCallFailed": "Nie można kontynuować połączenia głosowego.",
-  "@voiceCallFailed": {"description": "Generic error shown when a voice call fails for a reason with no specific message."},
+  "@voiceCallFailed": {
+    "description": "Generic error shown when a voice call fails for a reason with no specific message."
+  },
   "personalToolSettings": "Ustawienia narzędzi",
   "personalToolSettingsDescription": "Twoje osobiste opcje dla wybranych narzędzi i modelu.",
   "personalToolSettingsYours": "Twoje ustawienia",
@@ -7457,7 +7664,14 @@
   "notePages": "Strony",
   "notePagesDescription": "Wybierz stronę do czytania lub edycji. Strony dodasz, zmienisz ich nazwę lub przeniesiesz w Open WebUI w przeglądarce.",
   "notePageChipLabel": "Strona {page}. Pokazuje strony notatki.",
-  "@notePageChipLabel": {"placeholders": {"page": {"type": "String", "example": "Agenda"}}},
+  "@notePageChipLabel": {
+    "placeholders": {
+      "page": {
+        "type": "String",
+        "example": "Agenda"
+      }
+    }
+  },
   "notePageRemoved": "Otwarta strona została usunięta. Wyświetlana jest pierwsza strona notatki.",
   "notePageMissingNotice": "Ta strona została usunięta gdzie indziej. Niezapisany tekst zostaje tutaj: zapisz go jako osobną notatkę albo odrzuć.",
   "noteAccessUnverifiedNotice": "Połącz się ponownie, aby potwierdzić, że możesz edytować tę notatkę.",
@@ -7487,7 +7701,15 @@
   "channelMembersAdd": "Dodaj członków",
   "channelMembersAddConfirm": "Dodaj",
   "channelMembersRemoveMember": "Usuń: {name}",
-  "@channelMembersRemoveMember": {"description": "Accessibility label for the button that removes one person from the channel.", "placeholders": {"name": {"type": "String", "example": "Alex"}}},
+  "@channelMembersRemoveMember": {
+    "description": "Accessibility label for the button that removes one person from the channel.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
   "channelMembersChangeFailed": "Nie udało się zaktualizować członków. Spróbuj ponownie.",
   "channelMembersChangeDenied": "Serwer nie zezwolił na tę zmianę.",
   "channelMembersChangeNotPermitted": "Nie możesz zarządzać członkami tego kanału.",
@@ -7558,8 +7780,20 @@
   "folderProjectReadOnly": "Ten udostępniony folder jest tylko do odczytu, więc jego ustawień projektu nie można zmienić.",
   "folderProjectGone": "Ten folder nie jest już dostępny.",
   "folderProjectModelFallbackNotice": "Model domyślny tego folderu jest niedostępny, więc używany jest Twój model domyślny.",
-  "@folderProjectMoveUp": {"placeholders": {"name": {"type": "String"}}},
-  "@folderProjectRemove": {"placeholders": {"name": {"type": "String"}}},
+  "@folderProjectMoveUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@folderProjectRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTasksTitle": "Zadania zaplanowane",
   "scheduledTasksDescription": "Twój serwer Open WebUI wykonuje te zadania według własnego harmonogramu, nawet gdy ten telefon jest offline.",
   "scheduledTasksUnavailable": "Zadania zaplanowane nie są dostępne dla tego konta na tym serwerze.",
@@ -7578,20 +7812,53 @@
   "scheduledTaskStatusActive": "Aktywne",
   "scheduledTaskStatusPaused": "Wstrzymane",
   "scheduledTaskNextRun": "Następne uruchomienie: {time}",
-  "@scheduledTaskNextRun": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduledTaskNextRun": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskNoNextRun": "Brak nadchodzących uruchomień",
   "scheduledTaskLastRun": "Ostatnie uruchomienie: {time}",
-  "@scheduledTaskLastRun": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduledTaskLastRun": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskNeverRun": "Nigdy nie uruchomiono",
   "scheduledTaskScheduleOnce": "Jednorazowo",
   "scheduledTaskScheduleDaily": "Codziennie",
   "scheduledTaskScheduleWeekly": "Co tydzień",
   "scheduledTaskScheduleOnceSummary": "Jednorazowo, {date}",
-  "@scheduledTaskScheduleOnceSummary": {"placeholders": {"date": {"type": "String"}}},
+  "@scheduledTaskScheduleOnceSummary": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleDailySummary": "Codziennie o {time}",
-  "@scheduledTaskScheduleDailySummary": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduledTaskScheduleDailySummary": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleWeeklySummary": "{days} o {time}",
-  "@scheduledTaskScheduleWeeklySummary": {"placeholders": {"days": {"type": "String"}, "time": {"type": "String"}}},
+  "@scheduledTaskScheduleWeeklySummary": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleCustom": "Harmonogram niestandardowy",
   "scheduledTaskNewTitle": "Nowe zadanie zaplanowane",
   "scheduledTaskEditTitle": "Edytuj zadanie zaplanowane",
@@ -7601,7 +7868,13 @@
   "scheduledTaskModelLabel": "Model",
   "scheduledTaskModelChoose": "Wybierz model",
   "scheduledTaskModelUnavailable": "{id} (już niedostępny)",
-  "@scheduledTaskModelUnavailable": {"placeholders": {"id": {"type": "String"}}},
+  "@scheduledTaskModelUnavailable": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleLabel": "Harmonogram",
   "scheduledTaskTimeLabel": "Godzina",
   "scheduledTaskDateLabel": "Data",
@@ -7643,7 +7916,13 @@
   "scheduledTaskOpenResultFailed": "Nie udało się otworzyć tego wyniku.",
   "scheduledTaskDelete": "Usuń zadanie",
   "scheduledTaskDeleteConfirm": "Zadanie {name} przestanie być uruchamiane na serwerze, a jego historia uruchomień zostanie usunięta.",
-  "@scheduledTaskDeleteConfirm": {"placeholders": {"name": {"type": "String"}}},
+  "@scheduledTaskDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskChangeFailed": "Nie udało się zmienić tego zadania.",
   "scheduledTaskTerminalKept": "Do tego zadania jest dołączony terminal. Zostaje zachowany podczas edycji.",
   "scheduledTaskPromptSection": "Instrukcje",
@@ -7656,12 +7935,27 @@
   "queuedDraftFileFailed": "Nie udało się przesłać pliku. Spróbuj ponownie lub usuń go.",
   "queuedDraftsSendFailed": "Nie udało się wysłać wiadomości z kolejki. Nadal czekają w kolejce.",
   "queuedDraftsSending": "Wysyłanie wiadomości z kolejki…",
-  "@queuedDraftsCount": {"placeholders": {"count": {"type": "int"}}},
+  "@queuedDraftsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "calendarTitle": "Kalendarz",
   "calendarUnavailable": "Kalendarz nie jest dostępny dla tego konta na tym serwerze.",
   "calendarTimezoneNote": "Godziny są wyświetlane w strefie czasowej tego urządzenia.",
   "calendarRangeLabel": "{start} – {end}",
-  "@calendarRangeLabel": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+  "@calendarRangeLabel": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
   "calendarToday": "Dziś",
   "calendarEmpty": "Brak wydarzeń w tym okresie.",
   "calendarLoadFailed": "Nie udało się wczytać kalendarza.",
@@ -7688,9 +7982,21 @@
   "calendarEventDelete": "Usuń",
   "calendarEventDeleteSeries": "Usuń serię",
   "calendarEventDeleteConfirm": "Usunąć {title}? Tej operacji nie można cofnąć.",
-  "@calendarEventDeleteConfirm": {"placeholders": {"title": {"type": "String"}}},
+  "@calendarEventDeleteConfirm": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "calendarEventDeleteSeriesConfirm": "Usunąć {title} i wszystkie jego powtórzenia? Tej operacji nie można cofnąć.",
-  "@calendarEventDeleteSeriesConfirm": {"placeholders": {"title": {"type": "String"}}},
+  "@calendarEventDeleteSeriesConfirm": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "calendarEventDeleteFailed": "Nie udało się usunąć tego wydarzenia.",
   "calendarEventLoadFailed": "Nie udało się otworzyć tego wydarzenia do edycji.",
   "calendarEventReadOnly": "Nie możesz zmienić tego wydarzenia. Nadal możesz odpowiedzieć na zaproszenie.",
@@ -7723,7 +8029,13 @@
   "calendarAddPeople": "Dodaj osoby",
   "calendarInvitedPerson": "Zaproszona osoba",
   "calendarRemovePerson": "Usuń: {name}",
-  "@calendarRemovePerson": {"placeholders": {"name": {"type": "String"}}},
+  "@calendarRemovePerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "calendarAttendeesNote": "Zaproszone osoby odpowiadają same za siebie. Ich odpowiedzi zostają zachowane po zmianie listy.",
   "calendarNoWritableCalendar": "Nie masz kalendarza, do którego możesz dodawać wydarzenia. Aby kontynuować, utwórz kalendarz.",
   "calendarTitleRequired": "Wpisz tytuł.",
@@ -9315,21 +9627,37 @@
     }
   },
   "modelPickerCodingAgents": "Agenci programistyczni",
-  "@modelPickerCodingAgents": {"description": "Heading in the model picker over the coding agents (such as Codex or Claude Code) that the selected Open WebUI terminal offers as models."},
+  "@modelPickerCodingAgents": {
+    "description": "Heading in the model picker over the coding agents (such as Codex or Claude Code) that the selected Open WebUI terminal offers as models."
+  },
   "modelControlServiceTier": "Poziom usługi",
-  "@modelControlServiceTier": {"description": "Row title in the model picker for a coding agent's service tier setting (which processing tier, such as faster or cheaper, the agent's model uses)."},
+  "@modelControlServiceTier": {
+    "description": "Row title in the model picker for a coding agent's service tier setting (which processing tier, such as faster or cheaper, the agent's model uses)."
+  },
   "scheduledTaskWorkingFolderLabel": "Folder roboczy",
-  "@scheduledTaskWorkingFolderLabel": {"description": "Label of the field for the folder on the terminal where a scheduled task starts. Optional."},
+  "@scheduledTaskWorkingFolderLabel": {
+    "description": "Label of the field for the folder on the terminal where a scheduled task starts. Optional."
+  },
   "scheduledTaskWorkingFolderHint": "Domyślny folder terminala",
-  "@scheduledTaskWorkingFolderHint": {"description": "Placeholder of the working folder field of a scheduled task, shown while it is empty: the terminal's own default folder is used."},
+  "@scheduledTaskWorkingFolderHint": {
+    "description": "Placeholder of the working folder field of a scheduled task, shown while it is empty: the terminal's own default folder is used."
+  },
   "scheduledTaskTerminalRequired": "Wybierz terminal, na którym działa ten agent.",
-  "@scheduledTaskTerminalRequired": {"description": "Shown on the terminal row of a scheduled task whose model is a coding agent (such as Codex) but which has no terminal."},
+  "@scheduledTaskTerminalRequired": {
+    "description": "Shown on the terminal row of a scheduled task whose model is a coding agent (such as Codex) but which has no terminal."
+  },
   "scheduledTaskAgentNeedsChat": "Wyniki agenta trafiają do nowego czatu.",
-  "@scheduledTaskAgentNeedsChat": {"description": "Shown on the destination of a scheduled task whose model is a coding agent (such as Codex) when a channel is chosen: Open WebUI posts an agent's results only to a new chat."},
+  "@scheduledTaskAgentNeedsChat": {
+    "description": "Shown on the destination of a scheduled task whose model is a coding agent (such as Codex) when a channel is chosen: Open WebUI posts an agent's results only to a new chat."
+  },
   "scheduledTaskAgentsLoading": "Wczytywanie agentów tego terminala…",
-  "@scheduledTaskAgentsLoading": {"description": "Shown on the model row of a scheduled task while the coding agents its terminal offers are loading."},
+  "@scheduledTaskAgentsLoading": {
+    "description": "Shown on the model row of a scheduled task while the coding agents its terminal offers are loading."
+  },
   "personalizationMemoryGone": "Tego wspomnienia nie ma już na serwerze. Wróć, aby zobaczyć swoje wspomnienia.",
-  "@personalizationMemoryGone": {"description": "Shown on a memory's page when that memory is no longer on the server (cleared or deleted meanwhile), so a change to it cannot be saved."},
+  "@personalizationMemoryGone": {
+    "description": "Shown on a memory's page when that memory is no longer on the server (cleared or deleted meanwhile), so a change to it cannot be saved."
+  },
   "hermesConnectionModeTitle": "Tryb połączenia",
   "hermesModeResponsesApi": "Responses API",
   "hermesProfilesNeedUrl": "Najpierw wpisz adres URL serwera Hermes.",
@@ -9992,7 +10320,25 @@
   "labsTitle": "Laboratorium",
   "labsArchivedChats": "Natywne zarchiwizowane czaty",
   "labsFooter": "Wypróbuj natywne wersje niektórych ekranów. Mogą się zmienić lub zniknąć. Sesje Hermes mają własną listę Archiwum.",
+  "labsChatList": "Natywna lista czatów",
+  "labsChatListFooter": "Ta lista czatów jest nowa. W jej historii Hermes nie ma jeszcze „Zaplanowani agenci”, „Boty”, „Pokoje” ani „Przełącz połączenie”; wyłącz ją, aby je przywrócić. Dopóki Hermes jest jedynym backendem, pasek boczny pozostaje bez zmian.",
+  "chatListSectionExpanded": "Rozwinięte",
+  "chatListSectionCollapsed": "Zwinięte",
   "archivedChatsEmpty": "Brak zarchiwizowanych czatów",
+  "chatShowEarlier": "Pokaż starsze",
+  "chatShowEarlierFailed": "Nie udało się wczytać wcześniejszych wiadomości. Spróbuj ponownie.",
+  "@chatShowEarlier": {
+    "description": "Button at the top of a chat transcript that loads an older page of messages."
+  },
+  "memoryServerOff": "Wspomnienia są wyłączone na tym serwerze.",
+  "ttsVoiceRequiresNetwork": "Wymaga sieci",
+  "@ttsVoiceRequiresNetwork": {
+    "description": "Subtitle badge in the Playback Voice picker when an Android text-to-speech voice requires a network connection."
+  },
+  "voiceCallPowerSaveBlocked": "Tryb oszczędzania energii może blokować rozpoznawanie mowy na urządzeniu. Wyłącz oszczędzanie energii lub przełącz zamianę mowy na tekst na Serwer.",
+  "@voiceCallPowerSaveBlocked": {
+    "description": "Error shown when an Android voice call fails with on-device speech recognition while Power saving mode is active."
+  },
   "largeResponseSafeMode": "Długa odpowiedź · zwykły tekst (historia zachowana)",
   "largeResponseFirstPage": "Pierwsza",
   "largeResponseLatestPage": "Najnowsza"

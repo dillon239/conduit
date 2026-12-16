@@ -72,6 +72,7 @@ fn merged_search(
                 title: hit.title.clone(),
                 snippet: hit.snippet.clone(),
                 updated_at_ms: hit.updated_at_ms.unwrap_or(0),
+                summary: None,
             })
             .collect(),
         _ => vec![],
@@ -785,6 +786,7 @@ impl ChatListStore {
             let hermes = rpc.call::<methods::HermesSessionsSearch>(&HermesSessionSearch {
                 query: query.clone(),
                 limit: HERMES_SEARCH_LIMIT,
+                match_titles: false,
             });
             let account = {
                 let (this, query) = (this.clone(), query.clone());
@@ -1838,6 +1840,7 @@ mod tests {
                     title: "sta".into(),
                     snippet: None,
                     updated_at_ms: 5,
+                    summary: None,
                 }]
             );
         });

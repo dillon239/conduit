@@ -6,6 +6,7 @@ import 'package:conduit_core/features/native_screens/native_screen_choice.dart';
 import 'package:conduit_core/models/conversation.dart';
 import 'package:conduit_core/utils/debug_logger.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/scheduler.dart' show SchedulerBinding;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show RouteInformation;
 import 'package:go_router/go_router.dart'
@@ -90,12 +91,40 @@ bool routeChangeClosesNativeScreen(RouteInformation route) {
 /// underneath, as it was, and acts on what the screen hands back once the
 /// screen is gone.
 class NativeScreens implements NativeScreenFlutterApi {
-  NativeScreens({NativeScreenHostApi? api})
-    : _api = api ?? NativeScreenHostApi();
+  NativeScreens({NativeScreenHostApi? api, void Function()? forceFrame})
+    : _api = api ?? NativeScreenHostApi(),
+      _forceFrame = forceFrame ?? _scheduleForcedFrame;
 
   static final NativeScreens instance = NativeScreens();
 
   final NativeScreenHostApi _api;
+  final void Function() _forceFrame;
+
+  static void _scheduleForcedFrame() =>
+      SchedulerBinding.instance.scheduleForcedFrame();
+
+  /// How long the protocol host must stop sending to a shown screen before
+  /// Dart is let collect.
+  static const Duration settleAfter = Duration(seconds: 1);
+
+  Timer? _settle;
+
+  /// The protocol host sent the native client a message or a byte frame.
+  ///
+  /// While a screen covers Flutter's view, Flutter reports `paused` and
+  /// draws no frame, and the engine tells Dart it is idle, which is when
+  /// Dart collects before it must, only after a frame. The garbage of the
+  /// screen's requests would stay until the screen goes. So once the sends
+  /// pause for [settleAfter], one forced frame (drawn nowhere: the covered
+  /// view has no surface) lets the engine tell Dart it is idle.
+  void hostSent() {
+    if (!_shown) return;
+    _settle?.cancel();
+    _settle = Timer(settleAfter, () {
+      _settle = null;
+      _forceFrame();
+    });
+  }
 
   CoverableAppLifecycle? _lifecycle;
 
@@ -215,28 +244,49 @@ class NativeScreens implements NativeScreenFlutterApi {
   /// Shows [screen] and completes once it has gone, saying how.
   ///
   /// A chat the screen picks, to open or to share, is looked up by
-  /// [resolveChat] once the screen has gone (the core's `handedBackChat`),
-  /// and opens through [openChat] or is shared through [shareChat]; one that
-  /// cannot be found here goes to [cannotOpen]. A screen that cannot show
-  /// runs [orElse], the Flutter screen it stands for.
+  /// [resolveChat] once the screen has gone (the core's
+  /// `resolveHandedBackChat`), and opens through [openChat] or is shared
+  /// through [shareChat]; one that cannot be found here goes to [cannotOpen].
+  /// A screen that cannot show runs [orElse], the Flutter screen it stands
+  /// for.
+  ///
+  /// A lookup that has to wait (a chat past the loaded list) is dropped,
+  /// found or not, when [whereShown], what Flutter shows as compared by
+  /// `==`, has changed by the time it answers: the person picked another
+  /// chat or went somewhere else meanwhile, and that stays.
   Future<NativeScreenOutcome> present(
     NativeScreen screen, {
-    required Conversation? Function(String chatId) resolveChat,
+    required FutureOr<Conversation?> Function(
+      String chatId, {
+      required bool sharing,
+    })
+    resolveChat,
     required Future<void> Function(Conversation chat) openChat,
     required void Function() cannotOpen,
+    Object? Function()? whereShown,
     Future<void> Function(Conversation chat)? shareChat,
     Future<void> Function()? orElse,
   }) async {
     final outcome = await _show(screen);
     if (outcome is NativeScreenUnavailable) await orElse?.call();
-    final (String chatId, Future<void> Function(Conversation)? act)? handed =
+    final (String, Future<void> Function(Conversation)?, bool)? handed =
         switch (outcome) {
-          NativeScreenOpensChat(:final chatId) => (chatId, openChat),
-          NativeScreenSharesChat(:final chatId) => (chatId, shareChat),
+          NativeScreenOpensChat(:final chatId) => (chatId, openChat, false),
+          NativeScreenSharesChat(:final chatId) => (chatId, shareChat, true),
           _ => null,
         };
-    if (handed case (final chatId, final act?)) {
-      if (resolveChat(chatId) case final chat?) {
+    if (handed case (final chatId, final act?, final sharing)) {
+      final shownAsked = whereShown?.call();
+      final resolving = resolveChat(chatId, sharing: sharing);
+      // A listed chat answers at once: no wait before it opens.
+      final Conversation? resolved;
+      if (resolving is Future<Conversation?>) {
+        resolved = await resolving;
+        if (whereShown?.call() != shownAsked) return outcome;
+      } else {
+        resolved = resolving;
+      }
+      if (resolved case final chat?) {
         await act(chat);
       } else {
         cannotOpen();
@@ -273,6 +323,8 @@ class NativeScreens implements NativeScreenFlutterApi {
       return const NativeScreenUnavailable();
     } finally {
       _shown = false;
+      _settle?.cancel();
+      _settle = null;
       // iOS answers once Flutter's view is back, after telling Flutter so.
       if (lifecycle != null) {
         lifecycle.uncover();

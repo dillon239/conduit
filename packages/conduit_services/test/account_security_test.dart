@@ -175,8 +175,36 @@ void main() {
     check((await profile.security()).apiKeyOffered).isTrue();
   });
 
-  test('a key or two-step status read under one account is never handed to '
-      'the next', () async {
+  test('a server that shows a key once answers a read with a hint, told as '
+      'one, and its new key is told as shown once; an older one answers the '
+      'key; one whose version cannot be read is told by what it '
+      'answers', () async {
+    owui.answer('POST', '/api/v1/auths/api_key', 200, {'api_key': _key});
+    const hint = 'sk-…demo';
+    for (final (version, answer, once, isHint, madeOnce) in [
+      ('0.13.5', _key, false, false, false),
+      ('0.14.0', hint, true, true, true),
+      // No version: a key reads as a key and a hint as a hint, for the
+      // section and the value alike, and a key just made is told to be
+      // copied now.
+      ('', _key, false, false, true),
+      ('', hint, true, true, true),
+    ]) {
+      owui.answer('GET', '/api/v1/auths/api_key', 200, {'api_key': answer});
+      about = ServerAboutInfo(name: 'Open WebUI', version: version);
+      container.invalidate(serverAboutInfoProvider);
+      check((await profile.security()).apiKeyShownOnce).equals(once);
+      final read = await profile.apiKey();
+      check(read.key).equals(answer);
+      check(read.hint).equals(isHint);
+      final made = await profile.createApiKey(_mine);
+      check(made.key).equals(_key);
+      check(made.shownOnce).equals(madeOnce);
+    }
+  });
+
+  test('a key or two-step status read, or a key made, under one account is '
+      'never handed to the next', () async {
     final held = owui.hold('GET', '/api/v1/auths/api_key', 200, {
       'api_key': _key,
     });
@@ -185,6 +213,16 @@ void main() {
     switchAccount();
     held.release();
     await refused(reading, ConduitErrorCodes.sessionExpired);
+
+    final heldMade = owui.hold('POST', '/api/v1/auths/api_key', 200, {
+      'api_key': _key,
+    });
+    final making = profile.createApiKey(_mine);
+    await heldMade.arrived;
+    switchAccount();
+    heldMade.release();
+    // Made all the same, and told so.
+    check((await making).key).isNull();
 
     for (final status in [200, 503]) {
       final heldStatus = owui.hold('GET', _mfaStatus, status, _twoStep);
@@ -254,11 +292,11 @@ void main() {
         .equals(1);
   });
 
-  test('Create and Delete are made whatever their answer body says, and '
-      'the window reads the key back', () async {
+  test('Create and Delete are made whatever their answer body says: a key '
+      'made with none in its answer is left for the window to read', () async {
     owui.answer('POST', '/api/v1/auths/api_key', 200, 'not json');
     owui.answer('DELETE', '/api/v1/auths/api_key', 200, true);
-    check((await profile.createApiKey(_mine)).ok).isTrue();
+    check((await profile.createApiKey(_mine)).key).isNull();
     check((await profile.deleteApiKey(_mine)).ok).isTrue();
   });
 
@@ -656,6 +694,239 @@ void main() {
       check((await profile.signInAgain(_mine)).ok).isTrue();
       check(manager.logouts).equals(1);
       check(owui.asked).isEmpty();
+    });
+  });
+
+  group('replacing the authenticator', () {
+    const start = '/api/v1/auths/mfa/replace';
+    const enroll = '/api/v1/auths/mfa/enroll/start';
+    const confirm = '/api/v1/auths/mfa/enroll/confirm';
+    const typed = '424242';
+    const fresh = '535353';
+    const step = 'demo-step-replace-1';
+    const key = 'DEMOKEYAAAABBBBCCCC';
+    const made = ['demo-new-aaaa1111', 'demo-new-bbbb2222'];
+    const other = AccountChangeRef(accountId: 'account-blake');
+    AccountTwoStepCode asked([String code = typed]) =>
+        AccountTwoStepCode(accountId: _mine.accountId, code: code);
+
+    void serve() {
+      owui.answer('POST', start, 200, {
+        'challenge_token': step,
+        'next_step': 'enroll',
+        'expires_in': 300,
+      });
+      owui.answer('POST', enroll, 200, {'manual_key': key, 'qr_code': ''});
+      owui.answer('POST', confirm, 200, {'recovery_codes': made});
+    }
+
+    test('made: a start changes nothing, the key is for that start, and a '
+        'confirm ends the session as signing out does, then the sign-in '
+        'shows the new codes once; one not known ends it too and says they '
+        'may have been replaced; no key or code reaches a log or an error',
+        () async {
+      final errors = <String>[];
+      serve();
+      check((await profile.replaceTwoStep(asked())).ok).isTrue();
+      check(manager.logouts).equals(0);
+      final setup = await profile.twoStepSetup(_mine);
+      check(setup.manualKey).equals(key);
+      check(setup.authenticatorUri).contains('robin%40example.test');
+      check(owui.sent['POST $enroll'])
+          .isA<Map<String, dynamic>>()
+          .deepEquals({'challenge_token': step});
+      check((await profile.confirmTwoStep(asked(fresh))).ok).isTrue();
+      check(owui.sent['POST $confirm'])
+          .isA<Map<String, dynamic>>()
+          .deepEquals({'challenge_token': step, 'code': fresh});
+      check(manager.logouts).equals(1);
+      var shown = await auth.status();
+      check(shown.twoStep?.stage).equals(TwoStepStage.recoveryCodes);
+      check(shown.twoStep?.recoveryCodes).isNotNull().deepEquals(made);
+      // Spent: nothing more to confirm.
+      await refused(
+        profile.confirmTwoStep(asked(fresh)),
+        ConduitErrorCodes.twoStepExpired,
+      );
+      // Continue: on to the sign-in form, and the codes are gone.
+      check((await auth.twoStepFinish()).twoStep).isNull();
+
+      manager.signBackIn();
+      check((await profile.replaceTwoStep(asked())).ok).isTrue();
+      owui.lose('POST', confirm);
+      try {
+        await profile.confirmTwoStep(asked(fresh));
+        fail('a lost confirm is not known');
+      } on RpcError catch (error) {
+        errors.add('$error ${error.debugMessage}');
+        check(error.code).equals(ConduitErrorCodes.connectionFailed);
+      }
+      check(manager.logouts).equals(2);
+      shown = await auth.status();
+      check(shown.notice).equals('twoStepCodesNotShown');
+
+      final written = [...records.lines, ...errors].join('\n');
+      for (final secret in [key, typed, fresh, step, ...made]) {
+        check(because: secret, written).not((it) => it.contains(secret));
+      }
+    });
+
+    test('a start not known, or answered with no step, is told as failed and '
+        'ends nothing; a refusal is told as the web tells it', () async {
+      owui.lose('POST', start);
+      await refused(
+        profile.replaceTwoStep(asked()),
+        ConduitErrorCodes.twoStepFailed,
+      );
+      owui.answer('POST', start, 200, '<html>proxy</html>');
+      await refused(
+        profile.replaceTwoStep(asked()),
+        ConduitErrorCodes.twoStepFailed,
+      );
+      for (final (status, detail, code) in [
+        (403, 'reauthentication_required', ConduitErrorCodes.twoStepSignInFirst),
+        (401, 'Invalid or already used code.', ConduitErrorCodes.twoStepInvalidCode),
+        (429, 'Too many attempts.', ConduitErrorCodes.twoStepTooManyAttempts),
+      ]) {
+        owui.answer('POST', start, status, {'detail': detail});
+        await refused(profile.replaceTwoStep(asked()), code);
+      }
+      check(manager.logouts).equals(0);
+      // No step was kept from any of them.
+      await refused(profile.twoStepSetup(_mine), ConduitErrorCodes.twoStepExpired);
+      check(owui.asked).not((it) => it.contains('POST $enroll'));
+    });
+
+    test('a start still out when its Cancel comes (the pane went) keeps '
+        'nothing; a Cancel for another account leaves it alone', () async {
+      serve();
+      var held = owui.hold('POST', start, 200, {
+        'challenge_token': step,
+        'next_step': 'enroll',
+      });
+      var starting = profile.replaceTwoStep(asked());
+      await held.arrived;
+      profile.cancelTwoStep(_mine);
+      held.release();
+      await refused(starting, ConduitErrorCodes.twoStepExpired);
+      await refused(profile.twoStepSetup(_mine), ConduitErrorCodes.twoStepExpired);
+
+      held = owui.hold('POST', start, 200, {
+        'challenge_token': step,
+        'next_step': 'enroll',
+      });
+      starting = profile.replaceTwoStep(asked());
+      await held.arrived;
+      profile.cancelTwoStep(other);
+      held.release();
+      check((await starting).ok).isTrue();
+      profile.cancelTwoStep(other);
+      check((await profile.twoStepSetup(_mine)).manualKey).equals(key);
+      // Its own account's Cancel ends it.
+      profile.cancelTwoStep(_mine);
+      await refused(profile.twoStepSetup(_mine), ConduitErrorCodes.twoStepExpired);
+      await refused(
+        profile.confirmTwoStep(asked(fresh)),
+        ConduitErrorCodes.twoStepExpired,
+      );
+      check(manager.logouts).equals(0);
+    });
+
+    test('a confirm with a wrong code keeps the step for another try; an '
+        'expired step is gone, back to a current code', () async {
+      serve();
+      check((await profile.replaceTwoStep(asked())).ok).isTrue();
+      owui.answer('POST', confirm, 401, {
+        'detail': 'Invalid code. Check your authenticator and try again.',
+      });
+      await refused(
+        profile.confirmTwoStep(asked(fresh)),
+        ConduitErrorCodes.twoStepInvalidCode,
+      );
+      check((await profile.twoStepSetup(_mine)).manualKey).equals(key);
+      owui.answer('POST', confirm, 401, {
+        'detail': 'This authentication step expired. Please start again.',
+      });
+      await refused(
+        profile.confirmTwoStep(asked(fresh)),
+        ConduitErrorCodes.twoStepExpired,
+      );
+      await refused(profile.twoStepSetup(_mine), ConduitErrorCodes.twoStepExpired);
+      check(manager.logouts).equals(0);
+      // A 409 (changed in another request, or busy) ends the step too, told
+      // as expired so the window drops the key.
+      serve();
+      check((await profile.replaceTwoStep(asked())).ok).isTrue();
+      owui.answer('POST', confirm, 409, {
+        'detail': 'Authentication changed in another request. Please start again.',
+      });
+      await refused(
+        profile.confirmTwoStep(asked(fresh)),
+        ConduitErrorCodes.twoStepExpired,
+      );
+      await refused(profile.twoStepSetup(_mine), ConduitErrorCodes.twoStepExpired);
+      // A current code starts it again.
+      serve();
+      check((await profile.replaceTwoStep(asked())).ok).isTrue();
+      check((await profile.twoStepSetup(_mine)).manualKey).equals(key);
+    });
+
+    test('a confirm asked once a newer start was asked expires instead of '
+        'running against that newer step', () async {
+      serve();
+      check((await profile.replaceTwoStep(asked())).ok).isTrue();
+      final held = owui.hold('POST', start, 200, {
+        'challenge_token': 'demo-step-replace-2',
+        'next_step': 'enroll',
+      });
+      final second = profile.replaceTwoStep(asked());
+      await held.arrived;
+      final confirming = profile.confirmTwoStep(asked(fresh));
+      held.release();
+      check((await second).ok).isTrue();
+      await refused(confirming, ConduitErrorCodes.twoStepExpired);
+      check(owui.asked).not((it) => it.contains('POST $confirm'));
+    });
+
+    test('a request named for an account no longer in use drops nothing of '
+        'the replacement under way', () async {
+      serve();
+      check((await profile.replaceTwoStep(asked())).ok).isTrue();
+      const stale = 'account-avery';
+      await refused(
+        profile.regenerateTwoStep(
+          const AccountTwoStepCode(accountId: stale, code: typed),
+        ),
+        ConduitErrorCodes.sessionExpired,
+      );
+      await refused(
+        profile.replaceTwoStep(
+          const AccountTwoStepCode(accountId: stale, code: typed),
+        ),
+        ConduitErrorCodes.sessionExpired,
+      );
+      await refused(
+        profile.signInAgain(const AccountChangeRef(accountId: stale)),
+        ConduitErrorCodes.sessionExpired,
+      );
+      check((await profile.twoStepSetup(_mine)).manualKey).equals(key);
+      check(manager.logouts).equals(0);
+    });
+
+    test('a replacement started under one account is never confirmed or read '
+        'under another', () async {
+      serve();
+      check((await profile.replaceTwoStep(asked())).ok).isTrue();
+      switchAccount();
+      await refused(
+        profile.twoStepSetup(_mine),
+        ConduitErrorCodes.twoStepExpired,
+      );
+      await refused(
+        profile.confirmTwoStep(asked(fresh)),
+        ConduitErrorCodes.twoStepExpired,
+      );
+      check(owui.asked).not((it) => it.contains('POST $confirm'));
     });
   });
 

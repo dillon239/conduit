@@ -340,6 +340,8 @@ class RpcSession {
     _hermesRooms?.forgetWindow(sessionId);
     // Its Apple engine runs nothing more; its commands are not answered.
     _apple?.forgetWindow(sessionId);
+    // The import it read, passwords and all, goes with it.
+    _admin?.forgetWindow(sessionId);
     // What this window was recording is kept for its next launch.
     await _recordings?.closeOwnedBy(sessionId);
     await _peer.close();
@@ -683,6 +685,22 @@ class RpcSession {
       (p) => _need(_profile).regenerateTwoStep(p),
     );
     _on(
+      ConduitMethodSpecs.profileTwoStepReplace,
+      (p) => _need(_profile).replaceTwoStep(p),
+    );
+    _on(
+      ConduitMethodSpecs.profileTwoStepSetup,
+      (p) => _need(_profile).twoStepSetup(p),
+    );
+    _on(
+      ConduitMethodSpecs.profileTwoStepConfirm,
+      (p) => _need(_profile).confirmTwoStep(p),
+    );
+    _on(
+      ConduitMethodSpecs.profileTwoStepCancel,
+      (p) => _need(_profile).cancelTwoStep(p),
+    );
+    _on(
       ConduitMethodSpecs.profileSignInAgain,
       (p) => _need(_profile).signInAgain(p),
     );
@@ -708,6 +726,73 @@ class RpcSession {
     );
     _on(ConduitMethodSpecs.adminUsersDelete, (p) => _need(_admin).delete(p));
     _on(ConduitMethodSpecs.adminUsersAdd, (p) => _need(_admin).add(p));
+    _on(ConduitMethodSpecs.adminGroupsList, (p) => _need(_admin).listGroups(p));
+    _on(ConduitMethodSpecs.adminGroupsGet, (p) => _need(_admin).getGroup(p));
+    _on(
+      ConduitMethodSpecs.adminGroupsPermissions,
+      (p) => _need(_admin).groupPermissions(p),
+    );
+    _on(
+      ConduitMethodSpecs.adminImportPreview,
+      (p) => _need(_admin).importPreview(p, window: sessionId),
+    );
+    _on(
+      ConduitMethodSpecs.adminImportRow,
+      (p) => _need(_admin).importRow(p, window: sessionId),
+    );
+    _on(
+      ConduitMethodSpecs.adminImportCheck,
+      (p) => _need(_admin).importCheck(p, window: sessionId),
+    );
+    _on(
+      ConduitMethodSpecs.adminImportCancel,
+      (p) => _need(_admin).importCancel(p, window: sessionId),
+    );
+    _on(
+      ConduitMethodSpecs.adminGroupsAccess,
+      (p) => _need(_admin).groupAccess(p),
+    );
+    _on(
+      ConduitMethodSpecs.adminPermissionsDefaults,
+      (p) => _need(_admin).defaultPermissions(p),
+    );
+    _on(
+      ConduitMethodSpecs.adminPermissionsSaveDefaults,
+      (p) => _need(_admin).saveDefaultPermissions(p),
+    );
+    _on(ConduitMethodSpecs.adminSettingsGet, (p) => _need(_admin).settings(p));
+    _on(
+      ConduitMethodSpecs.adminSettingsSave,
+      (p) => _need(_admin).saveSettings(p),
+    );
+    _on(
+      ConduitMethodSpecs.adminSettingsCheck,
+      (p) => _need(_admin).checkSettings(p),
+    );
+    _on(
+      ConduitMethodSpecs.adminGroupsCreate,
+      (p) => _need(_admin).createGroup(p),
+    );
+    _on(
+      ConduitMethodSpecs.adminGroupsUpdate,
+      (p) => _need(_admin).updateGroup(p),
+    );
+    _on(
+      ConduitMethodSpecs.adminGroupsDelete,
+      (p) => _need(_admin).deleteGroup(p),
+    );
+    _on(
+      ConduitMethodSpecs.adminGroupsMembers,
+      (p) => _need(_admin).groupMembers(p),
+    );
+    _on(
+      ConduitMethodSpecs.adminGroupsAddMembers,
+      (p) => _need(_admin).addGroupMembers(p),
+    );
+    _on(
+      ConduitMethodSpecs.adminGroupsRemoveMembers,
+      (p) => _need(_admin).removeGroupMembers(p),
+    );
     _on(ConduitMethodSpecs.librechatProbe, (p) => _need(_libreChat).probe(p));
     _on(ConduitMethodSpecs.librechatSignIn, (p) => _need(_libreChat).signIn(p));
     _on(ConduitMethodSpecs.librechatVerify, (p) => _need(_libreChat).verify(p));
@@ -854,6 +939,10 @@ class RpcSession {
       (ref) async => ChatResult(chat: await _requireChats().get(ref.id)),
     );
     _on(
+      ConduitMethodSpecs.chatsLoadOlder,
+      (ref) => _requireChats().loadOlder(ref.id),
+    );
+    _on(
       ConduitMethodSpecs.chatsRename,
       (r) => _requireChats().rename(r.id, r.title),
     );
@@ -961,6 +1050,11 @@ class RpcSession {
     _on(
       ConduitMethodSpecs.foldersDelete,
       (r) => _requireChats().deleteFolder(r.folderId),
+    );
+    _on(ConduitMethodSpecs.foldersMove, (r) => _requireChats().moveFolder(r));
+    _on(
+      ConduitMethodSpecs.foldersSetExpanded,
+      (r) => _requireChats().setFolderExpanded(r),
     );
     _on(
       ConduitMethodSpecs.foldersGet,
@@ -1456,6 +1550,34 @@ class RpcSession {
     _on(
       ConduitMethodSpecs.hermesGatewaySettingsSet,
       (r) => _need(_hermesAdmin).setGatewaySetting(r),
+    );
+    _on(
+      ConduitMethodSpecs.hermesGatewayModelGet,
+      (_) => _need(_hermesAdmin).gatewayModel(),
+    );
+    _on(
+      ConduitMethodSpecs.hermesGatewayModelSet,
+      (r) => _need(_hermesAdmin).setGatewayModel(r),
+    );
+    _on(
+      ConduitMethodSpecs.hermesGatewayFallbacksGet,
+      (_) => _need(_hermesAdmin).gatewayFallbacks(),
+    );
+    _on(
+      ConduitMethodSpecs.hermesGatewayFallbacksSet,
+      (r) => _need(_hermesAdmin).setGatewayFallbacks(r),
+    );
+    _on(
+      ConduitMethodSpecs.hermesGatewayTasksGet,
+      (_) => _need(_hermesAdmin).gatewayTasks(),
+    );
+    _on(
+      ConduitMethodSpecs.hermesGatewayTasksSet,
+      (r) => _need(_hermesAdmin).setGatewayTask(r),
+    );
+    _on(
+      ConduitMethodSpecs.hermesGatewayTasksUseMainForAll,
+      (r) => _need(_hermesAdmin).useMainModelForAllTasks(r),
     );
     _on(
       ConduitMethodSpecs.hermesJobsRuns,

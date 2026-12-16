@@ -307,6 +307,247 @@ void main() {
     );
   });
 
+  test('the default model carries no endpoint or key of the gateway\'s '
+      'replies, and a change goes to the connection in use', () async {
+    const endpoint = 'http://10.9.8.7:8491/v1';
+    const secret = 'synthetic-aux-key-41c9';
+    var main = {'provider': 'custom', 'model': 'demo-model'};
+    gateway.rest['GET /api/model/auxiliary'] = (_, _) => (
+      200,
+      {
+        'tasks': [
+          {'task': 'vision', 'base_url': endpoint, 'api_key': secret},
+        ],
+        'main': main,
+      },
+    );
+    gateway.rest['GET /api/model/info'] = (_, _) =>
+        (200, {...main, 'auto_context_length': 131072});
+    gateway.answers['model.options'] = (_) => {
+      'providers': [
+        {
+          'slug': 'custom',
+          'api_url': endpoint,
+          'models': ['demo-model', 'demo-model-2'],
+        },
+      ],
+    };
+    gateway.rest['POST /api/model/set'] = (_, body) {
+      final sent = body! as Map;
+      main = {
+        'provider': sent['provider'] as String,
+        'model': sent['model'] as String,
+      };
+      return (200, {'ok': true, ...main, 'base_url': endpoint});
+    };
+
+    final read = await admin.gatewayModel();
+    expect(read.available, isTrue);
+    expect(read.options, hasLength(2));
+    expect(read.detectedContextLength, 131072);
+    expect(
+      jsonEncode(read.toJson()),
+      allOf(isNot(contains(endpoint)), isNot(contains(secret))),
+    );
+
+    final connection = (await admin.connections()).connection;
+    final change = await admin.setGatewayModel(
+      HermesGatewayModelSet(
+        choice: const HermesGatewayModelChoiceDto(
+          provider: 'custom',
+          model: 'demo-model-2',
+        ),
+        seen: read.current,
+        connection: connection,
+      ),
+    );
+    expect(change.outcome, HermesModelChangeOutcome.made);
+    expect(jsonEncode(change.toJson()), isNot(contains(endpoint)));
+    // The endpoint goes to the gateway, from core.
+    expect(
+      (gateway.restCalls.singleWhere((c) => c.$1 == 'POST').$3!
+          as Map)['base_url'],
+      endpoint,
+    );
+
+    // A read that fails says nothing of what the gateway answered.
+    gateway.rest['GET /api/model/auxiliary'] = (_, _) =>
+        (500, {'detail': 'holds $secret'});
+    await expectLater(
+      admin.gatewayModel(),
+      throwsA(
+        isA<RpcError>().having(
+          (e) => '${e.args} ${e.debugMessage}',
+          'text',
+          isNot(contains(secret)),
+        ),
+      ),
+    );
+  });
+
+  test(
+    'the background tasks carry no key or endpoint of a task, and a '
+    'change and Use Main Model for All go to the connection in use',
+    () async {
+      const secret = 'synthetic-task-key-5e19';
+      const endpoint = 'http://10.9.8.7:8491/vision/v1';
+      var aux = <String, Object?>{
+        'vision': {
+          'provider': 'harbor-labs',
+          'model': 'kestrel-pro',
+          'base_url': endpoint,
+          'api_key': secret,
+        },
+      };
+      final posts = <Object?>[];
+      gateway.rest['GET /api/config'] = (uri, _) =>
+          uri.queryParameters['include_defaults'] == 'false'
+          ? (200, {'auxiliary': aux})
+          : (500, {'detail': 'the merged read is never asked for these'});
+      gateway.rest['GET /api/model/auxiliary'] = (_, _) => (
+        200,
+        {
+          'tasks': [
+            {'task': 'vision', 'base_url': endpoint},
+            {'task': 'compression'},
+          ],
+          'main': {'provider': 'harbor-labs', 'model': 'kestrel-pro'},
+        },
+      );
+      gateway.rest['POST /api/model/set'] = (_, body) {
+        posts.add(body);
+        final b = body! as Map;
+        aux = b['task'] == '__reset__'
+            ? {
+                'vision': {'provider': 'auto', 'model': ''},
+                'compression': {'provider': 'auto', 'model': ''},
+              }
+            : {
+                ...aux,
+                b['task'] as String: {
+                  'provider': b['provider'],
+                  'model': b['model'],
+                },
+              };
+        return (200, {'ok': true});
+      };
+
+      final read = await admin.gatewayTasks();
+      expect(read.available, isTrue);
+      expect(read.tasks.map((t) => t.task), ['vision', 'compression']);
+      expect(read.tasks.first.route.choice?.model, 'kestrel-pro');
+      expect(
+        jsonEncode(read.toJson()),
+        allOf(isNot(contains(secret)), isNot(contains(endpoint))),
+      );
+
+      final connection = (await admin.connections()).connection;
+      final change = await admin.setGatewayTask(
+        HermesGatewayTaskSet(
+          task: 'compression',
+          target: const HermesTaskRouteDto(
+            choice: HermesGatewayModelChoiceDto(
+              provider: 'lumen-ai',
+              model: 'lumen-7b',
+            ),
+          ),
+          seen: read.tasks.last.route,
+          connection: connection,
+        ),
+      );
+      expect(change.outcome, HermesModelChangeOutcome.made);
+      expect(posts.single, {
+        'scope': 'auxiliary',
+        'task': 'compression',
+        'provider': 'lumen-ai',
+        'model': 'lumen-7b',
+      });
+
+      final reset = await admin.useMainModelForAllTasks(
+        HermesGatewayTasksReset(
+          seen: change.current!.tasks,
+          connection: connection,
+        ),
+      );
+      expect(reset.outcome, HermesModelChangeOutcome.made);
+      expect((posts.last! as Map)['model'], '');
+      expect(
+        jsonEncode([change.toJson(), reset.toJson()]),
+        allOf(isNot(contains(secret)), isNot(contains(endpoint))),
+      );
+    },
+  );
+
+  test('the fallback models carry no hidden key of an entry, and a change '
+      'goes to the connection in use, whole, by the place each row was '
+      'shown at', () async {
+    const secret = 'synthetic-fallback-key-77d1';
+    const endpoint = 'http://10.9.8.7:8491/b/v1';
+    var written = <Object?>[
+      {'provider': 'harbor-labs', 'model': 'kestrel-pro', 'api_key': secret},
+      {'provider': 'lumen-ai', 'model': 'lumen-7b', 'base_url': endpoint},
+    ];
+    gateway.rest['GET /api/config'] = (uri, _) =>
+        uri.queryParameters['include_defaults'] == 'false'
+        ? (200, {'fallback_providers': written})
+        : (500, {'detail': 'the merged read is never asked for these'});
+    gateway.rest['PUT /api/config'] = (_, body) {
+      written = (((body! as Map)['config'] as Map)['fallback_providers']
+          as List<Object?>);
+      return (200, {'ok': true});
+    };
+
+    final read = await admin.gatewayFallbacks();
+    expect(read.available, isTrue);
+    expect(read.entries.map((c) => c.model), ['kestrel-pro', 'lumen-7b']);
+    expect(
+      jsonEncode(read.toJson()),
+      allOf(isNot(contains(secret)), isNot(contains(endpoint))),
+    );
+
+    final connection = (await admin.connections()).connection;
+    final change = await admin.setGatewayFallbacks(
+      HermesGatewayFallbacksSet(
+        seen: read.entries,
+        rows: const [
+          HermesFallbackRowDto(from: 1),
+          HermesFallbackRowDto(
+            added: HermesGatewayModelChoiceDto(
+              provider: 'lumen-ai',
+              model: 'lumen-reasoner',
+            ),
+          ),
+        ],
+        connection: connection,
+      ),
+    );
+    expect(change.outcome, HermesSettingOutcome.made);
+    expect(change.current?.entries.map((c) => c.model), [
+      'lumen-7b',
+      'lumen-reasoner',
+    ]);
+    expect(
+      jsonEncode(change.toJson()),
+      allOf(isNot(contains(secret)), isNot(contains(endpoint))),
+    );
+    expect(written, [
+      {'provider': 'lumen-ai', 'model': 'lumen-7b', 'base_url': endpoint},
+      {'provider': 'lumen-ai', 'model': 'lumen-reasoner'},
+    ]);
+
+    // A row that is neither kept nor added is refused unsent.
+    final puts = gateway.restCalls.where((c) => c.$1 == 'PUT').length;
+    final odd = await admin.setGatewayFallbacks(
+      HermesGatewayFallbacksSet(
+        seen: change.current!.entries,
+        rows: const [HermesFallbackRowDto()],
+        connection: connection,
+      ),
+    );
+    expect(odd.reason, HermesSettingReason.notAllowed);
+    expect(gateway.restCalls.where((c) => c.$1 == 'PUT'), hasLength(puts));
+  });
+
   test('a catalog entry says what adding it runs on Hermes\'s computer', () async {
     gateway.rest['GET /api/mcp/catalog'] = (_, _) => (
       200,

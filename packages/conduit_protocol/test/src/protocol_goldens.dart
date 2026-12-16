@@ -7,7 +7,7 @@
 const Map<String, String> protocolGoldens = <String, String>{
   'handshakeRequest': r'''
 {
-  "protocolVersion": "1.108.0",
+  "protocolVersion": "1.127.0",
   "clientName": "conduit-desktop-ui",
   "clientVersion": "0.1.0",
   "windowKind": "main",
@@ -17,7 +17,7 @@ const Map<String, String> protocolGoldens = <String, String>{
 
   'handshakeResponse': r'''
 {
-  "protocolVersion": "1.108.0",
+  "protocolVersion": "1.127.0",
   "daemonVersion": "0.1.0",
   "sessionId": "0f9d1c2e-4b6a-4d8f-9a1b-2c3d4e5f6071",
   "capabilities": {
@@ -30,6 +30,7 @@ const Map<String, String> protocolGoldens = <String, String>{
     "automations": false,
     "scheduledTasks": false,
     "adminPanel": false,
+    "adminGroups": false,
     "hermesOnly": false,
     "workspaceModels": false,
     "workspaceKnowledge": false,
@@ -79,6 +80,7 @@ const Map<String, String> protocolGoldens = <String, String>{
   "automations": false,
   "scheduledTasks": false,
   "adminPanel": false,
+  "adminGroups": false,
   "hermesOnly": false,
   "workspaceModels": false,
   "workspaceKnowledge": false,
@@ -118,6 +120,7 @@ const Map<String, String> protocolGoldens = <String, String>{
   "automations": true,
   "scheduledTasks": true,
   "adminPanel": true,
+  "adminGroups": false,
   "hermesOnly": false,
   "workspaceModels": false,
   "workspaceKnowledge": true,
@@ -157,6 +160,7 @@ const Map<String, String> protocolGoldens = <String, String>{
   "automations": false,
   "scheduledTasks": false,
   "adminPanel": false,
+  "adminGroups": false,
   "hermesOnly": true,
   "workspaceModels": false,
   "workspaceKnowledge": false,
@@ -196,6 +200,7 @@ const Map<String, String> protocolGoldens = <String, String>{
   "automations": false,
   "scheduledTasks": false,
   "adminPanel": false,
+  "adminGroups": false,
   "hermesOnly": false,
   "workspaceModels": false,
   "workspaceKnowledge": false,
@@ -3072,6 +3077,7 @@ const Map<String, String> protocolGoldens = <String, String>{
   "chatId": "local:hermes_s1",
   "title": "Plan the trip",
   "preview": "Where to?",
+  "listTitle": "Plan the trip",
   "updatedAtMs": 1767225600000,
   "pinned": true,
   "archived": false,
@@ -3183,7 +3189,8 @@ const Map<String, String> protocolGoldens = <String, String>{
   'hermesSessionSearch': r'''
 {
   "query": "ferry",
-  "limit": 20
+  "limit": 20,
+  "matchTitles": false
 }''',
 
   'hermesSessionSearchResults': r'''
@@ -3194,7 +3201,8 @@ const Map<String, String> protocolGoldens = <String, String>{
       "chatId": "local:hermes_s6",
       "title": "Ferry times",
       "snippet": "the >>>ferry<<< leaves at nine",
-      "updatedAtMs": 1767225600000
+      "updatedAtMs": 1767225600000,
+      "archived": false
     }
   ],
   "offered": true
@@ -3206,11 +3214,33 @@ const Map<String, String> protocolGoldens = <String, String>{
   "offered": false
 }''',
 
+  'hermesSessionSearchTitles': r'''
+{
+  "query": "ferry",
+  "limit": 20,
+  "matchTitles": true
+}''',
+
+  'hermesSessionSearchTitlesOnly': r'''
+{
+  "hits": [
+    {
+      "sessionId": "s6",
+      "chatId": "local:hermes_s6",
+      "title": "Ferry times",
+      "archived": true
+    }
+  ],
+  "offered": false,
+  "titlesOnly": "unreachable"
+}''',
+
   'hermesSessionSearchHitDto': r'''
 {
   "sessionId": "s7",
   "chatId": "local:hermes_s7",
-  "title": ""
+  "title": "",
+  "archived": false
 }''',
 
   'hermesCheckpointDto': r'''
@@ -4032,6 +4062,322 @@ const Map<String, String> protocolGoldens = <String, String>{
 {
   "outcome": "unknown",
   "reason": "unverified"
+}''',
+
+  'hermesGatewayModelDto': r'''
+{
+  "available": true,
+  "current": {
+    "provider": "custom",
+    "model": "demo-model"
+  },
+  "options": [
+    {
+      "choice": {
+        "provider": "custom",
+        "model": "demo-model"
+      },
+      "name": "Demo Model",
+      "providerName": "Demo Lab",
+      "fast": false
+    },
+    {
+      "choice": {
+        "provider": "custom",
+        "model": "demo-fast"
+      },
+      "name": "demo-fast",
+      "providerName": "Demo Lab",
+      "reasoning": true,
+      "fast": true
+    }
+  ],
+  "detectedContextLength": 131072
+}''',
+
+  'hermesGatewayModelUnavailable': r'''
+{
+  "available": false,
+  "options": []
+}''',
+
+  'hermesGatewayModelChoiceDto': r'''
+{
+  "provider": "openrouter",
+  "model": "vendor/demo-model"
+}''',
+
+  'hermesGatewayModelOptionDto': r'''
+{
+  "choice": {
+    "provider": "custom",
+    "model": "demo-model"
+  },
+  "name": "Demo Model",
+  "providerName": "custom",
+  "reasoning": false,
+  "fast": false
+}''',
+
+  'hermesGatewayModelSet': r'''
+{
+  "choice": {
+    "provider": "custom",
+    "model": "demo-fast"
+  },
+  "seen": {
+    "provider": "custom",
+    "model": "demo-model"
+  },
+  "confirmed": true,
+  "connection": "0a1b2c3d:2"
+}''',
+
+  'hermesGatewayModelChange': r'''
+{
+  "outcome": "made",
+  "current": {
+    "provider": "nous",
+    "model": "demo-model"
+  },
+  "staleTasks": [
+    "vision"
+  ],
+  "routedTools": [
+    "web"
+  ],
+  "notice": "A larger window costs more."
+}''',
+
+  'hermesGatewayModelChangeConfirm': r'''
+{
+  "outcome": "confirm",
+  "current": {
+    "provider": "custom",
+    "model": "demo-model"
+  },
+  "warning": "demo-fast has known pricing above the threshold.",
+  "staleTasks": [],
+  "routedTools": []
+}''',
+
+  'hermesGatewayModelChangeRefused': r'''
+{
+  "outcome": "refused",
+  "reason": "restartRequired",
+  "staleTasks": [],
+  "routedTools": []
+}''',
+
+  'hermesGatewayFallbacksDto': r'''
+{
+  "available": true,
+  "entries": [
+    {
+      "provider": "harbor-labs",
+      "model": "kestrel-pro"
+    },
+    {
+      "provider": "lumen-ai",
+      "model": "lumen-7b"
+    }
+  ],
+  "legacy": [
+    {
+      "provider": "lumen-ai",
+      "model": "lumen-reasoner"
+    }
+  ]
+}''',
+
+  'hermesGatewayFallbacksUnavailable': r'''
+{
+  "available": false,
+  "entries": [],
+  "legacy": []
+}''',
+
+  'hermesFallbackRowKept': r'''
+{
+  "from": 1
+}''',
+
+  'hermesFallbackRowAdded': r'''
+{
+  "added": {
+    "provider": "lumen-ai",
+    "model": "lumen-reasoner"
+  }
+}''',
+
+  'hermesGatewayFallbacksSet': r'''
+{
+  "seen": [
+    {
+      "provider": "harbor-labs",
+      "model": "kestrel-pro"
+    },
+    {
+      "provider": "lumen-ai",
+      "model": "lumen-7b"
+    }
+  ],
+  "rows": [
+    {
+      "from": 1
+    },
+    {
+      "added": {
+        "provider": "lumen-ai",
+        "model": "lumen-reasoner"
+      }
+    }
+  ],
+  "connection": "0a1b2c3d:2"
+}''',
+
+  'hermesGatewayFallbacksChange': r'''
+{
+  "outcome": "made",
+  "current": {
+    "available": true,
+    "entries": [
+      {
+        "provider": "lumen-ai",
+        "model": "lumen-7b"
+      }
+    ],
+    "legacy": []
+  }
+}''',
+
+  'hermesGatewayFallbacksChangeRefused': r'''
+{
+  "outcome": "refused",
+  "reason": "changedElsewhere"
+}''',
+
+  'hermesGatewayTasksDto': r'''
+{
+  "available": true,
+  "tasks": [
+    {
+      "task": "vision",
+      "plugin": false,
+      "route": {},
+      "onMainRoute": true
+    },
+    {
+      "task": "compression",
+      "plugin": false,
+      "route": {
+        "choice": {
+          "provider": "lumen-ai",
+          "model": "lumen-7b"
+        },
+        "effort": "high"
+      },
+      "onMainRoute": false
+    },
+    {
+      "task": "demo_digest",
+      "label": "Daily Digest",
+      "plugin": true,
+      "inheritsFrom": "compression",
+      "route": {},
+      "onMainRoute": true
+    }
+  ]
+}''',
+
+  'hermesGatewayTasksUnavailable': r'''
+{
+  "available": false,
+  "tasks": []
+}''',
+
+  'hermesTaskRouteDto': r'''
+{
+  "choice": {
+    "provider": "harbor-labs",
+    "model": "kestrel-mini"
+  },
+  "effort": "minimal"
+}''',
+
+  'hermesGatewayTaskDto': r'''
+{
+  "task": "demo_digest",
+  "label": "Daily Digest",
+  "plugin": true,
+  "route": {
+    "effort": "low"
+  },
+  "onMainRoute": true
+}''',
+
+  'hermesGatewayTaskSet': r'''
+{
+  "task": "title_generation",
+  "target": {
+    "choice": {
+      "provider": "harbor-labs",
+      "model": "kestrel-mini"
+    }
+  },
+  "seen": {
+    "effort": "low"
+  },
+  "confirmed": true,
+  "connection": "0a1b2c3d:2"
+}''',
+
+  'hermesGatewayTasksReset': r'''
+{
+  "seen": [
+    {
+      "task": "vision",
+      "plugin": false,
+      "route": {
+        "choice": {
+          "provider": "harbor-labs",
+          "model": "kestrel-pro"
+        }
+      },
+      "onMainRoute": true
+    },
+    {
+      "task": "voice_chat",
+      "plugin": false,
+      "route": {
+        "effort": "none"
+      },
+      "onMainRoute": true
+    }
+  ],
+  "connection": "0a1b2c3d:2"
+}''',
+
+  'hermesGatewayTasksChange': r'''
+{
+  "outcome": "made",
+  "current": {
+    "available": true,
+    "tasks": [
+      {
+        "task": "vision",
+        "plugin": false,
+        "route": {},
+        "onMainRoute": true
+      }
+    ]
+  }
+}''',
+
+  'hermesGatewayTasksChangeConfirm': r'''
+{
+  "outcome": "confirm",
+  "warning": "kestrel-contributor trains on the prompts it is sent."
 }''',
 
   'hermesJobDtoScheduled': r'''
@@ -6045,6 +6391,23 @@ const Map<String, String> protocolGoldens = <String, String>{
   "name": "Side project"
 }''',
 
+  'moveFolder': r'''
+{
+  "id": "folder-2",
+  "parentId": "folder-1"
+}''',
+
+  'moveFolderTop': r'''
+{
+  "id": "folder-2"
+}''',
+
+  'setFolderExpanded': r'''
+{
+  "id": "folder-1",
+  "expanded": true
+}''',
+
   'chatListFoldersOff': r'''
 {
   "chats": [],
@@ -6449,7 +6812,8 @@ const Map<String, String> protocolGoldens = <String, String>{
       "content": "Draw the order",
       "status": "in_progress"
     }
-  ]
+  ],
+  "hasOlder": false
 }''',
 
   'chatRef': r'''
@@ -6516,7 +6880,30 @@ const Map<String, String> protocolGoldens = <String, String>{
   "chatId": "chat-7c1f0b2a",
   "title": "Rewriting the sync engine",
   "snippet": "the <b>outbox</b> drains oldest-first",
-  "updatedAtMs": 1758412800000
+  "updatedAtMs": 1758412800000,
+  "summary": {
+    "id": "chat-7c1f0b2a",
+    "title": "Rewriting the sync engine",
+    "updatedAtMs": 1758412800000,
+    "pinned": true,
+    "archived": false,
+    "tags": [],
+    "shared": false,
+    "readOnly": false,
+    "unread": false,
+    "onDevice": false,
+    "answering": false,
+    "awaitingApproval": false,
+    "menu": {
+      "share": false,
+      "duplicate": false,
+      "move": true,
+      "markUnread": true,
+      "generateTitle": false,
+      "export": false,
+      "tags": true
+    }
+  }
 }''',
 
   'chatSearchResults': r'''
@@ -6543,6 +6930,7 @@ const Map<String, String> protocolGoldens = <String, String>{
     "automations": false,
     "scheduledTasks": false,
     "adminPanel": false,
+    "adminGroups": false,
     "hermesOnly": false,
     "workspaceModels": false,
     "workspaceKnowledge": false,
@@ -6588,6 +6976,7 @@ const Map<String, String> protocolGoldens = <String, String>{
     "automations": false,
     "scheduledTasks": false,
     "adminPanel": false,
+    "adminGroups": false,
     "hermesOnly": false,
     "workspaceModels": false,
     "workspaceKnowledge": false,
@@ -6634,6 +7023,7 @@ const Map<String, String> protocolGoldens = <String, String>{
     "automations": false,
     "scheduledTasks": false,
     "adminPanel": false,
+    "adminGroups": false,
     "hermesOnly": false,
     "workspaceModels": false,
     "workspaceKnowledge": false,
@@ -6680,6 +7070,7 @@ const Map<String, String> protocolGoldens = <String, String>{
     "automations": false,
     "scheduledTasks": false,
     "adminPanel": false,
+    "adminGroups": false,
     "hermesOnly": false,
     "workspaceModels": false,
     "workspaceKnowledge": false,
@@ -6717,7 +7108,10 @@ const Map<String, String> protocolGoldens = <String, String>{
 {
   "themeMode": "system",
   "themePaletteId": "conduit",
-  "uiFontSize": 14
+  "uiFontSize": 14,
+  "drawerShowPinned": true,
+  "drawerShowFolders": true,
+  "drawerShowRecent": true
 }''',
 
   'appPreferencesFull': r'''
@@ -6725,14 +7119,18 @@ const Map<String, String> protocolGoldens = <String, String>{
   "themeMode": "dark",
   "themePaletteId": "t3_chat",
   "uiFontSize": 16,
-  "localeCode": "zh-Hant"
+  "localeCode": "zh-Hant",
+  "drawerShowPinned": false,
+  "drawerShowFolders": true,
+  "drawerShowRecent": false
 }''',
 
   'appPreferencesPatch': r'''
 {
   "themePaletteId": "claude",
   "uiFontSize": 15,
-  "clearLocaleCode": true
+  "clearLocaleCode": true,
+  "drawerShowFolders": false
 }''',
 
   'okResult': r'''
@@ -6819,13 +7217,40 @@ const Map<String, String> protocolGoldens = <String, String>{
       "compact": false
     },
     "temporary": false,
-    "tasks": []
+    "tasks": [],
+    "hasOlder": false
   }
 }''',
 
   'chatResultMissing': r'''
 {
   "chat": null
+}''',
+
+  'chatOlderResult': r'''
+{
+  "messages": [
+    {
+      "id": "msg-older-1",
+      "role": "user",
+      "content": "Earlier question",
+      "timestampMs": 1758412700000,
+      "streaming": false,
+      "versions": [],
+      "sources": [],
+      "files": [],
+      "blocks": [],
+      "artifacts": [],
+      "retryWithoutEffort": false,
+      "comparison": [],
+      "mergeableIds": [],
+      "siblingIds": [],
+      "held": false,
+      "serverRows": []
+    }
+  ],
+  "hasOlder": true,
+  "reset": false
 }''',
 
   'ratedResult': r'''
@@ -7133,6 +7558,7 @@ const Map<String, String> protocolGoldens = <String, String>{
 {
   "apiKeyOffered": true,
   "hasApiKey": true,
+  "apiKeyShownOnce": false,
   "twoStep": {
     "enabled": true,
     "required": true,
@@ -7150,7 +7576,25 @@ const Map<String, String> protocolGoldens = <String, String>{
 
   'apiKeyValue': r'''
 {
-  "key": "demo-api-key"
+  "key": "demo-api-key",
+  "hint": false
+}''',
+
+  'apiKeyValueHint': r'''
+{
+  "key": "sk-…demo",
+  "hint": true
+}''',
+
+  'apiKeyCreated': r'''
+{
+  "key": "demo-api-key",
+  "shownOnce": true
+}''',
+
+  'apiKeyCreatedUnread': r'''
+{
+  "shownOnce": false
 }''',
 
   'accountChangeRef': r'''
@@ -8878,7 +9322,8 @@ const Map<String, String> protocolGoldens = <String, String>{
     "sessionId": "s4",
     "readOnly": false,
     "owner": ""
-  }
+  },
+  "hasOlder": false
 }''',
 
   'chatDetailActions': r'''
@@ -8933,7 +9378,8 @@ const Map<String, String> protocolGoldens = <String, String>{
   },
   "temporary": false,
   "shareId": "b5c6d7e8-1f2a-4b3c-9d0e-6a7b8c9d0e1f",
-  "tasks": []
+  "tasks": [],
+  "hasOlder": false
 }''',
 
   'chatCurrentAlternative': r'''
@@ -9049,7 +9495,8 @@ const Map<String, String> protocolGoldens = <String, String>{
   "sharedLink": {
     "url": "https://studio.example.com/s/5b1e0c2d-pond",
     "canClone": true
-  }
+  },
+  "hasOlder": false
 }''',
 
   'exportChat': r'''
@@ -9170,7 +9617,8 @@ const Map<String, String> protocolGoldens = <String, String>{
       "compact": false
     },
     "temporary": false,
-    "tasks": []
+    "tasks": [],
+    "hasOlder": false
   }
 }''',
 
@@ -9267,7 +9715,8 @@ const Map<String, String> protocolGoldens = <String, String>{
       "compact": false
     },
     "temporary": false,
-    "tasks": []
+    "tasks": [],
+    "hasOlder": false
   }
 }''',
 
@@ -10809,7 +11258,11 @@ const Map<String, String> protocolGoldens = <String, String>{
   "email": "juniper.vale@example.test",
   "role": "pending",
   "lastActiveAt": 1764940000000,
-  "createdAt": 1764930000000
+  "createdAt": 1764930000000,
+  "groupIds": [
+    "group-2",
+    "group-5"
+  ]
 }''',
 
   'adminUserPage': r'''
@@ -10828,7 +11281,8 @@ const Map<String, String> protocolGoldens = <String, String>{
       "email": "juniper.vale@example.test",
       "role": "superuser",
       "lastActiveAt": 0,
-      "createdAt": 0
+      "createdAt": 0,
+      "groupIds": []
     }
   ]
 }''',
@@ -10868,7 +11322,8 @@ const Map<String, String> protocolGoldens = <String, String>{
     "email": "",
     "role": "user",
     "lastActiveAt": 0,
-    "createdAt": 0
+    "createdAt": 0,
+    "groupIds": []
   },
   "groups": [
     {
@@ -10913,7 +11368,8 @@ const Map<String, String> protocolGoldens = <String, String>{
       "email": "",
       "role": "user",
       "lastActiveAt": 0,
-      "createdAt": 0
+      "createdAt": 0,
+      "groupIds": []
     },
     "groups": [],
     "isActive": false,
@@ -10952,6 +11408,476 @@ const Map<String, String> protocolGoldens = <String, String>{
   "outcome": "made",
   "userId": "user-2",
   "notAdmin": false
+}''',
+
+  'adminGroup': r'''
+{
+  "id": "group-1",
+  "name": "Harbour Crew",
+  "groupDescription": "",
+  "share": "members",
+  "memberCount": 3,
+  "updatedAt": 1796452828,
+  "customPermissions": true
+}''',
+
+  'adminGroupListQuery': r'''
+{
+  "accountId": "account-1"
+}''',
+
+  'adminGroupList': r'''
+{
+  "accountId": "account-1",
+  "groups": [
+    {
+      "id": "group-1",
+      "name": "Harbour Crew",
+      "groupDescription": "",
+      "memberCount": 0,
+      "updatedAt": 0,
+      "customPermissions": false
+    },
+    {
+      "id": "group-2",
+      "name": "Night Shift",
+      "groupDescription": "",
+      "parentGroupId": "group-1",
+      "share": "noOne",
+      "memberCount": 0,
+      "updatedAt": 0,
+      "customPermissions": false
+    }
+  ]
+}''',
+
+  'adminGroupKey': r'''
+{
+  "accountId": "account-1",
+  "groupId": "group-1"
+}''',
+
+  'adminGroupDetail': r'''
+{
+  "accountId": "account-1",
+  "groupId": "group-1",
+  "group": {
+    "id": "group-1",
+    "name": "Harbour Crew",
+    "groupDescription": "",
+    "memberCount": 0,
+    "updatedAt": 0,
+    "customPermissions": false
+  }
+}''',
+
+  'adminGroupNew': r'''
+{
+  "accountId": "account-1",
+  "name": "Night Shift",
+  "groupDescription": "",
+  "parentGroupId": "group-1",
+  "share": "members"
+}''',
+
+  'adminGroupEdit': r'''
+{
+  "accountId": "account-1",
+  "groupId": "group-2",
+  "seenUpdatedAt": 1796452828,
+  "name": "Night Crew",
+  "move": true,
+  "permissionChanges": [
+    {
+      "section": "workspace",
+      "key": "tools",
+      "value": true
+    }
+  ]
+}''',
+
+  'adminPermissionChange': r'''
+{
+  "section": "features",
+  "key": "api_keys",
+  "value": false
+}''',
+
+  'adminPermission': r'''
+{
+  "section": "workspace",
+  "key": "tools",
+  "own": true,
+  "granted": false,
+  "sensitive": true
+}''',
+
+  'adminGroupPermissions': r'''
+{
+  "accountId": "account-1",
+  "groupId": "group-2",
+  "updatedAt": 1796452828,
+  "entries": [
+    {
+      "section": "features",
+      "key": "notes",
+      "granted": true,
+      "sensitive": false
+    },
+    {
+      "section": "features",
+      "key": "api_keys",
+      "own": true,
+      "granted": false,
+      "sensitive": true
+    }
+  ]
+}''',
+
+  'adminImportFile': r'''
+{
+  "accountId": "account-1",
+  "path": "/tmp/invented-people.csv",
+  "kind": "members",
+  "groupId": "group-2"
+}''',
+
+  'adminImportRow': r'''
+{
+  "line": 3,
+  "name": "Juniper Vale",
+  "email": "juniper.vale@example.test",
+  "role": "pending",
+  "hasPassword": true,
+  "problem": "duplicateInFile"
+}''',
+
+  'adminImportPreview': r'''
+{
+  "accountId": "account-1",
+  "importId": "import-7",
+  "kind": "users",
+  "rows": [
+    {
+      "line": 2,
+      "name": "Juniper Vale",
+      "email": "juniper.vale@example.test",
+      "role": "user",
+      "hasPassword": true
+    }
+  ]
+}''',
+
+  'adminImportPreviewRefused': r'''
+{
+  "accountId": "account-1",
+  "importId": "",
+  "kind": "users",
+  "rows": [],
+  "failure": "tooManyRows"
+}''',
+
+  'adminImportRowKey': r'''
+{
+  "accountId": "account-1",
+  "importId": "import-7",
+  "line": 2
+}''',
+
+  'adminImportRowResult': r'''
+{
+  "accountId": "account-1",
+  "importId": "import-7",
+  "line": 2,
+  "outcome": "refused",
+  "refusal": "notFound",
+  "retry": true,
+  "notAdmin": false,
+  "groupGone": false
+}''',
+
+  'adminImportKey': r'''
+{
+  "accountId": "account-1",
+  "importId": "import-7"
+}''',
+
+  'adminAccessItem': r'''
+{
+  "id": "model-3",
+  "name": "Lantern 8B"
+}''',
+
+  'adminAccessList': r'''
+{
+  "items": [
+    {
+      "id": "kb-1",
+      "name": "Field Notes"
+    }
+  ],
+  "total": 4
+}''',
+
+  'adminGroupAccess': r'''
+{
+  "accountId": "account-1",
+  "groupId": "group-2",
+  "models": {
+    "items": [
+      {
+        "id": "model-3",
+        "name": "Lantern 8B"
+      }
+    ],
+    "total": 12
+  },
+  "knowledge": {
+    "items": [],
+    "total": 0
+  },
+  "tools": {
+    "items": [],
+    "total": 3
+  }
+}''',
+
+  'adminDefaultPermissionsQuery': r'''
+{
+  "accountId": "account-1"
+}''',
+
+  'adminDefaultPermissions': r'''
+{
+  "accountId": "account-1",
+  "version": 4503599627370495,
+  "entries": [
+    {
+      "section": "chat",
+      "key": "edit",
+      "own": true,
+      "granted": false,
+      "sensitive": false
+    },
+    {
+      "section": "features",
+      "key": "api_keys",
+      "own": false,
+      "granted": false,
+      "sensitive": true
+    }
+  ],
+  "stock": [
+    {
+      "section": "chat",
+      "key": "edit",
+      "value": true
+    },
+    {
+      "section": "features",
+      "key": "api_keys",
+      "value": false
+    }
+  ]
+}''',
+
+  'adminDefaultPermissionsEdit': r'''
+{
+  "accountId": "account-1",
+  "seenVersion": 4503599627370495,
+  "permissionChanges": [
+    {
+      "section": "chat",
+      "key": "edit",
+      "value": false
+    }
+  ]
+}''',
+
+  'adminDefaultPermissionsResult': r'''
+{
+  "accountId": "account-1",
+  "outcome": "refused",
+  "refusal": "changedElsewhere",
+  "notAdmin": false,
+  "read": {
+    "accountId": "account-1",
+    "version": 7,
+    "entries": [],
+    "stock": []
+  }
+}''',
+
+  'adminSettingValue': r'''
+{
+  "text": "user"
+}''',
+
+  'adminSetting': r'''
+{
+  "key": "ENABLE_SIGNUP",
+  "value": {
+    "flag": false
+  },
+  "asksWhen": {
+    "flag": true
+  }
+}''',
+
+  'adminSettingsQuery': r'''
+{
+  "accountId": "account-1"
+}''',
+
+  'adminSettings': r'''
+{
+  "accountId": "account-1",
+  "settings": [
+    {
+      "key": "DEFAULT_USER_ROLE",
+      "value": {
+        "text": "pending"
+      },
+      "asksWhen": {
+        "text": "admin"
+      }
+    },
+    {
+      "key": "DEFAULT_GROUP_ID",
+      "value": {
+        "text": "group-1"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "group-1",
+      "name": "Harbour Crew"
+    }
+  ],
+  "groupsUnread": false
+}''',
+
+  'adminSettingChange': r'''
+{
+  "key": "ENABLE_SIGNUP",
+  "value": {
+    "flag": true
+  },
+  "seen": {
+    "flag": false
+  }
+}''',
+
+  'adminSettingsEdit': r'''
+{
+  "accountId": "account-1",
+  "changes": [
+    {
+      "key": "ADMIN_EMAIL",
+      "value": {
+        "text": "office@example.test"
+      },
+      "seen": {
+        "text": ""
+      }
+    }
+  ]
+}''',
+
+  'adminSettingsResult': r'''
+{
+  "accountId": "account-1",
+  "outcome": "notStored",
+  "notAdmin": false,
+  "changedElsewhere": [],
+  "notStored": [
+    "DEFAULT_USER_ROLE"
+  ],
+  "notKnown": [],
+  "read": {
+    "accountId": "account-1",
+    "settings": [],
+    "groups": [],
+    "groupsUnread": true
+  }
+}''',
+
+  'adminGroupChangeResult': r'''
+{
+  "accountId": "account-1",
+  "outcome": "made",
+  "groupId": "group-1",
+  "notAdmin": false,
+  "detail": {
+    "accountId": "account-1",
+    "groupId": "group-1",
+    "group": {
+      "id": "group-1",
+      "name": "Harbour Crew",
+      "groupDescription": "",
+      "memberCount": 0,
+      "updatedAt": 0,
+      "customPermissions": false
+    }
+  },
+  "droppedUserIds": [
+    "user-9"
+  ],
+  "membersUnchecked": false
+}''',
+
+  'adminGroupMembersQuery': r'''
+{
+  "accountId": "account-1",
+  "groupId": "group-1",
+  "membership": "inherited",
+  "query": "wren",
+  "page": 2
+}''',
+
+  'adminGroupMembersPage': r'''
+{
+  "accountId": "account-1",
+  "groupId": "group-1",
+  "membership": "direct",
+  "query": "",
+  "page": 1,
+  "pageSize": 30,
+  "total": 1,
+  "direct": 2,
+  "inherited": 1,
+  "items": [
+    {
+      "id": "user-1",
+      "name": "Wren Abernathy",
+      "email": "",
+      "role": "",
+      "direct": false,
+      "viaGroupIds": [
+        "group-2"
+      ]
+    }
+  ]
+}''',
+
+  'adminGroupMember': r'''
+{
+  "id": "user-1",
+  "name": "Wren Abernathy",
+  "email": "",
+  "role": "",
+  "direct": true,
+  "viaGroupIds": []
+}''',
+
+  'adminGroupMemberChange': r'''
+{
+  "accountId": "account-1",
+  "groupId": "group-1",
+  "userIds": [
+    "user-1"
+  ]
 }''',
 
   'automationList': r'''

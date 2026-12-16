@@ -31,7 +31,13 @@
   "buyMeACoffeeSubtitle": "一次性捐赠以表达感谢。",
   "releaseNotesTitle": "新变化",
   "releaseNotesAnnouncementTitle": "{version} 新变化",
-  "@releaseNotesAnnouncementTitle": {"placeholders": {"version": {"type": "String"}}},
+  "@releaseNotesAnnouncementTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "releaseNotesLearnMore": "了解更多",
   "releaseNotesReviewButton": "评价 Conduit",
   "releaseNotesDoneButton": "完成",
@@ -392,7 +398,9 @@
   "appCustomizationSubtitle": "主题、语言、语音和 quick actions",
   "quickActionsDescription": "聊天快捷方式",
   "messageActionsAutomatic": "自动选择操作",
-  "@messageActionsAutomatic": {"description": "Toggle for choosing response actions automatically from the actions eligible for each message."},
+  "@messageActionsAutomatic": {
+    "description": "Toggle for choosing response actions automatically from the actions eligible for each message."
+  },
   "messageActionsTitle": "消息操作",
   "messageActionsDescription": "选择在回复下方显示的操作。拖动已启用的操作可更改顺序。其他操作保留在“更多”中。",
   "messageActionsInline": "回复下方",
@@ -1201,9 +1209,24 @@
   "chatSettingErrorNotANumber": "请输入数字。",
   "chatSettingErrorNotAWholeNumber": "请输入整数。",
   "chatSettingErrorRange": "请输入 {min} 到 {max} 之间的值。",
-  "@chatSettingErrorRange": {"placeholders": {"min": {"type": "String"}, "max": {"type": "String"}}},
+  "@chatSettingErrorRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "chatSettingErrorMinimum": "请输入不小于 {min} 的值。",
-  "@chatSettingErrorMinimum": {"placeholders": {"min": {"type": "String"}}},
+  "@chatSettingErrorMinimum": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
   "chatSettingErrorNotJson": "请输入 json 之类的词，或有效的 JSON 模式。",
   "chatSettingErrorNotAChoice": "请选择受支持的值。",
   "personalConnectionsTitle": "个人连接",
@@ -1264,13 +1287,21 @@
   "sidebarNotesTab": "笔记",
   "sidebarChannelsTab": "频道",
   "sidebarResizeHandle": "调整侧边栏宽度",
-  "@sidebarResizeHandle": {"description": "Accessibility label for the draggable tablet sidebar divider."},
+  "@sidebarResizeHandle": {
+    "description": "Accessibility label for the draggable tablet sidebar divider."
+  },
   "sidebarResizeResetHint": "轻点两下以重置侧边栏宽度",
-  "@sidebarResizeResetHint": {"description": "Accessibility hint for resetting the tablet sidebar width."},
+  "@sidebarResizeResetHint": {
+    "description": "Accessibility hint for resetting the tablet sidebar width."
+  },
   "sidebarWidthValue": "{width} 点",
   "@sidebarWidthValue": {
     "description": "Accessibility value describing the current tablet sidebar width.",
-    "placeholders": {"width": {"type": "int"}}
+    "placeholders": {
+      "width": {
+        "type": "int"
+      }
+    }
   },
   "closeSidebar": "关闭侧边栏",
   "terminalSelectServer": "选择终端服务器",
@@ -2236,7 +2267,9 @@
   },
   "workspaceModelBaseModelNone": "无（自定义）",
   "workspaceModelBaseModelRequired": "请选择基础模型。",
-  "@workspaceModelBaseModelRequired": {"description": "Validation shown when a non-admin model create or protected edit has no base model."},
+  "@workspaceModelBaseModelRequired": {
+    "description": "Validation shown when a non-admin model create or protected edit has no base model."
+  },
   "@workspaceModelBaseModelNone": {
     "description": "Base-model option meaning no base model is used."
   },
@@ -3088,7 +3121,13 @@
   "workspaceToolManifestFunding": "赞助：{url}",
   "workspaceToolSpecs": "生成的规范",
   "workspaceToolFunctionCount": "{count} 个函数",
-  "@workspaceToolFunctionCount": {"placeholders":{"count":{"type":"int"}}},
+  "@workspaceToolFunctionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "workspaceToolSpecsEmpty": "未为此工具生成任何规范。",
   "workspaceToolIncompatible": "此工具需要 Open WebUI v{required}，但服务器为 v{current}。请更新服务器后再保存。",
   "workspaceToolValves": "配置项",
@@ -3141,11 +3180,17 @@
   "hermesApprovalRequired": "需要批准",
   "hermesApprovalFallback": "智能体正在请求继续操作的许可。",
   "openWebUiPromptOther": "其他",
-  "@openWebUiPromptOther": {"description": "Label for a free-form answer to an Open WebUI ask-user question."},
+  "@openWebUiPromptOther": {
+    "description": "Label for a free-form answer to an Open WebUI ask-user question."
+  },
   "openWebUiPromptAnswerHint": "输入你的回答",
-  "@openWebUiPromptAnswerHint": {"description": "Placeholder for a free-form Open WebUI ask-user answer."},
+  "@openWebUiPromptAnswerHint": {
+    "description": "Placeholder for a free-form Open WebUI ask-user answer."
+  },
   "openWebUiPromptSubmit": "提交",
-  "@openWebUiPromptSubmit": {"description": "Action that submits all answers to an Open WebUI ask-user prompt."},
+  "@openWebUiPromptSubmit": {
+    "description": "Action that submits all answers to an Open WebUI ask-user prompt."
+  },
   "hermesApprovalApproved": "已批准 ✓",
   "hermesApprovalDenied": "已拒绝",
   "hermesApprovalApproveAction": "批准",
@@ -3172,6 +3217,8 @@
   "hermesConversationsTitle": "对话",
   "hermesBotsTitle": "机器人",
   "hermesConversationsLoadError": "无法加载 Hermes 对话。\n请在“设置 → Hermes Agent”中检查连接。",
+  "hermesSearchTitlesOnlyNoServerSearch": "此 Hermes 连接无法搜索聊天内容，因此只搜索聊天标题。",
+  "hermesSearchTitlesOnlyUnreachable": "目前无法连接 Hermes 搜索，因此只搜索已加载聊天的标题。",
   "hermesSchedulesLoading": "正在加载定时任务…",
   "hermesSchedulesUnavailable": "定时任务不可用",
   "hermesNoSchedulesYet": "暂无定时任务",
@@ -3208,7 +3255,14 @@
   "openWebUiDirectConnectionsUnavailable": "Open WebUI 连接不可用。",
   "directConnectionNoLongerExists": "此连接已不存在。",
   "openWebUiDirectConnectionDeleteMessage": "这会从 Open WebUI 帐户和其他已登录的客户端中移除 {name}。",
-  "@openWebUiDirectConnectionDeleteMessage": {"description":"Confirmation message shown before deleting an Open WebUI-synced direct connection.","placeholders":{"name":{"type":"String"}}},
+  "@openWebUiDirectConnectionDeleteMessage": {
+    "description": "Confirmation message shown before deleting an Open WebUI-synced direct connection.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "addDirectConnection": "添加连接",
   "editDirectConnection": "编辑连接",
   "directConnectionName": "连接名称",
@@ -3254,7 +3308,9 @@
   "directCustomHeaders": "自定义标头",
   "directManualModelIds": "手动指定的模型 ID",
   "directManualModelIdsDescription": "可选。如果服务器无法列出模型，请每行输入一个 ID。",
-  "@directManualModelIdsDescription": {"placeholders":{}},
+  "@directManualModelIdsDescription": {
+    "placeholders": {}
+  },
   "directModelIdPrefix": "模型 ID 前缀",
   "directModelIdPrefixDescription": "可选。添加一个可见的命名空间（如 studio.model-name），不会更改发送给提供商的模型 ID。",
   "directModelTags": "模型标签",
@@ -3347,7 +3403,13 @@
   "hermesMemoryKeyShortDescription": "将智能体的长期记忆限定于你。留空时 Conduit 会创建密钥。",
   "hermesConnectAction": "连接 Hermes",
   "hermesToolCount": "{count} 个工具",
-  "@hermesToolCount": {"placeholders":{"count":{"type":"int"}}},
+  "@hermesToolCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesNoToolsets": "服务器未报告工具集。",
   "hermesToolsetsNewSessions": "更改将应用于新的 Hermes 会话。现有聊天将保留当前工具。",
   "hermesServerStatusTitle": "服务器状态",
@@ -3364,6 +3426,8 @@
   "hermesAuthNative": "原生",
   "hermesAuthDashboard": "仪表板",
   "hermesNativeSignIn": "使用 Hermes 登录",
+  "hermesSwitchToNativeSignIn": "切换到“使用 Hermes 登录”",
+  "hermesNativeSignInOffer": "此服务器还支持“使用 Hermes 登录”，它直接连接，而不是通过仪表板页面。你需要再登录一次；此连接的聊天和设置会保留。",
   "hermesDashboardSignIn": "打开仪表板登录",
   "hermesGatewayAccessHeaders": "网关访问标头",
   "hermesGatewayAccessHeadersHelp": "用于受保护的 Hermes 仪表板的可选标头。",
@@ -3389,7 +3453,13 @@
   "hermesJobStopUnsupported": "请更新 Hermes 以停止正在运行的任务。",
   "hermesJobRunning": "正在运行",
   "hermesJobLastCancelled": "上次运行已停止：{reason}",
-  "@hermesJobLastCancelled": {"placeholders": {"reason": {"type": "String"}}},
+  "@hermesJobLastCancelled": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "hermesJobLastCancelledNoReason": "上次运行已停止",
   "hermesJobCatchUpLabel": "错过的运行",
   "hermesJobCatchUpHint": "Hermes 未运行期间错过的运行如何处理。",
@@ -3402,9 +3472,21 @@
   "hermesJobDeliverBotChats": "机器人聊天",
   "hermesJobDeliverGroupChats": "群聊",
   "hermesJobDeliverBotChat": "机器人聊天：{name}",
-  "@hermesJobDeliverBotChat": {"placeholders": {"name": {"type": "String"}}},
+  "@hermesJobDeliverBotChat": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hermesJobDeliverGroupChat": "群聊：{name}",
-  "@hermesJobDeliverGroupChat": {"placeholders": {"name": {"type": "String"}}},
+  "@hermesJobDeliverGroupChat": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hermesJobDeliverNeedsHomeChannel": "请先在 Hermes 中设置主频道。",
   "hermesJobDeliverRoomHint": "群聊只会唤醒任务中 @ 提及的机器人。",
   "hermesRoomsTitle": "房间",
@@ -3417,11 +3499,24 @@
   "hermesRoomScheduled": "定时",
   "hermesRoomEveryone": "所有人",
   "hermesRoomBotCount": "{count, plural, other{{count} 个机器人}}",
-  "@hermesRoomBotCount": {"placeholders": {"count": {"type": "int", "example": "2"}}},
+  "@hermesRoomBotCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
   "hermesRoomWorking": "工作中",
   "hermesRoomWaiting": "等待中",
   "hermesRoomQuiet": "已沉默 {elapsed}",
-  "@hermesRoomQuiet": {"placeholders": {"elapsed": {"type": "String"}}},
+  "@hermesRoomQuiet": {
+    "placeholders": {
+      "elapsed": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomNeedsYou": "等待你的回复",
   "hermesRoomTurnFailed": "轮次失败",
   "hermesRoomTurnCancelled": "轮次已取消",
@@ -3432,29 +3527,85 @@
   "hermesRoomAuthorityLost": "另一个网关接管了此房间",
   "hermesRoomWorkLimit": "已达到轮次上限",
   "hermesRoomRoutedTo": "已分配给 {names}",
-  "@hermesRoomRoutedTo": {"placeholders": {"names": {"type": "String"}}},
+  "@hermesRoomRoutedTo": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomRoutedEveryone": "已分配给所有人",
   "hermesRoomRoutedFallback": "无法决定由谁回答，因此所有人都会回答",
   "hermesRoomAssigned": "{lead} 把这交给了 {names}",
-  "@hermesRoomAssigned": {"placeholders": {"lead": {"type": "String"}, "names": {"type": "String"}}},
+  "@hermesRoomAssigned": {
+    "placeholders": {
+      "lead": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomLeadTaking": "{lead} 来处理",
-  "@hermesRoomLeadTaking": {"placeholders": {"lead": {"type": "String"}}},
+  "@hermesRoomLeadTaking": {
+    "placeholders": {
+      "lead": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomContinued": "已继续",
   "hermesRoomHandoff": "{from} 询问了 {to}",
-  "@hermesRoomHandoff": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "@hermesRoomHandoff": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomPaused": "{count, plural, other{{count} 条消息后已暂停}}",
-  "@hermesRoomPaused": {"placeholders": {"count": {"type": "int", "example": "2"}}},
+  "@hermesRoomPaused": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
   "hermesRoomRetryPrompt": "{name} 的轮次结束了，但没有明确结果。",
-  "@hermesRoomRetryPrompt": {"placeholders": {"name": {"type": "String"}}},
+  "@hermesRoomRetryPrompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomLoadFailed": "无法加载此房间。",
   "hermesRoomRefreshFailed": "无法刷新房间。",
   "hermesRoomGone": "此房间已不可用。",
   "hermesRoomNotRunning": "Hermes 目前没有运行此房间，因此无法接收消息。",
   "hermesRoomSendUnclear": "Hermes 未确认这条消息。请再次发送；它不会被重复发布。",
   "hermesRoomStoppedCount": "{count, plural, =0{没有正在运行的任务} other{已停止 {count} 个任务}}",
-  "@hermesRoomStoppedCount": {"placeholders": {"count": {"type": "int", "example": "2"}}},
+  "@hermesRoomStoppedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
   "hermesRoomRefused": "Hermes 拒绝了：{reason}",
-  "@hermesRoomRefused": {"placeholders": {"reason": {"type": "String"}}},
+  "@hermesRoomRefused": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomActionFailed": "操作未成功。请重试。",
   "hermesRoomInfoTitle": "房间信息",
   "hermesRoomPurpose": "用途",
@@ -3474,7 +3625,13 @@
   "hermesRoomStopWork": "停止所有工作",
   "hermesRoomDisband": "解散房间",
   "hermesRoomDisbandTitle": "解散“{name}”？",
-  "@hermesRoomDisbandTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@hermesRoomDisbandTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomDisbandMessage": "其工作会停止，房间将永久消失。",
   "hermesRoomRenameTitle": "重命名房间",
   "hermesApprovalAllowOnce": "允许一次",
@@ -3499,12 +3656,20 @@
   "hermesTurnControlsUnsupported": "请升级 Hermes 以启用安全的轮次控制。",
   "sidebarHermesTab": "Hermes",
   "markdownShowMoreLines": "再显示 {count} 行",
-  "@markdownShowMoreLines": {"placeholders":{"count":{"type":"int"}}},
+  "@markdownShowMoreLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "markdownShowLess": "收起",
   "voiceBargeIn": "插话",
   "voiceBargeInDescription": "助手说话时继续聆听，以便你随时打断。",
+  "voiceBargeInDeviceOnlyDescription": "需要本机语音识别。",
   "voiceCallSpeakerOn": "打开扬声器",
   "voiceCallSpeakerOff": "关闭扬声器",
+  "voiceCallStopSpeaking": "停止说话",
   "colorScheme": "配色方案",
   "channelEmptyHint": "创建频道以开始群组对话。",
   "passwordChangeDescription": "更新账户密码",
@@ -3560,56 +3725,151 @@
   "hermesSessionDeleteFailed": "无法删除对话。",
   "hermesSessionLoadFailed": "无法加载此对话。请检查连接后重试。",
   "hermesMemoryKeyFieldLabel": "记忆键",
-  "directMcpServersTitle": "MCP 服务器", "directMcpEmptyTitle": "暂无 MCP 服务器", "directMcpReachabilityHelp": "请添加此设备可以访问的 Streamable HTTP 端点。", "directMcpEditorTitle": "编辑 MCP 服务器", "directMcpAddTitle": "添加 MCP 服务器", "directMcpName": "服务器名称", "directMcpEndpoint": "Streamable HTTP 端点", "directMcpBearerToken": "Bearer 令牌（可选）", "directMcpCustomHeaders": "自定义标头（可选）", "directMcpCustomHeadersHint": "每行一个：名称: 值", "directMcpTestConnection": "测试连接", "directMcpTesting": "正在测试连接…", "directMcpTestSucceeded": "{count, plural, other{已连接 — 找到 {count} 个工具。}}", "directMcpTestFailed": "无法列出此 MCP 服务器的工具。", "directMcpSaveFailed": "无法保存此 MCP 服务器。", "directMcpLoadFailed": "无法从安全存储中加载 MCP 服务器。", "directMcpMissing": "此 MCP 服务器已不存在。", "directMcpCredentialTransferTitle": "要在新服务器上使用凭据吗？", "directMcpCredentialTransferMessage": "这会将 Bearer 令牌和自定义标头发送到新服务器。请仅在您信任该服务器时继续。选择“取消”会保存服务器，但不保存凭据。", "directMcpCredentialTransferConfirm": "使用凭据", "directMcpDeleteTitle": "删除 MCP 服务器？", "directMcpDeleteMessage": "这会从此设备中移除 {name} 及其凭据。", "directMcpDeleteFailed": "无法删除此 MCP 服务器。", "directMcpAuthMode": "身份验证", "directMcpAuthNone": "无", "directMcpAuthBearer": "Bearer 令牌", "directMcpAuthOAuth": "OAuth", "directMcpOAuthConnect": "在浏览器中连接", "directMcpOAuthReconnect": "在浏览器中重新连接", "directMcpOAuthDisconnect": "断开 OAuth", "directMcpOAuthPending": "正在等待浏览器中的授权…", "directMcpOAuthConnected": "OAuth 已连接。", "directMcpOAuthConnectionDetails": "已连接到 {issuerHost} · {scopes}", "directMcpOAuthNoScopes": "未报告任何范围", "directMcpOAuthConnectFailed": "无法通过 OAuth 连接此 MCP 服务器。", "directMcpOAuthDisconnectFailed": "无法断开此 MCP 服务器的 OAuth。", "directMcpApprovalTitle": "工具审批", "directMcpApprovalAllowOnce": "允许一次", "directMcpApprovalAllowSession": "本次会话内允许", "directMcpApprovalAllowAlways": "始终允许", "directMcpApprovalAlwaysTitle": "始终允许此工具？", "directMcpApprovalAlwaysMessage": "{serverName} 将可以运行 {toolName}，无需再次询问。如果工具架构发生变化，此批准会自动撤销。", "@directMcpApprovalAlwaysMessage": {"placeholders":{"serverName":{"type":"String"},"toolName":{"type":"String"}}}, "directMcpApprovalSaveFailed": "无法记住此批准。您可以重试或选择其他选项。", "directMcpApprovalDeny": "拒绝", "directMcpApprovalAllowed": "已允许一次", "directMcpApprovalAllowedSession": "本次会话内已允许", "directMcpApprovalAllowedAlways": "已始终允许", "directMcpApprovalDenied": "已拒绝", "directMcpApprovalExpired": "审批已过期", "directMcpRememberedApprovalsTitle": "始终允许的工具", "directMcpRememberedApprovalsSubtitle": "只要服务器和输入架构保持不变，这些工具即可直接运行，无需询问。", "directMcpRememberedApprovalRevoke": "撤销", "directMcpRememberedApprovalsRevokeAll": "全部撤销", "directMcpRememberedApprovalRevokeFailed": "无法撤销已记住的批准。"
-  ,"directMcpContentAction": "MCP 内容"
-  ,"directMcpContentTitle": "MCP 内容"
-  ,"directMcpContentServer": "MCP 服务器"
-  ,"directMcpContentSearch": "搜索提示词和资源"
-  ,"directMcpContentPrompts": "提示词"
-  ,"directMcpContentResources": "资源"
-  ,"directMcpContentEmpty": "此服务器没有提示词或资源。"
-  ,"directMcpContentNoMatches": "没有匹配的提示词或资源。"
-  ,"directMcpContentLoadFailed": "无法从此 MCP 服务器加载内容。"
-  ,"directMcpContentRefresh": "刷新 MCP 内容"
-  ,"directMcpContentPreviewTitle": "预览"
-  ,"directMcpContentInsert": "插入"
-  ,"directMcpContentPromptHeading": "来自 {serverName} 的 MCP 提示词：{promptName}"
-  ,"@directMcpContentPromptHeading": {"placeholders":{"serverName":{"type":"String"},"promptName":{"type":"String"}}}
-  ,"directMcpContentResourceHeading": "来自 {serverName} 的 MCP 资源：{resourceUri}"
-  ,"@directMcpContentResourceHeading": {"placeholders":{"serverName":{"type":"String"},"resourceUri":{"type":"String"}}}
-  ,"directMcpContentRoleUser": "用户"
-  ,"directMcpContentRoleAssistant": "助手"
-  ,"directMcpContentRequestFailed": "无法加载此 MCP 内容。请重试。"
-  ,"directMcpContentUnsupported": "此项为二进制内容或不受支持。请选择文本提示词或文本资源。"
-  ,"directMcpContentChanged": "此项已在服务器上更改。请刷新后重新选择。"
-  ,"directMcpContentTooLarge": "此内容太大，无法插入。"
-  ,"directMcpContentComposerTooLarge": "草稿和此内容超出了 256 KiB 的消息上限。请缩短草稿或内容后重试。"
-  ,"directMcpContentLoading": "正在加载 MCP 内容…"
-  ,"directMcpInsecureCredentialsTitle": "要在不加密的情况下发送凭据吗？"
-  ,"directMcpInsecureCredentialsMessage": "此服务器使用未加密的 HTTP。你的 Bearer 令牌、OAuth 令牌和自定义请求头可能会在网络上被读取或篡改。"
-  ,"directMcpInsecureCredentialsConfirm": "不加密发送"
-  ,"hermesSessionTooLarge": "此对话过大，无法在此设备上加载。"
-  ,"hermesSessionNotFound": "此对话在 Hermes 服务器上已不可用。"
-  ,"hermesSessionLoadFailedDetail": "无法加载此对话：{detail}"
-  ,"@hermesSessionLoadFailedDetail": {
+  "directMcpServersTitle": "MCP 服务器",
+  "directMcpEmptyTitle": "暂无 MCP 服务器",
+  "directMcpReachabilityHelp": "请添加此设备可以访问的 Streamable HTTP 端点。",
+  "directMcpEditorTitle": "编辑 MCP 服务器",
+  "directMcpAddTitle": "添加 MCP 服务器",
+  "directMcpName": "服务器名称",
+  "directMcpEndpoint": "Streamable HTTP 端点",
+  "directMcpBearerToken": "Bearer 令牌（可选）",
+  "directMcpCustomHeaders": "自定义标头（可选）",
+  "directMcpCustomHeadersHint": "每行一个：名称: 值",
+  "directMcpTestConnection": "测试连接",
+  "directMcpTesting": "正在测试连接…",
+  "directMcpTestSucceeded": "{count, plural, other{已连接 — 找到 {count} 个工具。}}",
+  "directMcpTestFailed": "无法列出此 MCP 服务器的工具。",
+  "directMcpSaveFailed": "无法保存此 MCP 服务器。",
+  "directMcpLoadFailed": "无法从安全存储中加载 MCP 服务器。",
+  "directMcpMissing": "此 MCP 服务器已不存在。",
+  "directMcpCredentialTransferTitle": "要在新服务器上使用凭据吗？",
+  "directMcpCredentialTransferMessage": "这会将 Bearer 令牌和自定义标头发送到新服务器。请仅在您信任该服务器时继续。选择“取消”会保存服务器，但不保存凭据。",
+  "directMcpCredentialTransferConfirm": "使用凭据",
+  "directMcpDeleteTitle": "删除 MCP 服务器？",
+  "directMcpDeleteMessage": "这会从此设备中移除 {name} 及其凭据。",
+  "directMcpDeleteFailed": "无法删除此 MCP 服务器。",
+  "directMcpAuthMode": "身份验证",
+  "directMcpAuthNone": "无",
+  "directMcpAuthBearer": "Bearer 令牌",
+  "directMcpAuthOAuth": "OAuth",
+  "directMcpOAuthConnect": "在浏览器中连接",
+  "directMcpOAuthReconnect": "在浏览器中重新连接",
+  "directMcpOAuthDisconnect": "断开 OAuth",
+  "directMcpOAuthPending": "正在等待浏览器中的授权…",
+  "directMcpOAuthConnected": "OAuth 已连接。",
+  "directMcpOAuthConnectionDetails": "已连接到 {issuerHost} · {scopes}",
+  "directMcpOAuthNoScopes": "未报告任何范围",
+  "directMcpOAuthConnectFailed": "无法通过 OAuth 连接此 MCP 服务器。",
+  "directMcpOAuthDisconnectFailed": "无法断开此 MCP 服务器的 OAuth。",
+  "directMcpApprovalTitle": "工具审批",
+  "directMcpApprovalAllowOnce": "允许一次",
+  "directMcpApprovalAllowSession": "本次会话内允许",
+  "directMcpApprovalAllowAlways": "始终允许",
+  "directMcpApprovalAlwaysTitle": "始终允许此工具？",
+  "directMcpApprovalAlwaysMessage": "{serverName} 将可以运行 {toolName}，无需再次询问。如果工具架构发生变化，此批准会自动撤销。",
+  "@directMcpApprovalAlwaysMessage": {
+    "placeholders": {
+      "serverName": {
+        "type": "String"
+      },
+      "toolName": {
+        "type": "String"
+      }
+    }
+  },
+  "directMcpApprovalSaveFailed": "无法记住此批准。您可以重试或选择其他选项。",
+  "directMcpApprovalDeny": "拒绝",
+  "directMcpApprovalAllowed": "已允许一次",
+  "directMcpApprovalAllowedSession": "本次会话内已允许",
+  "directMcpApprovalAllowedAlways": "已始终允许",
+  "directMcpApprovalDenied": "已拒绝",
+  "directMcpApprovalExpired": "审批已过期",
+  "directMcpRememberedApprovalsTitle": "始终允许的工具",
+  "directMcpRememberedApprovalsSubtitle": "只要服务器和输入架构保持不变，这些工具即可直接运行，无需询问。",
+  "directMcpRememberedApprovalRevoke": "撤销",
+  "directMcpRememberedApprovalsRevokeAll": "全部撤销",
+  "directMcpRememberedApprovalRevokeFailed": "无法撤销已记住的批准。",
+  "directMcpContentAction": "MCP 内容",
+  "directMcpContentTitle": "MCP 内容",
+  "directMcpContentServer": "MCP 服务器",
+  "directMcpContentSearch": "搜索提示词和资源",
+  "directMcpContentPrompts": "提示词",
+  "directMcpContentResources": "资源",
+  "directMcpContentEmpty": "此服务器没有提示词或资源。",
+  "directMcpContentNoMatches": "没有匹配的提示词或资源。",
+  "directMcpContentLoadFailed": "无法从此 MCP 服务器加载内容。",
+  "directMcpContentRefresh": "刷新 MCP 内容",
+  "directMcpContentPreviewTitle": "预览",
+  "directMcpContentInsert": "插入",
+  "directMcpContentPromptHeading": "来自 {serverName} 的 MCP 提示词：{promptName}",
+  "@directMcpContentPromptHeading": {
+    "placeholders": {
+      "serverName": {
+        "type": "String"
+      },
+      "promptName": {
+        "type": "String"
+      }
+    }
+  },
+  "directMcpContentResourceHeading": "来自 {serverName} 的 MCP 资源：{resourceUri}",
+  "@directMcpContentResourceHeading": {
+    "placeholders": {
+      "serverName": {
+        "type": "String"
+      },
+      "resourceUri": {
+        "type": "String"
+      }
+    }
+  },
+  "directMcpContentRoleUser": "用户",
+  "directMcpContentRoleAssistant": "助手",
+  "directMcpContentRequestFailed": "无法加载此 MCP 内容。请重试。",
+  "directMcpContentUnsupported": "此项为二进制内容或不受支持。请选择文本提示词或文本资源。",
+  "directMcpContentChanged": "此项已在服务器上更改。请刷新后重新选择。",
+  "directMcpContentTooLarge": "此内容太大，无法插入。",
+  "directMcpContentComposerTooLarge": "草稿和此内容超出了 256 KiB 的消息上限。请缩短草稿或内容后重试。",
+  "directMcpContentLoading": "正在加载 MCP 内容…",
+  "directMcpInsecureCredentialsTitle": "要在不加密的情况下发送凭据吗？",
+  "directMcpInsecureCredentialsMessage": "此服务器使用未加密的 HTTP。你的 Bearer 令牌、OAuth 令牌和自定义请求头可能会在网络上被读取或篡改。",
+  "directMcpInsecureCredentialsConfirm": "不加密发送",
+  "hermesSessionTooLarge": "此对话过大，无法在此设备上加载。",
+  "hermesSessionNotFound": "此对话在 Hermes 服务器上已不可用。",
+  "hermesSessionLoadFailedDetail": "无法加载此对话：{detail}",
+  "@hermesSessionLoadFailedDetail": {
     "placeholders": {
       "detail": {
         "type": "String"
       }
     }
-  }
-  ,"directBearerDescription": "通过 Authorization: Bearer 请求头发送凭据。大多数 OpenAI 兼容服务器（llama.cpp、vLLM、LM Studio、Ollama）都采用此方式。"
-  ,"directApiKeyHeaderAzureOnlyDescription": "通过 api-key 请求头发送凭据。仅用于 Azure OpenAI；其他 OpenAI 兼容服务器需要 Bearer 令牌。",
+  },
+  "directBearerDescription": "通过 Authorization: Bearer 请求头发送凭据。大多数 OpenAI 兼容服务器（llama.cpp、vLLM、LM Studio、Ollama）都采用此方式。",
+  "directApiKeyHeaderAzureOnlyDescription": "通过 api-key 请求头发送凭据。仅用于 Azure OpenAI；其他 OpenAI 兼容服务器需要 Bearer 令牌。",
   "appleOnDeviceUnavailable": "此设备不支持 Apple On-Device。",
   "applePccContextSize": "{tokens} 令牌上下文",
-  "@applePccContextSize": {"description": "Apple PCC context size label.", "placeholders": {"tokens": {"type": "String"}}},
+  "@applePccContextSize": {
+    "description": "Apple PCC context size label.",
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "applePccCurrentLanguageUnsupported": "当前设备语言可能不受支持。",
   "applePccOnDeviceFallback": "设备端回退",
   "applePccOnDeviceFallbackSubtitle": "当无法连接 PCC 时，使用较小的 Apple 设备端模型。推理请求不会回退。",
   "applePccQuotaApproaching": "接近每日用量上限",
   "applePccQuotaReached": "已达每日用量上限",
   "applePccQuotaResetsAt": "重置时间：{time}",
-  "@applePccQuotaResetsAt": {"description": "Apple PCC quota reset time.", "placeholders": {"time": {"type": "String"}}},
+  "@applePccQuotaResetsAt": {
+    "description": "Apple PCC quota reset time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "applePccShowQuotaOptions": "显示用量选项",
   "applePccStatusAvailable": "可用",
   "applePccUnavailable": "此设备不支持 Apple Private Cloud Compute。",
@@ -3628,7 +3888,14 @@
   "directContextCompactionPickerDescription": "选择 Conduit 用于自动压缩的上下文窗口。",
   "directContextCompactionTitle": "上下文压缩",
   "directContextLimit": "上下文上限：{tokens}",
-  "@directContextLimit": {"description": "Provider-neutral model context limit label.", "placeholders": {"tokens": {"type": "String"}}},
+  "@directContextLimit": {
+    "description": "Provider-neutral model context limit label.",
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "notificationSystemSettingsDescription": "更改 Conduit 的权限、声音和横幅选项。",
   "notificationSystemSettingsOpenFailed": "无法打开系统通知设置。",
   "notificationTargetsTitle": "Webhook 目标",
@@ -3661,7 +3928,13 @@
   "notificationTargetTestFailed": "无法投递测试通知。",
   "notificationTargetDelete": "删除目标",
   "notificationTargetDeleteConfirm": "要删除 {name} 吗？您的服务器将不再向其发送通知。",
-  "@notificationTargetDeleteConfirm": {"placeholders":{"name":{"type":"String"}}},
+  "@notificationTargetDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "notificationSystemSettingsTitle": "系统通知设置",
   "proxyAuthSignInAgain": "重新通过代理登录",
   "readOnly": "只读",
@@ -3671,7 +3944,15 @@
   "reasoningEffortModerate": "中度",
   "sharedBadge": "已分享",
   "sharedFolderOwner": "由 {name} 分享",
-  "@sharedFolderOwner": {"description": "Owner label on a folder another user shared with this account.", "placeholders": {"name": {"type": "String", "example": "Alex"}}},
+  "@sharedFolderOwner": {
+    "description": "Owner label on a folder another user shared with this account.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
   "transcribingAudio": "正在转录...",
   "chatTaskProgress": "任务：已完成 {completed}/{total}",
   "@chatTaskProgress": {
@@ -3691,7 +3972,14 @@
   "chatTaskCancelled": "已取消",
   "webSearchSettingsFooterAuto": "供没有自带网页搜索的 Direct 模型使用。搜索从此设备发起：查询会发送到 DuckDuckGo，若无响应则发送到 Brave、Bing、Mojeek 或维基百科。模型读取的网页也从此设备获取。",
   "webSearchSettingsFooterEngine": "供没有自带网页搜索的 Direct 模型使用。搜索从此设备发起，查询只会发送到 {engine}。模型读取的网页也从此设备获取。",
-  "@webSearchSettingsFooterEngine": {"placeholders": {"engine": {"type": "String", "example": "DuckDuckGo"}}},
+  "@webSearchSettingsFooterEngine": {
+    "placeholders": {
+      "engine": {
+        "type": "String",
+        "example": "DuckDuckGo"
+      }
+    }
+  },
   "webSearchEngineLabel": "搜索引擎",
   "webSearchEngineAuto": "自动",
   "webSearchSafeSearchLabel": "安全搜索",
@@ -3710,9 +3998,27 @@
   "heldReplyStillRunning": "服务器仍在处理此回复。请稍后重新打开此对话查看。",
   "directContextLimitOllamaNote": "对于你自己服务器上的 Ollama 模型，在此选择的上限也是 Ollama 加载模型时使用的上下文窗口。窗口越大，占用的内存越多。",
   "directContextCompactionModelCount": "{count, plural, other{{count} 个模型}}",
-  "@directContextCompactionModelCount": {"placeholders": {"count": {"type": "int", "example": "42"}}},
+  "@directContextCompactionModelCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
   "imageViewerPosition": "{current} / {total}",
-  "@imageViewerPosition": {"placeholders": {"current": {"type": "int", "example": "2"}, "total": {"type": "int", "example": "5"}}},
+  "@imageViewerPosition": {
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
   "saveImage": "保存图片",
   "imageSaved": "图片已保存",
   "imageSaveFailed": "无法保存图片。",
@@ -3736,11 +4042,17 @@
   },
   "askConduitAction": "问 Conduit",
   "voiceCallStartTimeout": "启动语音通话耗时过长，请重试。",
-  "@voiceCallStartTimeout": {"description": "Error shown when starting a voice call takes too long."},
+  "@voiceCallStartTimeout": {
+    "description": "Error shown when starting a voice call takes too long."
+  },
   "voiceCallNoSpeech": "未检测到语音。",
-  "@voiceCallNoSpeech": {"description": "Message shown when the voice call heard no speech for several tries."},
+  "@voiceCallNoSpeech": {
+    "description": "Message shown when the voice call heard no speech for several tries."
+  },
   "voiceCallFailed": "语音通话无法继续。",
-  "@voiceCallFailed": {"description": "Generic error shown when a voice call fails for a reason with no specific message."},
+  "@voiceCallFailed": {
+    "description": "Generic error shown when a voice call fails for a reason with no specific message."
+  },
   "personalToolSettings": "工具设置",
   "personalToolSettingsDescription": "所选工具和模型的个人选项。",
   "personalToolSettingsYours": "你的设置",
@@ -3780,7 +4092,15 @@
   "channelMembersAdd": "添加成员",
   "channelMembersAddConfirm": "添加",
   "channelMembersRemoveMember": "移除 {name}",
-  "@channelMembersRemoveMember": {"description": "Accessibility label for the button that removes one person from the channel.", "placeholders": {"name": {"type": "String", "example": "Alex"}}},
+  "@channelMembersRemoveMember": {
+    "description": "Accessibility label for the button that removes one person from the channel.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
   "channelMembersChangeFailed": "无法更新成员。请重试。",
   "channelMembersChangeDenied": "服务器不允许此更改。",
   "channelMembersChangeNotPermitted": "您无权管理此频道的成员。",
@@ -3851,8 +4171,20 @@
   "folderProjectReadOnly": "此共享文件夹为只读，无法更改其项目设置。",
   "folderProjectGone": "此文件夹已不可用。",
   "folderProjectModelFallbackNotice": "此文件夹的默认模型不可用，因此使用你的默认模型。",
-  "@folderProjectMoveUp": {"placeholders": {"name": {"type": "String"}}},
-  "@folderProjectRemove": {"placeholders": {"name": {"type": "String"}}},
+  "@folderProjectMoveUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@folderProjectRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTasksTitle": "计划任务",
   "scheduledTasksDescription": "即使此手机已离线，您的 Open WebUI 服务器也会按其自身的计划运行这些任务。",
   "scheduledTasksUnavailable": "在此服务器上，此账户无法使用计划任务。",
@@ -3871,20 +4203,53 @@
   "scheduledTaskStatusActive": "已启用",
   "scheduledTaskStatusPaused": "已暂停",
   "scheduledTaskNextRun": "下次运行 {time}",
-  "@scheduledTaskNextRun": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduledTaskNextRun": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskNoNextRun": "没有即将进行的运行",
   "scheduledTaskLastRun": "上次运行 {time}",
-  "@scheduledTaskLastRun": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduledTaskLastRun": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskNeverRun": "从未运行",
   "scheduledTaskScheduleOnce": "仅一次",
   "scheduledTaskScheduleDaily": "每天",
   "scheduledTaskScheduleWeekly": "每周",
   "scheduledTaskScheduleOnceSummary": "仅一次，{date}",
-  "@scheduledTaskScheduleOnceSummary": {"placeholders": {"date": {"type": "String"}}},
+  "@scheduledTaskScheduleOnceSummary": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleDailySummary": "每天 {time}",
-  "@scheduledTaskScheduleDailySummary": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduledTaskScheduleDailySummary": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleWeeklySummary": "{days} {time}",
-  "@scheduledTaskScheduleWeeklySummary": {"placeholders": {"days": {"type": "String"}, "time": {"type": "String"}}},
+  "@scheduledTaskScheduleWeeklySummary": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleCustom": "自定义计划",
   "scheduledTaskNewTitle": "新建计划任务",
   "scheduledTaskEditTitle": "编辑计划任务",
@@ -3894,7 +4259,13 @@
   "scheduledTaskModelLabel": "模型",
   "scheduledTaskModelChoose": "选择模型",
   "scheduledTaskModelUnavailable": "{id}（已不可用）",
-  "@scheduledTaskModelUnavailable": {"placeholders": {"id": {"type": "String"}}},
+  "@scheduledTaskModelUnavailable": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleLabel": "计划",
   "scheduledTaskTimeLabel": "时间",
   "scheduledTaskDateLabel": "日期",
@@ -3936,7 +4307,13 @@
   "scheduledTaskOpenResultFailed": "无法打开该结果。",
   "scheduledTaskDelete": "删除任务",
   "scheduledTaskDeleteConfirm": "服务器将停止运行“{name}”，其运行历史记录也会被删除。",
-  "@scheduledTaskDeleteConfirm": {"placeholders": {"name": {"type": "String"}}},
+  "@scheduledTaskDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskChangeFailed": "无法更改此任务。",
   "scheduledTaskTerminalKept": "此任务已连接终端。编辑时会予以保留。",
   "scheduledTaskPromptSection": "指令",
@@ -3949,12 +4326,27 @@
   "queuedDraftFileFailed": "有文件未能上传。请重试或移除它。",
   "queuedDraftsSendFailed": "无法发送排队的消息，它们仍在队列中。",
   "queuedDraftsSending": "正在发送排队的消息…",
-  "@queuedDraftsCount": {"placeholders": {"count": {"type": "int"}}},
+  "@queuedDraftsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "calendarTitle": "日历",
   "calendarUnavailable": "在此服务器上，此账户无法使用日历。",
   "calendarTimezoneNote": "时间按此设备的时区显示。",
   "calendarRangeLabel": "{start} – {end}",
-  "@calendarRangeLabel": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+  "@calendarRangeLabel": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
   "calendarToday": "今天",
   "calendarEmpty": "此时间段内没有日程。",
   "calendarLoadFailed": "无法加载日历。",
@@ -3981,9 +4373,21 @@
   "calendarEventDelete": "删除",
   "calendarEventDeleteSeries": "删除系列",
   "calendarEventDeleteConfirm": "要删除 {title} 吗？此操作无法撤销。",
-  "@calendarEventDeleteConfirm": {"placeholders": {"title": {"type": "String"}}},
+  "@calendarEventDeleteConfirm": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "calendarEventDeleteSeriesConfirm": "要删除 {title} 及其所有重复日程吗？此操作无法撤销。",
-  "@calendarEventDeleteSeriesConfirm": {"placeholders": {"title": {"type": "String"}}},
+  "@calendarEventDeleteSeriesConfirm": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "calendarEventDeleteFailed": "无法删除此日程。",
   "calendarEventLoadFailed": "无法打开此日程进行编辑。",
   "calendarEventReadOnly": "您无法更改此日程，但仍可回复邀请。",
@@ -4016,7 +4420,13 @@
   "calendarAddPeople": "添加用户",
   "calendarInvitedPerson": "受邀用户",
   "calendarRemovePerson": "移除 {name}",
-  "@calendarRemovePerson": {"placeholders": {"name": {"type": "String"}}},
+  "@calendarRemovePerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "calendarAttendeesNote": "受邀用户自行回复。更改名单时，他们的回复会予以保留。",
   "calendarNoWritableCalendar": "您没有可添加日程的日历。请先创建日历再继续。",
   "calendarTitleRequired": "请输入标题。",
@@ -4595,7 +5005,13 @@
   "libreChatMemoryUsage": "已使用 {used} / {limit} 个 token",
   "hermesReadOnlySessionNotice": "此聊天始于另一个 Hermes 应用。你可以在这里阅读，但 Hermes 只允许 Conduit 在它发起的聊天中回复。",
   "hermesReadOnlySessionNoticeFrom": "此聊天始于 {source}。你可以在这里阅读，但 Hermes 只允许 Conduit 在它发起的聊天中回复。",
-  "@hermesReadOnlySessionNoticeFrom": {"placeholders": {"source": {"type": "String"}}},
+  "@hermesReadOnlySessionNoticeFrom": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
   "hermesContinueInCopy": "在副本中继续",
   "hermesContinueInCopyFailed": "无法复制此聊天。请重试。",
   "hermesContinueHere": "在此继续",
@@ -4616,7 +5032,16 @@
   "hermesUndoLastTurnFailed": "无法撤销上一轮对话。请重试。",
   "hermesArchivedLoadError": "无法加载已存档的聊天。",
   "hermesClarifyProgress": "已完成 {answered}/{total}",
-  "@hermesClarifyProgress": {"placeholders": {"answered": {"type": "int"}, "total": {"type": "int"}}},
+  "@hermesClarifyProgress": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "hermesClarifySendFailed": "无法发送你的回答。请重试。",
   "hermesClarifyAlreadySettled": "此问题已在别处回答或已过期，因此你的回答未发送。",
   "hermesClarifyAnswerOrSkip": "请回答或跳过每个问题。",
@@ -4625,35 +5050,117 @@
   "hermesClarifySkipped": "已跳过",
   "hermesClarifyRecommended": "推荐",
   "hermesChangedFiles": "{count, plural, other{已更改 {count} 个文件}}",
-  "@hermesChangedFiles": {"placeholders": {"count": {"type": "int"}}},
+  "@hermesChangedFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesChangedFilesMore": "{count, plural, other{另外 {count} 个文件}}",
-  "@hermesChangedFilesMore": {"placeholders": {"count": {"type": "int"}}},
+  "@hermesChangedFilesMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesDiffUnnamedFile": "已更改的文件",
   "hermesDiffLineCounts": "新增行：{added}，删除行：{removed}",
-  "@hermesDiffLineCounts": {"placeholders": {"added": {"type": "int"}, "removed": {"type": "int"}}},
+  "@hermesDiffLineCounts": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "removed": {
+        "type": "int"
+      }
+    }
+  },
   "hermesApprovalSpentOfLimit": "已用约 {spent}，上限 {limit}",
-  "@hermesApprovalSpentOfLimit": {"placeholders": {"spent": {"type": "String"}, "limit": {"type": "String"}}},
+  "@hermesApprovalSpentOfLimit": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
   "hermesApprovalSpent": "已用约 {spent}",
-  "@hermesApprovalSpent": {"placeholders": {"spent": {"type": "String"}}},
+  "@hermesApprovalSpent": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      }
+    }
+  },
   "hermesApprovalSpendLimit": "上限 {limit}",
-  "@hermesApprovalSpendLimit": {"placeholders": {"limit": {"type": "String"}}},
+  "@hermesApprovalSpendLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
   "hermesApprovalOverLimit": "此调用会超出本聊天的花费上限，只能允许这一次。",
   "hermesApprovalCost": "预计费用：{cost}",
-  "@hermesApprovalCost": {"placeholders": {"cost": {"type": "String"}}},
+  "@hermesApprovalCost": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
   "hermesPlanTitle": "计划",
   "hermesPlanProgress": "已完成 {done}/{total}",
-  "@hermesPlanProgress": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "@hermesPlanProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "hermesPlanShow": "显示计划",
   "hermesPlanHide": "隐藏计划",
   "hermesContextUsage": "上下文与用量",
   "hermesContextWindow": "上下文窗口",
   "hermesContextUsed": "{used} / {max} 个 token",
-  "@hermesContextUsed": {"placeholders": {"used": {"type": "String", "example": "32,768"}, "max": {"type": "String", "example": "131,072"}}},
+  "@hermesContextUsed": {
+    "placeholders": {
+      "used": {
+        "type": "String",
+        "example": "32,768"
+      },
+      "max": {
+        "type": "String",
+        "example": "131,072"
+      }
+    }
+  },
   "hermesContextPercentFull": "已用 {percent}%",
-  "@hermesContextPercentFull": {"placeholders": {"percent": {"type": "int", "example": "25"}}},
+  "@hermesContextPercentFull": {
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "25"
+      }
+    }
+  },
   "hermesContextEstimatedNote": "估算值",
   "hermesContextRequestEstimate": "每次请求约 {tokens} 个 token",
-  "@hermesContextRequestEstimate": {"placeholders": {"tokens": {"type": "String", "example": "13,036"}}},
+  "@hermesContextRequestEstimate": {
+    "placeholders": {
+      "tokens": {
+        "type": "String",
+        "example": "13,036"
+      }
+    }
+  },
   "hermesContextNoWindow": "此连接不报告上下文窗口。",
   "hermesContextBreakdown": "占用构成",
   "hermesContextSystemPrompt": "系统提示词",
@@ -4677,19 +5184,65 @@
   "hermesContextGaugeMonth": "本月",
   "hermesContextGaugeTopTier": "顶级模型",
   "hermesContextUsedPercent": "已用 {percent}%",
-  "@hermesContextUsedPercent": {"placeholders": {"percent": {"type": "int", "example": "63"}}},
+  "@hermesContextUsedPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "63"
+      }
+    }
+  },
   "hermesContextResets": "重置时间：{time}",
-  "@hermesContextResets": {"placeholders": {"time": {"type": "String", "example": "3:00 PM"}}},
+  "@hermesContextResets": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3:00 PM"
+      }
+    }
+  },
   "hermesContextLeftOf": "剩余 {remaining} / {total}",
-  "@hermesContextLeftOf": {"placeholders": {"remaining": {"type": "String", "example": "$12.00"}, "total": {"type": "String", "example": "$20.00"}}},
+  "@hermesContextLeftOf": {
+    "placeholders": {
+      "remaining": {
+        "type": "String",
+        "example": "$12.00"
+      },
+      "total": {
+        "type": "String",
+        "example": "$20.00"
+      }
+    }
+  },
   "hermesContextRenews": "续订日期：{date}",
-  "@hermesContextRenews": {"placeholders": {"date": {"type": "String", "example": "Dec 1"}}},
+  "@hermesContextRenews": {
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Dec 1"
+      }
+    }
+  },
   "hermesContextTopUp": "充值额度",
   "hermesContextRateLimited": "已达速率限制",
   "hermesContextRateLimitedUntil": "速率限制至 {time}",
-  "@hermesContextRateLimitedUntil": {"placeholders": {"time": {"type": "String", "example": "3:00 PM"}}},
+  "@hermesContextRateLimitedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3:00 PM"
+      }
+    }
+  },
   "hermesContextUsageLevel": "此模型的消耗：{level}",
-  "@hermesContextUsageLevel": {"placeholders": {"level": {"type": "String", "example": "medium"}}},
+  "@hermesContextUsageLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "example": "medium"
+      }
+    }
+  },
   "hermesContextLevelFree": "免费",
   "hermesContextLevelLow": "低",
   "hermesContextLevelMedium": "中",
@@ -4700,9 +5253,31 @@
   "hermesContextCompactNow": "立即压缩",
   "hermesContextCompacted": "聊天已压缩。",
   "hermesContextCompactedTokens": "Token：约 {before} → 约 {after}",
-  "@hermesContextCompactedTokens": {"placeholders": {"before": {"type": "String", "example": "12,351"}, "after": {"type": "String", "example": "4,020"}}},
+  "@hermesContextCompactedTokens": {
+    "placeholders": {
+      "before": {
+        "type": "String",
+        "example": "12,351"
+      },
+      "after": {
+        "type": "String",
+        "example": "4,020"
+      }
+    }
+  },
   "hermesContextCompactedMessages": "消息：{before} → {after}",
-  "@hermesContextCompactedMessages": {"placeholders": {"before": {"type": "int", "example": "24"}, "after": {"type": "int", "example": "8"}}},
+  "@hermesContextCompactedMessages": {
+    "placeholders": {
+      "before": {
+        "type": "int",
+        "example": "24"
+      },
+      "after": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
   "hermesContextCompactUnchanged": "暂时没有可压缩的内容。",
   "hermesContextCompactRefused": "保持不变：摘要会比它替换的消息更长。",
   "hermesContextCompactAborted": "压缩失败，未删除任何消息。",
@@ -4734,21 +5309,54 @@
   "hermesErrorBlocking": "解决前无法继续",
   "hermesErrorDegraded": "可以继续聊天",
   "hermesErrorResetsAt": "将于 {time} 重置",
-  "@hermesErrorResetsAt": {"placeholders": {"time": {"type": "String", "example": "3:00 PM"}}},
+  "@hermesErrorResetsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3:00 PM"
+      }
+    }
+  },
   "hermesErrorPartialKept": "目前为止的回复保留在上方。",
   "hermesErrorContinue": "继续",
   "hermesErrorCompact": "压缩聊天",
   "hermesErrorSwitchModel": "切换到 {model}",
-  "@hermesErrorSwitchModel": {"placeholders": {"model": {"type": "String", "example": "Hermes 4 70B"}}},
+  "@hermesErrorSwitchModel": {
+    "placeholders": {
+      "model": {
+        "type": "String",
+        "example": "Hermes 4 70B"
+      }
+    }
+  },
   "hermesErrorOpenProviderSettings": "打开 {provider} 设置",
-  "@hermesErrorOpenProviderSettings": {"placeholders": {"provider": {"type": "String", "example": "OpenRouter"}}},
+  "@hermesErrorOpenProviderSettings": {
+    "placeholders": {
+      "provider": {
+        "type": "String",
+        "example": "OpenRouter"
+      }
+    }
+  },
   "hermesErrorOpenBilling": "打开账单",
   "hermesErrorUseCredits": "使用额度",
   "hermesErrorActionFailed": "操作失败，请重试。",
   "hermesBackgroundAgentCount": "{count, plural, other{{count} 个智能体}}",
-  "@hermesBackgroundAgentCount": {"placeholders": {"count": {"type": "int"}}},
+  "@hermesBackgroundAgentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesBackgroundProcessCount": "{count, plural, other{{count} 个进程}}",
-  "@hermesBackgroundProcessCount": {"placeholders": {"count": {"type": "int"}}},
+  "@hermesBackgroundProcessCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesBackgroundWorkShow": "显示后台任务",
   "hermesBackgroundWorkTitle": "后台任务",
   "hermesBackgroundWorkEmpty": "后台没有正在运行的内容。",
@@ -4756,7 +5364,13 @@
   "hermesBackgroundProcesses": "进程",
   "hermesSubagentQueued": "排队中",
   "hermesSubagentLastTool": "最近的工具：{tool}",
-  "@hermesSubagentLastTool": {"placeholders": {"tool": {"type": "String"}}},
+  "@hermesSubagentLastTool": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
   "hermesSubagentFinished": "此智能体已完成。",
   "hermesSubagentOutput": "实时输出",
   "hermesSubagentNoOutput": "暂无输出。",
@@ -4773,11 +5387,23 @@
   "hermesProcessKillLabel": "终止进程",
   "hermesProcessKillTitle": "终止此进程？",
   "hermesProcessKillMessage": "Hermes 会尝试停止此命令及其启动的所有内容：\n{command}\n部分进程可能仍会继续运行。",
-  "@hermesProcessKillMessage": {"placeholders": {"command": {"type": "String"}}},
+  "@hermesProcessKillMessage": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
   "hermesProcessKilled": "进程已终止。",
   "hermesProcessAlreadyStopped": "它已经停止了。",
   "hermesProcessKillFailed": "无法终止：{error}",
-  "@hermesProcessKillFailed": {"placeholders": {"error": {"type": "String"}}},
+  "@hermesProcessKillFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "modelPickerCodingAgents": "编程智能体",
   "modelControlServiceTier": "服务等级",
   "scheduledTaskWorkingFolderLabel": "工作文件夹",
@@ -5392,7 +6018,19 @@
   "labsTitle": "实验室",
   "labsArchivedChats": "原生已存档聊天",
   "labsFooter": "试用部分界面的原生版本。它们可能会更改或移除。Hermes 会话有自己的“已存档”列表。",
+  "labsChatList": "原生聊天列表",
+  "labsChatListFooter": "这个聊天列表是新功能。它的 Hermes 历史还没有“定时智能体”“机器人”“房间”和“切换连接”；关闭它即可恢复。当 Hermes 是你唯一的后端时，侧边栏保持不变。",
+  "chatListSectionExpanded": "已展开",
+  "chatListSectionCollapsed": "已折叠",
   "archivedChatsEmpty": "没有已存档的聊天",
+  "chatShowEarlier": "显示更早消息",
+  "chatShowEarlierFailed": "无法加载较早的消息。请重试。",
+  "@chatShowEarlier": {
+    "description": "Button at the top of a chat transcript that loads an older page of messages."
+  },
+  "memoryServerOff": "此服务器已关闭记忆功能。",
+  "ttsVoiceRequiresNetwork": "需要网络",
+  "voiceCallPowerSaveBlocked": "省电模式可能会阻止设备端语音识别。请关闭省电模式，或将语音转文字切换为服务器。",
   "largeResponseSafeMode": "长回复 · 纯文本视图（保留历史记录）",
   "largeResponseFirstPage": "首页",
   "largeResponseLatestPage": "最新"

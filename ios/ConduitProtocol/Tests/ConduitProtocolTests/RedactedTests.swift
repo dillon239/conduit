@@ -40,6 +40,77 @@ final class RedactedTests: XCTestCase {
         )
       ),
       ("AdminAddResult", AdminAddResult(accountId: "a", outcome: .made, userId: "u-nell")),
+      ("AdminGroup", AdminGroup(id: "g-harbour", name: "Harbour Crew")),
+      ("AdminPermission", AdminPermission(section: "workspace", key: "tools", own: true)),
+      (
+        "AdminGroupPermissions",
+        AdminGroupPermissions(
+          accountId: "a",
+          groupId: "g-harbour",
+          entries: [AdminPermission(section: "workspace", key: "tools", own: true)]
+        )
+      ),
+      (
+        "AdminImportPreview",
+        AdminImportPreview(
+          accountId: "a",
+          importId: "u-nell",
+          rows: [AdminImportRow(line: 2, name: "Nell Brightwater", email: "nell.brightwater@example.test")]
+        )
+      ),
+      (
+        "AdminGroupAccess",
+        AdminGroupAccess(
+          accountId: "a",
+          groupId: "g-harbour",
+          models: AdminAccessList(
+            items: [AdminAccessItem(id: "u-nell", name: "Harbour Crew")],
+            total: 3
+          )
+        )
+      ),
+      (
+        "AdminDefaultPermissions",
+        AdminDefaultPermissions(
+          accountId: "a",
+          version: 7,
+          entries: [AdminPermission(section: "workspace", key: "tools", own: true)]
+        )
+      ),
+      (
+        "AdminGroupMember",
+        AdminGroupMember(id: "u-nell", name: "Nell Brightwater", email: "nell.brightwater@example.test")
+      ),
+      (
+        "AdminGroupMemberChange",
+        AdminGroupMemberChange(accountId: "a", groupId: "g-harbour", userIds: ["u-nell"])
+      ),
+      (
+        "AdminSettings",
+        AdminSettings(
+          accountId: "a",
+          settings: [
+            AdminSetting(
+              key: "ADMIN_EMAIL",
+              value: AdminSettingValue(text: "nell.brightwater@example.test")
+            )
+          ],
+          groups: [AdminGroupRef(id: "harbour-lantern", name: "Harbour Crew")]
+        )
+      ),
+      (
+        "AdminSettingsEdit",
+        AdminSettingsEdit(
+          accountId: "a",
+          changes: [
+            AdminSettingChange(
+              key: "ADMIN_EMAIL",
+              value: AdminSettingValue(text: "nell.brightwater@example.test"),
+              seen: AdminSettingValue(text: "")
+            )
+          ]
+        )
+      ),
     ]
     for (name, value) in all {
       for text in [String(describing: value), String(reflecting: value)] {

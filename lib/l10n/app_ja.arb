@@ -70,7 +70,13 @@
   },
   "releaseNotesTitle": "新機能",
   "releaseNotesAnnouncementTitle": "{version} の新機能",
-  "@releaseNotesAnnouncementTitle": {"placeholders": {"version": {"type": "String"}}},
+  "@releaseNotesAnnouncementTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "releaseNotesLearnMore": "詳細を見る",
   "releaseNotesReviewButton": "Conduit をレビュー",
   "releaseNotesDoneButton": "完了",
@@ -1547,7 +1553,9 @@
     "description": "Explains what the server-provided model setting does."
   },
   "messageActionsAutomatic": "アクションを自動選択",
-  "@messageActionsAutomatic": {"description": "Toggle for choosing response actions automatically from the actions eligible for each message."},
+  "@messageActionsAutomatic": {
+    "description": "Toggle for choosing response actions automatically from the actions eligible for each message."
+  },
   "messageActionsTitle": "メッセージアクション",
   "messageActionsDescription": "回答の下に表示するアクションを選択します。有効なアクションをドラッグして順序を変更できます。それ以外のアクションは「その他」に残ります。",
   "messageActionsInline": "回答の下",
@@ -2729,9 +2737,24 @@
   "chatSettingErrorNotANumber": "数値を入力してください。",
   "chatSettingErrorNotAWholeNumber": "整数を入力してください。",
   "chatSettingErrorRange": "{min}から{max}の値を入力してください。",
-  "@chatSettingErrorRange": {"placeholders": {"min": {"type": "String"}, "max": {"type": "String"}}},
+  "@chatSettingErrorRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "chatSettingErrorMinimum": "{min}以上の値を入力してください。",
-  "@chatSettingErrorMinimum": {"placeholders": {"min": {"type": "String"}}},
+  "@chatSettingErrorMinimum": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
   "chatSettingErrorNotJson": "jsonなどの単語、または有効なJSONスキーマを入力してください。",
   "chatSettingErrorNotAChoice": "サポートされている値を選択してください。",
   "personalConnectionsTitle": "個人用接続",
@@ -2971,13 +2994,21 @@
   },
   "sidebarChannelsTab": "チャンネル",
   "sidebarResizeHandle": "サイドバーの幅を変更",
-  "@sidebarResizeHandle": {"description": "Accessibility label for the draggable tablet sidebar divider."},
+  "@sidebarResizeHandle": {
+    "description": "Accessibility label for the draggable tablet sidebar divider."
+  },
   "sidebarResizeResetHint": "ダブルタップしてサイドバーの幅をリセット",
-  "@sidebarResizeResetHint": {"description": "Accessibility hint for resetting the tablet sidebar width."},
+  "@sidebarResizeResetHint": {
+    "description": "Accessibility hint for resetting the tablet sidebar width."
+  },
   "sidebarWidthValue": "{width}ポイント",
   "@sidebarWidthValue": {
     "description": "Accessibility value describing the current tablet sidebar width.",
-    "placeholders": {"width": {"type": "int"}}
+    "placeholders": {
+      "width": {
+        "type": "int"
+      }
+    }
   },
   "@sidebarChannelsTab": {
     "description": "Label for the Channels tab in the sidebar"
@@ -4058,7 +4089,9 @@
   },
   "workspaceModelBaseModelNone": "なし（カスタム）",
   "workspaceModelBaseModelRequired": "ベースモデルを選択してください。",
-  "@workspaceModelBaseModelRequired": {"description": "Validation shown when a non-admin model create or protected edit has no base model."},
+  "@workspaceModelBaseModelRequired": {
+    "description": "Validation shown when a non-admin model create or protected edit has no base model."
+  },
   "@workspaceModelBaseModelNone": {
     "description": "Base-model option meaning no base model is used."
   },
@@ -4910,7 +4943,13 @@
   "workspaceToolManifestFunding": "支援: {url}",
   "workspaceToolSpecs": "生成された仕様",
   "workspaceToolFunctionCount": "{count} 個の関数",
-  "@workspaceToolFunctionCount": {"placeholders":{"count":{"type":"int"}}},
+  "@workspaceToolFunctionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "workspaceToolSpecsEmpty": "このツールの仕様は生成されませんでした。",
   "workspaceToolIncompatible": "このツールには Open WebUI v{required} が必要ですが、サーバーは v{current} です。保存するにはサーバーを更新してください。",
   "workspaceToolValves": "バルブ",
@@ -4963,11 +5002,17 @@
   "hermesApprovalRequired": "承認が必要です",
   "hermesApprovalFallback": "エージェントが続行の許可を求めています。",
   "openWebUiPromptOther": "その他",
-  "@openWebUiPromptOther": {"description": "Label for a free-form answer to an Open WebUI ask-user question."},
+  "@openWebUiPromptOther": {
+    "description": "Label for a free-form answer to an Open WebUI ask-user question."
+  },
   "openWebUiPromptAnswerHint": "回答を入力",
-  "@openWebUiPromptAnswerHint": {"description": "Placeholder for a free-form Open WebUI ask-user answer."},
+  "@openWebUiPromptAnswerHint": {
+    "description": "Placeholder for a free-form Open WebUI ask-user answer."
+  },
   "openWebUiPromptSubmit": "送信",
-  "@openWebUiPromptSubmit": {"description": "Action that submits all answers to an Open WebUI ask-user prompt."},
+  "@openWebUiPromptSubmit": {
+    "description": "Action that submits all answers to an Open WebUI ask-user prompt."
+  },
   "hermesApprovalApproved": "承認済み ✓",
   "hermesApprovalDenied": "拒否されました",
   "hermesApprovalApproveAction": "承認",
@@ -4994,6 +5039,8 @@
   "hermesConversationsTitle": "会話",
   "hermesBotsTitle": "ボット",
   "hermesConversationsLoadError": "Hermes の会話を読み込めませんでした。\n設定 → Hermes Agent で接続を確認してください。",
+  "hermesSearchTitlesOnlyNoServerSearch": "この Hermes 接続ではチャットの内容を検索できないため、チャットのタイトルのみを検索します。",
+  "hermesSearchTitlesOnlyUnreachable": "現在 Hermes の検索に接続できないため、読み込み済みのチャットのタイトルのみを検索します。",
   "hermesSchedulesLoading": "スケジュールを読み込んでいます…",
   "hermesSchedulesUnavailable": "スケジュールを利用できません",
   "hermesNoSchedulesYet": "スケジュールはありません",
@@ -5030,7 +5077,14 @@
   "openWebUiDirectConnectionsUnavailable": "Open WebUIの接続は利用できません。",
   "directConnectionNoLongerExists": "この接続はすでに削除されています。",
   "openWebUiDirectConnectionDeleteMessage": "Open WebUIアカウントと、ログイン中のほかのクライアントから{name}を削除します。",
-  "@openWebUiDirectConnectionDeleteMessage": {"description":"Confirmation message shown before deleting an Open WebUI-synced direct connection.","placeholders":{"name":{"type":"String"}}},
+  "@openWebUiDirectConnectionDeleteMessage": {
+    "description": "Confirmation message shown before deleting an Open WebUI-synced direct connection.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "addDirectConnection": "接続を追加",
   "editDirectConnection": "接続を編集",
   "directConnectionName": "接続名",
@@ -5076,7 +5130,9 @@
   "directCustomHeaders": "カスタムヘッダー",
   "directManualModelIds": "手動で指定するモデル ID",
   "directManualModelIdsDescription": "任意。サーバーがモデルを一覧表示できない場合は、1 行に 1 つの ID を入力します。",
-  "@directManualModelIdsDescription": {"placeholders":{}},
+  "@directManualModelIdsDescription": {
+    "placeholders": {}
+  },
   "directModelIdPrefix": "モデル ID のプレフィックス",
   "directModelIdPrefixDescription": "任意。プロバイダーに送信するモデル ID は変えずに、studio.model-name のような表示用の名前空間を追加します。",
   "directModelTags": "モデルのタグ",
@@ -5169,7 +5225,13 @@
   "hermesMemoryKeyShortDescription": "エージェントの長期記憶をあなたに関連付けます。空欄の場合は Conduit がキーを作成します。",
   "hermesConnectAction": "Hermes に接続",
   "hermesToolCount": "ツール {count} 個",
-  "@hermesToolCount": {"placeholders":{"count":{"type":"int"}}},
+  "@hermesToolCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesNoToolsets": "サーバーからツールセットが報告されていません。",
   "hermesToolsetsNewSessions": "変更は新しい Hermes セッションに適用されます。既存のチャットは現在のツールを保持します。",
   "hermesServerStatusTitle": "サーバーの状態",
@@ -5186,6 +5248,8 @@
   "hermesAuthNative": "ネイティブ",
   "hermesAuthDashboard": "ダッシュボード",
   "hermesNativeSignIn": "Hermes でサインイン",
+  "hermesSwitchToNativeSignIn": "「Hermes でサインイン」に切り替える",
+  "hermesNativeSignInOffer": "このサーバーは「Hermes でサインイン」にも対応しています。ダッシュボードのページを経由せず、直接接続します。もう一度サインインが必要ですが、この接続のチャットと設定はそのまま残ります。",
   "hermesDashboardSignIn": "ダッシュボードのサインインを開く",
   "hermesGatewayAccessHeaders": "ゲートウェイアクセスヘッダー",
   "hermesGatewayAccessHeadersHelp": "保護された Hermes ダッシュボード用の任意のヘッダーです。",
@@ -5211,7 +5275,13 @@
   "hermesJobStopUnsupported": "実行中のジョブを停止するには Hermes を更新してください。",
   "hermesJobRunning": "実行中",
   "hermesJobLastCancelled": "前回の実行を停止しました：{reason}",
-  "@hermesJobLastCancelled": {"placeholders": {"reason": {"type": "String"}}},
+  "@hermesJobLastCancelled": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "hermesJobLastCancelledNoReason": "前回の実行を停止しました",
   "hermesJobCatchUpLabel": "見逃した実行",
   "hermesJobCatchUpHint": "Hermes が動作していなかった間に見逃した実行の扱い。",
@@ -5224,9 +5294,21 @@
   "hermesJobDeliverBotChats": "ボットチャット",
   "hermesJobDeliverGroupChats": "グループチャット",
   "hermesJobDeliverBotChat": "ボットチャット：{name}",
-  "@hermesJobDeliverBotChat": {"placeholders": {"name": {"type": "String"}}},
+  "@hermesJobDeliverBotChat": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hermesJobDeliverGroupChat": "グループチャット：{name}",
-  "@hermesJobDeliverGroupChat": {"placeholders": {"name": {"type": "String"}}},
+  "@hermesJobDeliverGroupChat": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hermesJobDeliverNeedsHomeChannel": "先に Hermes でホームチャンネルを設定してください。",
   "hermesJobDeliverRoomHint": "グループチャットでは、ジョブが @ でメンションしたボットだけが起動します。",
   "hermesRoomsTitle": "ルーム",
@@ -5239,11 +5321,24 @@
   "hermesRoomScheduled": "スケジュール",
   "hermesRoomEveryone": "全員",
   "hermesRoomBotCount": "{count, plural, other{{count}体のボット}}",
-  "@hermesRoomBotCount": {"placeholders": {"count": {"type": "int", "example": "2"}}},
+  "@hermesRoomBotCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
   "hermesRoomWorking": "作業中",
   "hermesRoomWaiting": "待機中",
   "hermesRoomQuiet": "{elapsed}応答なし",
-  "@hermesRoomQuiet": {"placeholders": {"elapsed": {"type": "String"}}},
+  "@hermesRoomQuiet": {
+    "placeholders": {
+      "elapsed": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomNeedsYou": "あなたの応答待ち",
   "hermesRoomTurnFailed": "ターンに失敗しました",
   "hermesRoomTurnCancelled": "ターンがキャンセルされました",
@@ -5254,29 +5349,85 @@
   "hermesRoomAuthorityLost": "別のゲートウェイがこのルームを引き継ぎました",
   "hermesRoomWorkLimit": "ターンの上限に達しました",
   "hermesRoomRoutedTo": "{names}に割り当て",
-  "@hermesRoomRoutedTo": {"placeholders": {"names": {"type": "String"}}},
+  "@hermesRoomRoutedTo": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomRoutedEveryone": "全員に割り当て",
   "hermesRoomRoutedFallback": "応答者を選べなかったため、全員が応答します",
   "hermesRoomAssigned": "{lead}が{names}に任せました",
-  "@hermesRoomAssigned": {"placeholders": {"lead": {"type": "String"}, "names": {"type": "String"}}},
+  "@hermesRoomAssigned": {
+    "placeholders": {
+      "lead": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomLeadTaking": "{lead}が対応します",
-  "@hermesRoomLeadTaking": {"placeholders": {"lead": {"type": "String"}}},
+  "@hermesRoomLeadTaking": {
+    "placeholders": {
+      "lead": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomContinued": "続行しました",
   "hermesRoomHandoff": "{from}が{to}に依頼",
-  "@hermesRoomHandoff": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "@hermesRoomHandoff": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomPaused": "{count, plural, other{{count}件のメッセージ後に一時停止}}",
-  "@hermesRoomPaused": {"placeholders": {"count": {"type": "int", "example": "2"}}},
+  "@hermesRoomPaused": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
   "hermesRoomRetryPrompt": "{name}のターンは明確な結果なく終了しました。",
-  "@hermesRoomRetryPrompt": {"placeholders": {"name": {"type": "String"}}},
+  "@hermesRoomRetryPrompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomLoadFailed": "このルームを読み込めませんでした。",
   "hermesRoomRefreshFailed": "ルームを更新できませんでした。",
   "hermesRoomGone": "このルームは利用できなくなりました。",
   "hermesRoomNotRunning": "Hermes は現在このルームを実行していないため、メッセージを受け付けられません。",
   "hermesRoomSendUnclear": "Hermes がメッセージを確認しませんでした。もう一度送信してください。二重に投稿されることはありません。",
   "hermesRoomStoppedCount": "{count, plural, =0{実行中のものはありませんでした} other{{count}件のタスクを停止しました}}",
-  "@hermesRoomStoppedCount": {"placeholders": {"count": {"type": "int", "example": "2"}}},
+  "@hermesRoomStoppedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
   "hermesRoomRefused": "Hermes が拒否しました: {reason}",
-  "@hermesRoomRefused": {"placeholders": {"reason": {"type": "String"}}},
+  "@hermesRoomRefused": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomActionFailed": "うまくいきませんでした。もう一度お試しください。",
   "hermesRoomInfoTitle": "ルーム情報",
   "hermesRoomPurpose": "目的",
@@ -5296,7 +5447,13 @@
   "hermesRoomStopWork": "すべての作業を停止",
   "hermesRoomDisband": "ルームを解散",
   "hermesRoomDisbandTitle": "「{name}」を解散しますか？",
-  "@hermesRoomDisbandTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@hermesRoomDisbandTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomDisbandMessage": "作業は停止し、ルームは完全に削除されます。",
   "hermesRoomRenameTitle": "ルーム名を変更",
   "hermesApprovalAllowOnce": "1 回だけ許可",
@@ -5321,12 +5478,20 @@
   "hermesTurnControlsUnsupported": "安全なターン制御を有効にするには Hermes をアップグレードしてください。",
   "sidebarHermesTab": "Hermes",
   "markdownShowMoreLines": "あと{count}行を表示",
-  "@markdownShowMoreLines": {"placeholders":{"count":{"type":"int"}}},
+  "@markdownShowMoreLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "markdownShowLess": "表示を減らす",
   "voiceBargeIn": "割り込み",
   "voiceBargeInDescription": "アシスタントの発話中も聞き取りを続け、割り込めるようにします。",
+  "voiceBargeInDeviceOnlyDescription": "オンデバイス音声認識が必要です。",
   "voiceCallSpeakerOn": "スピーカーをオンにする",
   "voiceCallSpeakerOff": "スピーカーをオフにする",
+  "voiceCallStopSpeaking": "発話を停止",
   "colorScheme": "カラースキーム",
   "channelEmptyHint": "チャンネルを作成してグループ会話を始めましょう。",
   "passwordChangeDescription": "アカウントのパスワードを更新",
@@ -5382,56 +5547,151 @@
   "hermesSessionDeleteFailed": "会話を削除できませんでした。",
   "hermesSessionLoadFailed": "この会話を読み込めませんでした。接続を確認して、もう一度お試しください。",
   "hermesMemoryKeyFieldLabel": "メモリキー",
-  "directMcpServersTitle": "MCP サーバー", "directMcpEmptyTitle": "MCP サーバーはまだありません", "directMcpReachabilityHelp": "このデバイスから接続できる Streamable HTTP エンドポイントを追加してください。", "directMcpEditorTitle": "MCP サーバーを編集", "directMcpAddTitle": "MCP サーバーを追加", "directMcpName": "サーバー名", "directMcpEndpoint": "Streamable HTTP エンドポイント", "directMcpBearerToken": "Bearer トークン（任意）", "directMcpCustomHeaders": "カスタムヘッダー（任意）", "directMcpCustomHeadersHint": "1 行に 1 つ: 名前: 値", "directMcpTestConnection": "接続をテスト", "directMcpTesting": "接続をテストしています…", "directMcpTestSucceeded": "{count, plural, other{接続しました — {count} 個のツールが見つかりました。}}", "directMcpTestFailed": "この MCP サーバーのツール一覧を取得できませんでした。", "directMcpSaveFailed": "この MCP サーバーを保存できませんでした。", "directMcpLoadFailed": "セキュアストレージから MCP サーバーを読み込めませんでした。", "directMcpMissing": "この MCP サーバーは存在しなくなりました。", "directMcpCredentialTransferTitle": "新しいサーバーで認証情報を使用しますか？", "directMcpCredentialTransferMessage": "Bearer トークンとカスタムヘッダーが新しいサーバーに送信されます。信頼できる場合のみ続行してください。キャンセルすると、認証情報なしでサーバーが保存されます。", "directMcpCredentialTransferConfirm": "認証情報を使用", "directMcpDeleteTitle": "MCP サーバーを削除しますか？", "directMcpDeleteMessage": "{name} とその認証情報がこのデバイスから削除されます。", "directMcpDeleteFailed": "この MCP サーバーを削除できませんでした。", "directMcpAuthMode": "認証", "directMcpAuthNone": "なし", "directMcpAuthBearer": "Bearer トークン", "directMcpAuthOAuth": "OAuth", "directMcpOAuthConnect": "ブラウザで接続", "directMcpOAuthReconnect": "ブラウザで再接続", "directMcpOAuthDisconnect": "OAuth を切断", "directMcpOAuthPending": "ブラウザでの承認を待っています…", "directMcpOAuthConnected": "OAuth で接続しました。", "directMcpOAuthConnectionDetails": "{issuerHost} に接続済み · {scopes}", "directMcpOAuthNoScopes": "スコープの報告はありません", "directMcpOAuthConnectFailed": "この MCP サーバーを OAuth で接続できませんでした。", "directMcpOAuthDisconnectFailed": "この MCP サーバーの OAuth を切断できませんでした。", "directMcpApprovalTitle": "ツールの承認", "directMcpApprovalAllowOnce": "1 回だけ許可", "directMcpApprovalAllowSession": "このセッション中は許可", "directMcpApprovalAllowAlways": "常に許可", "directMcpApprovalAlwaysTitle": "このツールを常に許可しますか？", "directMcpApprovalAlwaysMessage": "{serverName} は今後、確認なしで {toolName} を実行できるようになります。ツールのスキーマが変わると、承認は自動的に取り消されます。", "@directMcpApprovalAlwaysMessage": {"placeholders":{"serverName":{"type":"String"},"toolName":{"type":"String"}}}, "directMcpApprovalSaveFailed": "この承認を記憶できませんでした。再試行するか、別のオプションを選択してください。", "directMcpApprovalDeny": "拒否", "directMcpApprovalAllowed": "1 回だけ許可済み", "directMcpApprovalAllowedSession": "このセッション中は許可済み", "directMcpApprovalAllowedAlways": "常に許可済み", "directMcpApprovalDenied": "拒否されました", "directMcpApprovalExpired": "承認の期限切れ", "directMcpRememberedApprovalsTitle": "常に許可しているツール", "directMcpRememberedApprovalsSubtitle": "これらのツールは、サーバーと入力スキーマが変わらない限り、確認なしで実行できます。", "directMcpRememberedApprovalRevoke": "取り消す", "directMcpRememberedApprovalsRevokeAll": "すべて取り消す", "directMcpRememberedApprovalRevokeFailed": "記憶された承認を取り消せませんでした。"
-  ,"directMcpContentAction": "MCP コンテンツ"
-  ,"directMcpContentTitle": "MCP コンテンツ"
-  ,"directMcpContentServer": "MCP サーバー"
-  ,"directMcpContentSearch": "プロンプトとリソースを検索"
-  ,"directMcpContentPrompts": "プロンプト"
-  ,"directMcpContentResources": "リソース"
-  ,"directMcpContentEmpty": "このサーバーにはプロンプトもリソースもありません。"
-  ,"directMcpContentNoMatches": "一致するプロンプトやリソースはありません。"
-  ,"directMcpContentLoadFailed": "この MCP サーバーからコンテンツを読み込めませんでした。"
-  ,"directMcpContentRefresh": "MCP コンテンツを更新"
-  ,"directMcpContentPreviewTitle": "プレビュー"
-  ,"directMcpContentInsert": "挿入"
-  ,"directMcpContentPromptHeading": "{serverName} の MCP プロンプト: {promptName}"
-  ,"@directMcpContentPromptHeading": {"placeholders":{"serverName":{"type":"String"},"promptName":{"type":"String"}}}
-  ,"directMcpContentResourceHeading": "{serverName} の MCP リソース: {resourceUri}"
-  ,"@directMcpContentResourceHeading": {"placeholders":{"serverName":{"type":"String"},"resourceUri":{"type":"String"}}}
-  ,"directMcpContentRoleUser": "ユーザー"
-  ,"directMcpContentRoleAssistant": "アシスタント"
-  ,"directMcpContentRequestFailed": "この MCP コンテンツを読み込めませんでした。もう一度お試しください。"
-  ,"directMcpContentUnsupported": "この項目はバイナリか、サポートされていません。テキストのプロンプトまたはリソースを選択してください。"
-  ,"directMcpContentChanged": "この項目はサーバー上で変更されました。更新してから、もう一度選択してください。"
-  ,"directMcpContentTooLarge": "このコンテンツは大きすぎるため挿入できません。"
-  ,"directMcpContentComposerTooLarge": "下書きとこのコンテンツの合計が、メッセージの上限 256 KiB を超えています。下書きまたはコンテンツを短くして、もう一度お試しください。"
-  ,"directMcpContentLoading": "MCP コンテンツを読み込んでいます…"
-  ,"directMcpInsecureCredentialsTitle": "暗号化せずに認証情報を送信しますか？"
-  ,"directMcpInsecureCredentialsMessage": "このサーバーは暗号化されていない HTTP を使用しています。ベアラートークン、OAuth トークン、カスタムヘッダーがネットワーク上で読み取られたり変更されたりするおそれがあります。"
-  ,"directMcpInsecureCredentialsConfirm": "暗号化せずに送信"
-  ,"hermesSessionTooLarge": "この会話は大きすぎるため、このデバイスでは読み込めません。"
-  ,"hermesSessionNotFound": "この会話は Hermes サーバー上で利用できなくなりました。"
-  ,"hermesSessionLoadFailedDetail": "この会話を読み込めませんでした: {detail}"
-  ,"@hermesSessionLoadFailedDetail": {
+  "directMcpServersTitle": "MCP サーバー",
+  "directMcpEmptyTitle": "MCP サーバーはまだありません",
+  "directMcpReachabilityHelp": "このデバイスから接続できる Streamable HTTP エンドポイントを追加してください。",
+  "directMcpEditorTitle": "MCP サーバーを編集",
+  "directMcpAddTitle": "MCP サーバーを追加",
+  "directMcpName": "サーバー名",
+  "directMcpEndpoint": "Streamable HTTP エンドポイント",
+  "directMcpBearerToken": "Bearer トークン（任意）",
+  "directMcpCustomHeaders": "カスタムヘッダー（任意）",
+  "directMcpCustomHeadersHint": "1 行に 1 つ: 名前: 値",
+  "directMcpTestConnection": "接続をテスト",
+  "directMcpTesting": "接続をテストしています…",
+  "directMcpTestSucceeded": "{count, plural, other{接続しました — {count} 個のツールが見つかりました。}}",
+  "directMcpTestFailed": "この MCP サーバーのツール一覧を取得できませんでした。",
+  "directMcpSaveFailed": "この MCP サーバーを保存できませんでした。",
+  "directMcpLoadFailed": "セキュアストレージから MCP サーバーを読み込めませんでした。",
+  "directMcpMissing": "この MCP サーバーは存在しなくなりました。",
+  "directMcpCredentialTransferTitle": "新しいサーバーで認証情報を使用しますか？",
+  "directMcpCredentialTransferMessage": "Bearer トークンとカスタムヘッダーが新しいサーバーに送信されます。信頼できる場合のみ続行してください。キャンセルすると、認証情報なしでサーバーが保存されます。",
+  "directMcpCredentialTransferConfirm": "認証情報を使用",
+  "directMcpDeleteTitle": "MCP サーバーを削除しますか？",
+  "directMcpDeleteMessage": "{name} とその認証情報がこのデバイスから削除されます。",
+  "directMcpDeleteFailed": "この MCP サーバーを削除できませんでした。",
+  "directMcpAuthMode": "認証",
+  "directMcpAuthNone": "なし",
+  "directMcpAuthBearer": "Bearer トークン",
+  "directMcpAuthOAuth": "OAuth",
+  "directMcpOAuthConnect": "ブラウザで接続",
+  "directMcpOAuthReconnect": "ブラウザで再接続",
+  "directMcpOAuthDisconnect": "OAuth を切断",
+  "directMcpOAuthPending": "ブラウザでの承認を待っています…",
+  "directMcpOAuthConnected": "OAuth で接続しました。",
+  "directMcpOAuthConnectionDetails": "{issuerHost} に接続済み · {scopes}",
+  "directMcpOAuthNoScopes": "スコープの報告はありません",
+  "directMcpOAuthConnectFailed": "この MCP サーバーを OAuth で接続できませんでした。",
+  "directMcpOAuthDisconnectFailed": "この MCP サーバーの OAuth を切断できませんでした。",
+  "directMcpApprovalTitle": "ツールの承認",
+  "directMcpApprovalAllowOnce": "1 回だけ許可",
+  "directMcpApprovalAllowSession": "このセッション中は許可",
+  "directMcpApprovalAllowAlways": "常に許可",
+  "directMcpApprovalAlwaysTitle": "このツールを常に許可しますか？",
+  "directMcpApprovalAlwaysMessage": "{serverName} は今後、確認なしで {toolName} を実行できるようになります。ツールのスキーマが変わると、承認は自動的に取り消されます。",
+  "@directMcpApprovalAlwaysMessage": {
+    "placeholders": {
+      "serverName": {
+        "type": "String"
+      },
+      "toolName": {
+        "type": "String"
+      }
+    }
+  },
+  "directMcpApprovalSaveFailed": "この承認を記憶できませんでした。再試行するか、別のオプションを選択してください。",
+  "directMcpApprovalDeny": "拒否",
+  "directMcpApprovalAllowed": "1 回だけ許可済み",
+  "directMcpApprovalAllowedSession": "このセッション中は許可済み",
+  "directMcpApprovalAllowedAlways": "常に許可済み",
+  "directMcpApprovalDenied": "拒否されました",
+  "directMcpApprovalExpired": "承認の期限切れ",
+  "directMcpRememberedApprovalsTitle": "常に許可しているツール",
+  "directMcpRememberedApprovalsSubtitle": "これらのツールは、サーバーと入力スキーマが変わらない限り、確認なしで実行できます。",
+  "directMcpRememberedApprovalRevoke": "取り消す",
+  "directMcpRememberedApprovalsRevokeAll": "すべて取り消す",
+  "directMcpRememberedApprovalRevokeFailed": "記憶された承認を取り消せませんでした。",
+  "directMcpContentAction": "MCP コンテンツ",
+  "directMcpContentTitle": "MCP コンテンツ",
+  "directMcpContentServer": "MCP サーバー",
+  "directMcpContentSearch": "プロンプトとリソースを検索",
+  "directMcpContentPrompts": "プロンプト",
+  "directMcpContentResources": "リソース",
+  "directMcpContentEmpty": "このサーバーにはプロンプトもリソースもありません。",
+  "directMcpContentNoMatches": "一致するプロンプトやリソースはありません。",
+  "directMcpContentLoadFailed": "この MCP サーバーからコンテンツを読み込めませんでした。",
+  "directMcpContentRefresh": "MCP コンテンツを更新",
+  "directMcpContentPreviewTitle": "プレビュー",
+  "directMcpContentInsert": "挿入",
+  "directMcpContentPromptHeading": "{serverName} の MCP プロンプト: {promptName}",
+  "@directMcpContentPromptHeading": {
+    "placeholders": {
+      "serverName": {
+        "type": "String"
+      },
+      "promptName": {
+        "type": "String"
+      }
+    }
+  },
+  "directMcpContentResourceHeading": "{serverName} の MCP リソース: {resourceUri}",
+  "@directMcpContentResourceHeading": {
+    "placeholders": {
+      "serverName": {
+        "type": "String"
+      },
+      "resourceUri": {
+        "type": "String"
+      }
+    }
+  },
+  "directMcpContentRoleUser": "ユーザー",
+  "directMcpContentRoleAssistant": "アシスタント",
+  "directMcpContentRequestFailed": "この MCP コンテンツを読み込めませんでした。もう一度お試しください。",
+  "directMcpContentUnsupported": "この項目はバイナリか、サポートされていません。テキストのプロンプトまたはリソースを選択してください。",
+  "directMcpContentChanged": "この項目はサーバー上で変更されました。更新してから、もう一度選択してください。",
+  "directMcpContentTooLarge": "このコンテンツは大きすぎるため挿入できません。",
+  "directMcpContentComposerTooLarge": "下書きとこのコンテンツの合計が、メッセージの上限 256 KiB を超えています。下書きまたはコンテンツを短くして、もう一度お試しください。",
+  "directMcpContentLoading": "MCP コンテンツを読み込んでいます…",
+  "directMcpInsecureCredentialsTitle": "暗号化せずに認証情報を送信しますか？",
+  "directMcpInsecureCredentialsMessage": "このサーバーは暗号化されていない HTTP を使用しています。ベアラートークン、OAuth トークン、カスタムヘッダーがネットワーク上で読み取られたり変更されたりするおそれがあります。",
+  "directMcpInsecureCredentialsConfirm": "暗号化せずに送信",
+  "hermesSessionTooLarge": "この会話は大きすぎるため、このデバイスでは読み込めません。",
+  "hermesSessionNotFound": "この会話は Hermes サーバー上で利用できなくなりました。",
+  "hermesSessionLoadFailedDetail": "この会話を読み込めませんでした: {detail}",
+  "@hermesSessionLoadFailedDetail": {
     "placeholders": {
       "detail": {
         "type": "String"
       }
     }
-  }
-  ,"directBearerDescription": "認証情報を Authorization: Bearer ヘッダーで送信します。ほとんどの OpenAI 互換サーバー（llama.cpp、vLLM、LM Studio、Ollama）はこの方式を想定しています。"
-  ,"directApiKeyHeaderAzureOnlyDescription": "認証情報を api-key ヘッダーで送信します。Azure OpenAI 専用です。他の OpenAI 互換サーバーは Bearer トークンを想定しています。",
+  },
+  "directBearerDescription": "認証情報を Authorization: Bearer ヘッダーで送信します。ほとんどの OpenAI 互換サーバー（llama.cpp、vLLM、LM Studio、Ollama）はこの方式を想定しています。",
+  "directApiKeyHeaderAzureOnlyDescription": "認証情報を api-key ヘッダーで送信します。Azure OpenAI 専用です。他の OpenAI 互換サーバーは Bearer トークンを想定しています。",
   "appleOnDeviceUnavailable": "このデバイスでは Apple On-Device を利用できません。",
   "applePccContextSize": "コンテキスト {tokens} トークン",
-  "@applePccContextSize": {"description": "Apple PCC context size label.", "placeholders": {"tokens": {"type": "String"}}},
+  "@applePccContextSize": {
+    "description": "Apple PCC context size label.",
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "applePccCurrentLanguageUnsupported": "現在のデバイスの言語はサポートされていない可能性があります。",
   "applePccOnDeviceFallback": "オンデバイスのフォールバック",
   "applePccOnDeviceFallbackSubtitle": "PCC に接続できないときに、より小さいオンデバイスの Apple モデルを使用します。推論リクエストがフォールバックすることはありません。",
   "applePccQuotaApproaching": "1 日の使用上限に近づいています",
   "applePccQuotaReached": "1 日の使用上限に達しました",
   "applePccQuotaResetsAt": "リセット: {time}",
-  "@applePccQuotaResetsAt": {"description": "Apple PCC quota reset time.", "placeholders": {"time": {"type": "String"}}},
+  "@applePccQuotaResetsAt": {
+    "description": "Apple PCC quota reset time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "applePccShowQuotaOptions": "使用状況のオプションを表示",
   "applePccStatusAvailable": "利用可能",
   "applePccUnavailable": "このデバイスでは Apple Private Cloud Compute を利用できません。",
@@ -5450,7 +5710,14 @@
   "directContextCompactionPickerDescription": "Conduit が自動圧縮に使用するコンテキストウィンドウを選択してください。",
   "directContextCompactionTitle": "コンテキストの圧縮",
   "directContextLimit": "コンテキスト上限: {tokens}",
-  "@directContextLimit": {"description": "Provider-neutral model context limit label.", "placeholders": {"tokens": {"type": "String"}}},
+  "@directContextLimit": {
+    "description": "Provider-neutral model context limit label.",
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "notificationSystemSettingsDescription": "Conduit の許可、サウンド、バナーの設定を変更します。",
   "notificationSystemSettingsOpenFailed": "システムの通知設定を開けませんでした。",
   "notificationTargetsTitle": "Webhook の送信先",
@@ -5483,7 +5750,13 @@
   "notificationTargetTestFailed": "テスト通知を配信できませんでした。",
   "notificationTargetDelete": "送信先を削除",
   "notificationTargetDeleteConfirm": "{name} を削除しますか？サーバーはこの送信先への通知を停止します。",
-  "@notificationTargetDeleteConfirm": {"placeholders":{"name":{"type":"String"}}},
+  "@notificationTargetDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "notificationSystemSettingsTitle": "システムの通知設定",
   "proxyAuthSignInAgain": "プロキシ経由で再度サインイン",
   "readOnly": "読み取り専用",
@@ -5493,7 +5766,15 @@
   "reasoningEffortModerate": "中程度",
   "sharedBadge": "共有済み",
   "sharedFolderOwner": "{name} が共有",
-  "@sharedFolderOwner": {"description": "Owner label on a folder another user shared with this account.", "placeholders": {"name": {"type": "String", "example": "Alex"}}},
+  "@sharedFolderOwner": {
+    "description": "Owner label on a folder another user shared with this account.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
   "transcribingAudio": "文字起こし中...",
   "chatTaskProgress": "タスク: {total} 件中 {completed} 件完了",
   "@chatTaskProgress": {
@@ -5513,7 +5794,14 @@
   "chatTaskCancelled": "キャンセル済み",
   "webSearchSettingsFooterAuto": "独自の Web 検索を持たない Direct モデルで使用されます。検索はこのデバイスから行われ、クエリは DuckDuckGo に送信されます。応答がない場合は Brave、Bing、Mojeek、Wikipedia のいずれかに送信されます。モデルが読むページもこのデバイスから取得されます。",
   "webSearchSettingsFooterEngine": "独自の Web 検索を持たない Direct モデルで使用されます。検索はこのデバイスから行われ、クエリは {engine} にのみ送信されます。モデルが読むページもこのデバイスから取得されます。",
-  "@webSearchSettingsFooterEngine": {"placeholders": {"engine": {"type": "String", "example": "DuckDuckGo"}}},
+  "@webSearchSettingsFooterEngine": {
+    "placeholders": {
+      "engine": {
+        "type": "String",
+        "example": "DuckDuckGo"
+      }
+    }
+  },
   "webSearchEngineLabel": "検索エンジン",
   "webSearchEngineAuto": "自動",
   "webSearchSafeSearchLabel": "セーフサーチ",
@@ -5532,9 +5820,27 @@
   "heldReplyStillRunning": "サーバーはまだこの回答を作成しています。後でこのチャットをもう一度開いて確認してください。",
   "directContextLimitOllamaNote": "自分のサーバーで動く Ollama モデルでは、ここで選んだ上限が、Ollama がモデルを読み込むときのコンテキストウィンドウにもなります。ウィンドウを大きくするとメモリを多く使います。",
   "directContextCompactionModelCount": "{count, plural, other{{count} 個のモデル}}",
-  "@directContextCompactionModelCount": {"placeholders": {"count": {"type": "int", "example": "42"}}},
+  "@directContextCompactionModelCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
   "imageViewerPosition": "{current} / {total}",
-  "@imageViewerPosition": {"placeholders": {"current": {"type": "int", "example": "2"}, "total": {"type": "int", "example": "5"}}},
+  "@imageViewerPosition": {
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
   "saveImage": "画像を保存",
   "imageSaved": "画像を保存しました",
   "imageSaveFailed": "画像を保存できませんでした。",
@@ -5558,11 +5864,17 @@
   },
   "askConduitAction": "Conduit に質問",
   "voiceCallStartTimeout": "音声通話の開始に時間がかかりすぎました。もう一度お試しください。",
-  "@voiceCallStartTimeout": {"description": "Error shown when starting a voice call takes too long."},
+  "@voiceCallStartTimeout": {
+    "description": "Error shown when starting a voice call takes too long."
+  },
   "voiceCallNoSpeech": "音声が検出されませんでした。",
-  "@voiceCallNoSpeech": {"description": "Message shown when the voice call heard no speech for several tries."},
+  "@voiceCallNoSpeech": {
+    "description": "Message shown when the voice call heard no speech for several tries."
+  },
   "voiceCallFailed": "音声通話を続行できませんでした。",
-  "@voiceCallFailed": {"description": "Generic error shown when a voice call fails for a reason with no specific message."},
+  "@voiceCallFailed": {
+    "description": "Generic error shown when a voice call fails for a reason with no specific message."
+  },
   "personalToolSettings": "ツール設定",
   "personalToolSettingsDescription": "選択したツールとモデルに対する個人用のオプションです。",
   "personalToolSettingsYours": "あなたの設定",
@@ -5602,7 +5914,15 @@
   "channelMembersAdd": "メンバーを追加",
   "channelMembersAddConfirm": "追加",
   "channelMembersRemoveMember": "{name} を削除",
-  "@channelMembersRemoveMember": {"description": "Accessibility label for the button that removes one person from the channel.", "placeholders": {"name": {"type": "String", "example": "Alex"}}},
+  "@channelMembersRemoveMember": {
+    "description": "Accessibility label for the button that removes one person from the channel.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
   "channelMembersChangeFailed": "メンバーを更新できませんでした。もう一度お試しください。",
   "channelMembersChangeDenied": "サーバーがこの変更を許可しませんでした。",
   "channelMembersChangeNotPermitted": "このチャンネルのメンバーを管理する権限がありません。",
@@ -5673,8 +5993,20 @@
   "folderProjectReadOnly": "この共有フォルダは読み取り専用のため、プロジェクト設定を変更できません。",
   "folderProjectGone": "このフォルダは利用できなくなりました。",
   "folderProjectModelFallbackNotice": "このフォルダの既定のモデルが利用できないため、自分の既定のモデルを使います。",
-  "@folderProjectMoveUp": {"placeholders": {"name": {"type": "String"}}},
-  "@folderProjectRemove": {"placeholders": {"name": {"type": "String"}}},
+  "@folderProjectMoveUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@folderProjectRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTasksTitle": "スケジュールされたタスク",
   "scheduledTasksDescription": "このスマートフォンがオフラインの間も、Open WebUI サーバーが独自のスケジュールでこれらのタスクを実行します。",
   "scheduledTasksUnavailable": "このサーバーでは、このアカウントでスケジュールされたタスクを利用できません。",
@@ -5693,20 +6025,53 @@
   "scheduledTaskStatusActive": "有効",
   "scheduledTaskStatusPaused": "一時停止中",
   "scheduledTaskNextRun": "次回の実行 {time}",
-  "@scheduledTaskNextRun": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduledTaskNextRun": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskNoNextRun": "予定されている実行はありません",
   "scheduledTaskLastRun": "前回の実行 {time}",
-  "@scheduledTaskLastRun": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduledTaskLastRun": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskNeverRun": "未実行",
   "scheduledTaskScheduleOnce": "1 回のみ",
   "scheduledTaskScheduleDaily": "毎日",
   "scheduledTaskScheduleWeekly": "毎週",
   "scheduledTaskScheduleOnceSummary": "1 回のみ、{date}",
-  "@scheduledTaskScheduleOnceSummary": {"placeholders": {"date": {"type": "String"}}},
+  "@scheduledTaskScheduleOnceSummary": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleDailySummary": "毎日 {time}",
-  "@scheduledTaskScheduleDailySummary": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduledTaskScheduleDailySummary": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleWeeklySummary": "{days} {time}",
-  "@scheduledTaskScheduleWeeklySummary": {"placeholders": {"days": {"type": "String"}, "time": {"type": "String"}}},
+  "@scheduledTaskScheduleWeeklySummary": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleCustom": "カスタムスケジュール",
   "scheduledTaskNewTitle": "新しいスケジュールタスク",
   "scheduledTaskEditTitle": "スケジュールタスクを編集",
@@ -5716,7 +6081,13 @@
   "scheduledTaskModelLabel": "モデル",
   "scheduledTaskModelChoose": "モデルを選択",
   "scheduledTaskModelUnavailable": "{id}（利用できなくなりました）",
-  "@scheduledTaskModelUnavailable": {"placeholders": {"id": {"type": "String"}}},
+  "@scheduledTaskModelUnavailable": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleLabel": "スケジュール",
   "scheduledTaskTimeLabel": "時刻",
   "scheduledTaskDateLabel": "日付",
@@ -5758,7 +6129,13 @@
   "scheduledTaskOpenResultFailed": "その結果を開けませんでした。",
   "scheduledTaskDelete": "タスクを削除",
   "scheduledTaskDeleteConfirm": "{name} はサーバーで実行されなくなり、実行履歴も削除されます。",
-  "@scheduledTaskDeleteConfirm": {"placeholders": {"name": {"type": "String"}}},
+  "@scheduledTaskDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskChangeFailed": "このタスクを変更できませんでした。",
   "scheduledTaskTerminalKept": "このタスクにはターミナルが接続されています。編集しても維持されます。",
   "scheduledTaskPromptSection": "指示",
@@ -5771,12 +6148,27 @@
   "queuedDraftFileFailed": "アップロードできなかったファイルがあります。再試行するか削除してください。",
   "queuedDraftsSendFailed": "キューのメッセージを送信できませんでした。キューには残っています。",
   "queuedDraftsSending": "キューのメッセージを送信中…",
-  "@queuedDraftsCount": {"placeholders": {"count": {"type": "int"}}},
+  "@queuedDraftsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "calendarTitle": "カレンダー",
   "calendarUnavailable": "このサーバーでは、このアカウントでカレンダーを利用できません。",
   "calendarTimezoneNote": "時刻はこのデバイスのタイムゾーンで表示されます。",
   "calendarRangeLabel": "{start} – {end}",
-  "@calendarRangeLabel": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+  "@calendarRangeLabel": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
   "calendarToday": "今日",
   "calendarEmpty": "この期間に予定はありません。",
   "calendarLoadFailed": "カレンダーを読み込めませんでした。",
@@ -5803,9 +6195,21 @@
   "calendarEventDelete": "削除",
   "calendarEventDeleteSeries": "シリーズを削除",
   "calendarEventDeleteConfirm": "{title} を削除しますか？この操作は元に戻せません。",
-  "@calendarEventDeleteConfirm": {"placeholders": {"title": {"type": "String"}}},
+  "@calendarEventDeleteConfirm": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "calendarEventDeleteSeriesConfirm": "{title} と、その繰り返しすべてを削除しますか？この操作は元に戻せません。",
-  "@calendarEventDeleteSeriesConfirm": {"placeholders": {"title": {"type": "String"}}},
+  "@calendarEventDeleteSeriesConfirm": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "calendarEventDeleteFailed": "この予定を削除できませんでした。",
   "calendarEventLoadFailed": "この予定を編集用に開けませんでした。",
   "calendarEventReadOnly": "この予定は変更できません。招待への返答は引き続き可能です。",
@@ -5838,7 +6242,13 @@
   "calendarAddPeople": "ユーザーを追加",
   "calendarInvitedPerson": "招待されたユーザー",
   "calendarRemovePerson": "{name} を削除",
-  "@calendarRemovePerson": {"placeholders": {"name": {"type": "String"}}},
+  "@calendarRemovePerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "calendarAttendeesNote": "招待されたユーザーは、各自で返答します。一覧を変更しても、その返答は維持されます。",
   "calendarNoWritableCalendar": "予定を追加できるカレンダーがありません。続行するには、カレンダーを作成してください。",
   "calendarTitleRequired": "タイトルを入力してください。",
@@ -6417,7 +6827,13 @@
   "libreChatMemoryUsage": "{limit} トークン中 {used} 使用",
   "hermesReadOnlySessionNotice": "このチャットは別の Hermes アプリで始まりました。ここで読むことはできますが、Hermes では Conduit が始めたチャットにしか返信できません。",
   "hermesReadOnlySessionNoticeFrom": "このチャットは {source} で始まりました。ここで読むことはできますが、Hermes では Conduit が始めたチャットにしか返信できません。",
-  "@hermesReadOnlySessionNoticeFrom": {"placeholders": {"source": {"type": "String"}}},
+  "@hermesReadOnlySessionNoticeFrom": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
   "hermesContinueInCopy": "コピーで続ける",
   "hermesContinueInCopyFailed": "このチャットをコピーできませんでした。もう一度お試しください。",
   "hermesContinueHere": "ここで続ける",
@@ -6438,7 +6854,16 @@
   "hermesUndoLastTurnFailed": "最後のやり取りを取り消せませんでした。もう一度お試しください。",
   "hermesArchivedLoadError": "アーカイブ済みのチャットを読み込めませんでした。",
   "hermesClarifyProgress": "{total} 件中 {answered} 件完了",
-  "@hermesClarifyProgress": {"placeholders": {"answered": {"type": "int"}, "total": {"type": "int"}}},
+  "@hermesClarifyProgress": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "hermesClarifySendFailed": "回答を送信できませんでした。もう一度お試しください。",
   "hermesClarifyAlreadySettled": "この質問は別の場所で回答済みか期限切れのため、回答は送信されませんでした。",
   "hermesClarifyAnswerOrSkip": "各質問に回答するか、スキップしてください。",
@@ -6447,35 +6872,117 @@
   "hermesClarifySkipped": "スキップ済み",
   "hermesClarifyRecommended": "おすすめ",
   "hermesChangedFiles": "{count, plural, other{{count} 件のファイルを変更}}",
-  "@hermesChangedFiles": {"placeholders": {"count": {"type": "int"}}},
+  "@hermesChangedFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesChangedFilesMore": "{count, plural, other{他 {count} 件のファイル}}",
-  "@hermesChangedFilesMore": {"placeholders": {"count": {"type": "int"}}},
+  "@hermesChangedFilesMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesDiffUnnamedFile": "変更されたファイル",
   "hermesDiffLineCounts": "追加行: {added}、削除行: {removed}",
-  "@hermesDiffLineCounts": {"placeholders": {"added": {"type": "int"}, "removed": {"type": "int"}}},
+  "@hermesDiffLineCounts": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "removed": {
+        "type": "int"
+      }
+    }
+  },
   "hermesApprovalSpentOfLimit": "{limit} 中 約 {spent} 使用済み",
-  "@hermesApprovalSpentOfLimit": {"placeholders": {"spent": {"type": "String"}, "limit": {"type": "String"}}},
+  "@hermesApprovalSpentOfLimit": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
   "hermesApprovalSpent": "約 {spent} 使用済み",
-  "@hermesApprovalSpent": {"placeholders": {"spent": {"type": "String"}}},
+  "@hermesApprovalSpent": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      }
+    }
+  },
   "hermesApprovalSpendLimit": "上限 {limit}",
-  "@hermesApprovalSpendLimit": {"placeholders": {"limit": {"type": "String"}}},
+  "@hermesApprovalSpendLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
   "hermesApprovalOverLimit": "この呼び出しはこのチャットの利用上限を超えます。許可できるのは今回のみです。",
   "hermesApprovalCost": "推定コスト: {cost}",
-  "@hermesApprovalCost": {"placeholders": {"cost": {"type": "String"}}},
+  "@hermesApprovalCost": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
   "hermesPlanTitle": "計画",
   "hermesPlanProgress": "{total} 件中 {done} 件完了",
-  "@hermesPlanProgress": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "@hermesPlanProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "hermesPlanShow": "計画を表示",
   "hermesPlanHide": "計画を隠す",
   "hermesContextUsage": "コンテキストと使用量",
   "hermesContextWindow": "コンテキストウィンドウ",
   "hermesContextUsed": "{max} トークン中 {used}",
-  "@hermesContextUsed": {"placeholders": {"used": {"type": "String", "example": "32,768"}, "max": {"type": "String", "example": "131,072"}}},
+  "@hermesContextUsed": {
+    "placeholders": {
+      "used": {
+        "type": "String",
+        "example": "32,768"
+      },
+      "max": {
+        "type": "String",
+        "example": "131,072"
+      }
+    }
+  },
   "hermesContextPercentFull": "{percent}% 使用中",
-  "@hermesContextPercentFull": {"placeholders": {"percent": {"type": "int", "example": "25"}}},
+  "@hermesContextPercentFull": {
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "25"
+      }
+    }
+  },
   "hermesContextEstimatedNote": "推定値",
   "hermesContextRequestEstimate": "1 リクエストあたり約 {tokens} トークン",
-  "@hermesContextRequestEstimate": {"placeholders": {"tokens": {"type": "String", "example": "13,036"}}},
+  "@hermesContextRequestEstimate": {
+    "placeholders": {
+      "tokens": {
+        "type": "String",
+        "example": "13,036"
+      }
+    }
+  },
   "hermesContextNoWindow": "この接続ではコンテキストウィンドウを取得できません。",
   "hermesContextBreakdown": "内訳",
   "hermesContextSystemPrompt": "システムプロンプト",
@@ -6499,19 +7006,65 @@
   "hermesContextGaugeMonth": "今月",
   "hermesContextGaugeTopTier": "最上位モデル",
   "hermesContextUsedPercent": "{percent}% 使用済み",
-  "@hermesContextUsedPercent": {"placeholders": {"percent": {"type": "int", "example": "63"}}},
+  "@hermesContextUsedPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "63"
+      }
+    }
+  },
   "hermesContextResets": "リセット: {time}",
-  "@hermesContextResets": {"placeholders": {"time": {"type": "String", "example": "3:00 PM"}}},
+  "@hermesContextResets": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3:00 PM"
+      }
+    }
+  },
   "hermesContextLeftOf": "{total} 中 残り {remaining}",
-  "@hermesContextLeftOf": {"placeholders": {"remaining": {"type": "String", "example": "$12.00"}, "total": {"type": "String", "example": "$20.00"}}},
+  "@hermesContextLeftOf": {
+    "placeholders": {
+      "remaining": {
+        "type": "String",
+        "example": "$12.00"
+      },
+      "total": {
+        "type": "String",
+        "example": "$20.00"
+      }
+    }
+  },
   "hermesContextRenews": "更新日: {date}",
-  "@hermesContextRenews": {"placeholders": {"date": {"type": "String", "example": "Dec 1"}}},
+  "@hermesContextRenews": {
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Dec 1"
+      }
+    }
+  },
   "hermesContextTopUp": "チャージしたクレジット",
   "hermesContextRateLimited": "レート制限中",
   "hermesContextRateLimitedUntil": "{time} までレート制限中",
-  "@hermesContextRateLimitedUntil": {"placeholders": {"time": {"type": "String", "example": "3:00 PM"}}},
+  "@hermesContextRateLimitedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3:00 PM"
+      }
+    }
+  },
   "hermesContextUsageLevel": "このモデルの消費量: {level}",
-  "@hermesContextUsageLevel": {"placeholders": {"level": {"type": "String", "example": "medium"}}},
+  "@hermesContextUsageLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "example": "medium"
+      }
+    }
+  },
   "hermesContextLevelFree": "無料",
   "hermesContextLevelLow": "低",
   "hermesContextLevelMedium": "中",
@@ -6522,9 +7075,31 @@
   "hermesContextCompactNow": "今すぐ圧縮",
   "hermesContextCompacted": "チャットを圧縮しました。",
   "hermesContextCompactedTokens": "トークン: 約{before} → 約{after}",
-  "@hermesContextCompactedTokens": {"placeholders": {"before": {"type": "String", "example": "12,351"}, "after": {"type": "String", "example": "4,020"}}},
+  "@hermesContextCompactedTokens": {
+    "placeholders": {
+      "before": {
+        "type": "String",
+        "example": "12,351"
+      },
+      "after": {
+        "type": "String",
+        "example": "4,020"
+      }
+    }
+  },
   "hermesContextCompactedMessages": "メッセージ: {before} → {after}",
-  "@hermesContextCompactedMessages": {"placeholders": {"before": {"type": "int", "example": "24"}, "after": {"type": "int", "example": "8"}}},
+  "@hermesContextCompactedMessages": {
+    "placeholders": {
+      "before": {
+        "type": "int",
+        "example": "24"
+      },
+      "after": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
   "hermesContextCompactUnchanged": "まだ圧縮するものはありません。",
   "hermesContextCompactRefused": "変更しませんでした。要約が元のメッセージより長くなるためです。",
   "hermesContextCompactAborted": "圧縮に失敗しました。メッセージは削除されていません。",
@@ -6556,21 +7131,54 @@
   "hermesErrorBlocking": "解決するまで続行できません",
   "hermesErrorDegraded": "チャットは続けられます",
   "hermesErrorResetsAt": "{time} にリセットされます",
-  "@hermesErrorResetsAt": {"placeholders": {"time": {"type": "String", "example": "3:00 PM"}}},
+  "@hermesErrorResetsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3:00 PM"
+      }
+    }
+  },
   "hermesErrorPartialKept": "ここまでの返信は上に残っています。",
   "hermesErrorContinue": "続ける",
   "hermesErrorCompact": "チャットを圧縮",
   "hermesErrorSwitchModel": "{model} に切り替える",
-  "@hermesErrorSwitchModel": {"placeholders": {"model": {"type": "String", "example": "Hermes 4 70B"}}},
+  "@hermesErrorSwitchModel": {
+    "placeholders": {
+      "model": {
+        "type": "String",
+        "example": "Hermes 4 70B"
+      }
+    }
+  },
   "hermesErrorOpenProviderSettings": "{provider} の設定を開く",
-  "@hermesErrorOpenProviderSettings": {"placeholders": {"provider": {"type": "String", "example": "OpenRouter"}}},
+  "@hermesErrorOpenProviderSettings": {
+    "placeholders": {
+      "provider": {
+        "type": "String",
+        "example": "OpenRouter"
+      }
+    }
+  },
   "hermesErrorOpenBilling": "請求ページを開く",
   "hermesErrorUseCredits": "クレジットを使う",
   "hermesErrorActionFailed": "実行できませんでした。もう一度お試しください。",
   "hermesBackgroundAgentCount": "{count, plural, other{エージェント{count}件}}",
-  "@hermesBackgroundAgentCount": {"placeholders": {"count": {"type": "int"}}},
+  "@hermesBackgroundAgentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesBackgroundProcessCount": "{count, plural, other{プロセス{count}件}}",
-  "@hermesBackgroundProcessCount": {"placeholders": {"count": {"type": "int"}}},
+  "@hermesBackgroundProcessCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesBackgroundWorkShow": "バックグラウンドの作業を表示",
   "hermesBackgroundWorkTitle": "バックグラウンドの作業",
   "hermesBackgroundWorkEmpty": "バックグラウンドで実行中のものはありません。",
@@ -6578,7 +7186,13 @@
   "hermesBackgroundProcesses": "プロセス",
   "hermesSubagentQueued": "待機中",
   "hermesSubagentLastTool": "最後のツール: {tool}",
-  "@hermesSubagentLastTool": {"placeholders": {"tool": {"type": "String"}}},
+  "@hermesSubagentLastTool": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
   "hermesSubagentFinished": "このエージェントは終了しました。",
   "hermesSubagentOutput": "ライブ出力",
   "hermesSubagentNoOutput": "まだ出力はありません。",
@@ -6595,11 +7209,23 @@
   "hermesProcessKillLabel": "プロセスを強制終了",
   "hermesProcessKillTitle": "このプロセスを強制終了しますか？",
   "hermesProcessKillMessage": "Hermes はこのコマンドと、それが起動したものをすべて停止しようとします:\n{command}\n一部のプロセスは実行され続ける場合があります。",
-  "@hermesProcessKillMessage": {"placeholders": {"command": {"type": "String"}}},
+  "@hermesProcessKillMessage": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
   "hermesProcessKilled": "プロセスを強制終了しました。",
   "hermesProcessAlreadyStopped": "すでに停止していました。",
   "hermesProcessKillFailed": "強制終了できませんでした: {error}",
-  "@hermesProcessKillFailed": {"placeholders": {"error": {"type": "String"}}},
+  "@hermesProcessKillFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "modelPickerCodingAgents": "コーディングエージェント",
   "modelControlServiceTier": "サービスティア",
   "scheduledTaskWorkingFolderLabel": "作業フォルダ",
@@ -7214,7 +7840,19 @@
   "labsTitle": "ラボ",
   "labsArchivedChats": "ネイティブのアーカイブ済みチャット",
   "labsFooter": "一部の画面のネイティブ版を試せます。変更または削除される場合があります。Hermes セッションには独自の「アーカイブ済み」リストがあります。",
+  "labsChatList": "ネイティブのチャットリスト",
+  "labsChatListFooter": "このチャットリストは新しい機能です。Hermes の履歴には「スケジュールされたエージェント」「ボット」「ルーム」「接続を切り替え」がまだありません。オフにすると元に戻ります。Hermes が唯一のバックエンドの間は、サイドバーはそのままです。",
+  "chatListSectionExpanded": "展開",
+  "chatListSectionCollapsed": "折りたたみ",
   "archivedChatsEmpty": "アーカイブ済みのチャットはありません",
+  "chatShowEarlier": "以前のメッセージを表示",
+  "chatShowEarlierFailed": "以前のメッセージを読み込めませんでした。もう一度お試しください。",
+  "@chatShowEarlier": {
+    "description": "Button at the top of a chat transcript that loads an older page of messages."
+  },
+  "memoryServerOff": "このサーバーではメモリがオフになっています。",
+  "ttsVoiceRequiresNetwork": "ネットワークが必要",
+  "voiceCallPowerSaveBlocked": "省電力モードがオンデバイスの音声認識をブロックしている可能性があります。省電力モードをオフにするか、音声入力をサーバーに切り替えてください。",
   "largeResponseSafeMode": "長い応答 · プレーンテキスト表示（履歴は保持されます）",
   "largeResponseFirstPage": "最初",
   "largeResponseLatestPage": "最新"

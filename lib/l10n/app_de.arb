@@ -31,7 +31,13 @@
   "buyMeACoffeeSubtitle": "Bedanke dich mit einer einmaligen Spende.",
   "releaseNotesTitle": "Neuigkeiten",
   "releaseNotesAnnouncementTitle": "Neu in {version}",
-  "@releaseNotesAnnouncementTitle": {"placeholders": {"version": {"type": "String"}}},
+  "@releaseNotesAnnouncementTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "releaseNotesLearnMore": "Mehr erfahren",
   "releaseNotesReviewButton": "Conduit bewerten",
   "releaseNotesDoneButton": "Fertig",
@@ -394,7 +400,9 @@
   "appCustomizationSubtitle": "Design, Sprache, Stimme und Quick Pills",
   "quickActionsDescription": "Schnellzugriffe im Chat",
   "messageActionsAutomatic": "Automatische Aktionen",
-  "@messageActionsAutomatic": {"description": "Toggle for choosing response actions automatically from the actions eligible for each message."},
+  "@messageActionsAutomatic": {
+    "description": "Toggle for choosing response actions automatically from the actions eligible for each message."
+  },
   "messageActionsTitle": "Aktionen für Nachrichten",
   "messageActionsDescription": "Wähle, welche Aktionen unter Antworten erscheinen. Ziehe aktivierte Aktionen, um ihre Reihenfolge zu ändern. Andere Aktionen bleiben unter „Mehr“.",
   "messageActionsInline": "Unter Antworten",
@@ -1203,9 +1211,24 @@
   "chatSettingErrorNotANumber": "Gib eine Zahl ein.",
   "chatSettingErrorNotAWholeNumber": "Gib eine ganze Zahl ein.",
   "chatSettingErrorRange": "Gib einen Wert von {min} bis {max} ein.",
-  "@chatSettingErrorRange": {"placeholders": {"min": {"type": "String"}, "max": {"type": "String"}}},
+  "@chatSettingErrorRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "chatSettingErrorMinimum": "Gib {min} oder mehr ein.",
-  "@chatSettingErrorMinimum": {"placeholders": {"min": {"type": "String"}}},
+  "@chatSettingErrorMinimum": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
   "chatSettingErrorNotJson": "Gib ein Wort wie json oder ein gültiges JSON-Schema ein.",
   "chatSettingErrorNotAChoice": "Wähle einen unterstützten Wert.",
   "personalConnectionsTitle": "Persönliche Verbindungen",
@@ -1266,13 +1289,21 @@
   "sidebarNotesTab": "Notizen",
   "sidebarChannelsTab": "Kanäle",
   "sidebarResizeHandle": "Breite der Seitenleiste ändern",
-  "@sidebarResizeHandle": {"description": "Accessibility label for the draggable tablet sidebar divider."},
+  "@sidebarResizeHandle": {
+    "description": "Accessibility label for the draggable tablet sidebar divider."
+  },
   "sidebarResizeResetHint": "Doppeltippen, um die Breite der Seitenleiste zurückzusetzen",
-  "@sidebarResizeResetHint": {"description": "Accessibility hint for resetting the tablet sidebar width."},
+  "@sidebarResizeResetHint": {
+    "description": "Accessibility hint for resetting the tablet sidebar width."
+  },
   "sidebarWidthValue": "{width} Punkte",
   "@sidebarWidthValue": {
     "description": "Accessibility value describing the current tablet sidebar width.",
-    "placeholders": {"width": {"type": "int"}}
+    "placeholders": {
+      "width": {
+        "type": "int"
+      }
+    }
   },
   "closeSidebar": "Seitenleiste schließen",
   "terminalSelectServer": "Terminal-Server auswählen",
@@ -2238,7 +2269,9 @@
   },
   "workspaceModelBaseModelNone": "Keines (benutzerdefiniert)",
   "workspaceModelBaseModelRequired": "Wähle ein Basismodell.",
-  "@workspaceModelBaseModelRequired": {"description": "Validation shown when a non-admin model create or protected edit has no base model."},
+  "@workspaceModelBaseModelRequired": {
+    "description": "Validation shown when a non-admin model create or protected edit has no base model."
+  },
   "@workspaceModelBaseModelNone": {
     "description": "Base-model option meaning no base model is used."
   },
@@ -3090,7 +3123,13 @@
   "workspaceToolManifestFunding": "Finanzierung: {url}",
   "workspaceToolSpecs": "Generierte Spezifikationen",
   "workspaceToolFunctionCount": "{count, plural, =1{1 Funktion} other{{count} Funktionen}}",
-  "@workspaceToolFunctionCount": {"placeholders":{"count":{"type":"int"}}},
+  "@workspaceToolFunctionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "workspaceToolSpecsEmpty": "Für dieses Werkzeug wurden keine Spezifikationen generiert.",
   "workspaceToolIncompatible": "Dieses Werkzeug erfordert Open WebUI v{required}, der Server läuft aber mit v{current}. Aktualisiere den Server, um zu speichern.",
   "workspaceToolValves": "Valves",
@@ -3141,11 +3180,17 @@
   "hermesApprovalRequired": "Freigabe erforderlich",
   "hermesApprovalFallback": "Der Agent bittet um Erlaubnis, fortzufahren.",
   "openWebUiPromptOther": "Sonstiges",
-  "@openWebUiPromptOther": {"description": "Label for a free-form answer to an Open WebUI ask-user question."},
+  "@openWebUiPromptOther": {
+    "description": "Label for a free-form answer to an Open WebUI ask-user question."
+  },
   "openWebUiPromptAnswerHint": "Antwort eingeben",
-  "@openWebUiPromptAnswerHint": {"description": "Placeholder for a free-form Open WebUI ask-user answer."},
+  "@openWebUiPromptAnswerHint": {
+    "description": "Placeholder for a free-form Open WebUI ask-user answer."
+  },
   "openWebUiPromptSubmit": "Absenden",
-  "@openWebUiPromptSubmit": {"description": "Action that submits all answers to an Open WebUI ask-user prompt."},
+  "@openWebUiPromptSubmit": {
+    "description": "Action that submits all answers to an Open WebUI ask-user prompt."
+  },
   "hermesApprovalApproved": "Genehmigt ✓",
   "hermesApprovalDenied": "Abgelehnt",
   "hermesApprovalApproveAction": "Genehmigen",
@@ -3172,6 +3217,8 @@
   "hermesConversationsTitle": "Unterhaltungen",
   "hermesBotsTitle": "Bots",
   "hermesConversationsLoadError": "Hermes-Unterhaltungen konnten nicht geladen werden.\nPrüfe die Verbindung unter Einstellungen → Hermes Agent.",
+  "hermesSearchTitlesOnlyNoServerSearch": "Diese Hermes-Verbindung kann Chats nicht durchsuchen, daher werden nur Chat-Titel durchsucht.",
+  "hermesSearchTitlesOnlyUnreachable": "Die Hermes-Suche ist gerade nicht erreichbar, daher werden nur die Titel der bereits geladenen Chats durchsucht.",
   "hermesSchedulesLoading": "Zeitpläne werden geladen…",
   "hermesSchedulesUnavailable": "Zeitpläne nicht verfügbar",
   "hermesNoSchedulesYet": "Keine Zeitpläne",
@@ -3208,7 +3255,14 @@
   "openWebUiDirectConnectionsUnavailable": "Open WebUI-Verbindungen sind nicht verfügbar.",
   "directConnectionNoLongerExists": "Diese Verbindung ist nicht mehr vorhanden.",
   "openWebUiDirectConnectionDeleteMessage": "Dadurch wird {name} aus deinem Open WebUI-Konto und von anderen angemeldeten Clients entfernt.",
-  "@openWebUiDirectConnectionDeleteMessage": {"description":"Confirmation message shown before deleting an Open WebUI-synced direct connection.","placeholders":{"name":{"type":"String"}}},
+  "@openWebUiDirectConnectionDeleteMessage": {
+    "description": "Confirmation message shown before deleting an Open WebUI-synced direct connection.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "addDirectConnection": "Verbindung hinzufügen",
   "editDirectConnection": "Verbindung bearbeiten",
   "directConnectionName": "Name der Verbindung",
@@ -3254,7 +3308,9 @@
   "directCustomHeaders": "Eigene Header",
   "directManualModelIds": "Manuelle Modell-IDs",
   "directManualModelIdsDescription": "Optional. Eine ID pro Zeile eingeben, wenn der Server seine Modelle nicht auflisten kann.",
-  "@directManualModelIdsDescription": {"placeholders":{}},
+  "@directManualModelIdsDescription": {
+    "placeholders": {}
+  },
   "directModelIdPrefix": "Präfix für Modell-IDs",
   "directModelIdPrefixDescription": "Optional. Fügt einen sichtbaren Namensraum wie studio.model-name hinzu, ohne die an den Anbieter gesendete Modell-ID zu ändern.",
   "directModelTags": "Modell-Tags",
@@ -3347,7 +3403,13 @@
   "hermesMemoryKeyShortDescription": "Ordnet das Langzeitgedächtnis des Agenten dir zu. Leer lassen, damit Conduit einen Schlüssel erstellt.",
   "hermesConnectAction": "Hermes verbinden",
   "hermesToolCount": "{count, plural, =1{1 Werkzeug} other{{count} Werkzeuge}}",
-  "@hermesToolCount": {"placeholders":{"count":{"type":"int"}}},
+  "@hermesToolCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesNoToolsets": "Der Server hat keine Toolsets gemeldet.",
   "hermesToolsetsNewSessions": "Änderungen gelten für neue Hermes-Sitzungen. Bestehende Chats behalten ihre aktuellen Tools.",
   "hermesServerStatusTitle": "Serverstatus",
@@ -3364,6 +3426,8 @@
   "hermesAuthNative": "Nativ",
   "hermesAuthDashboard": "Dashboard",
   "hermesNativeSignIn": "Mit Hermes anmelden",
+  "hermesSwitchToNativeSignIn": "Zu „Mit Hermes anmelden“ wechseln",
+  "hermesNativeSignInOffer": "Dieser Server bietet auch „Mit Hermes anmelden“ an, das sich direkt verbindet statt über die Dashboard-Seite. Du meldest dich noch einmal an; die Chats und Einstellungen dieser Verbindung bleiben erhalten.",
   "hermesDashboardSignIn": "Dashboard-Anmeldung öffnen",
   "hermesGatewayAccessHeaders": "Gateway-Zugriffsheader",
   "hermesGatewayAccessHeadersHelp": "Optionale Header für ein geschütztes Hermes-Dashboard.",
@@ -3389,7 +3453,13 @@
   "hermesJobStopUnsupported": "Aktualisiere Hermes, um laufende Jobs zu stoppen.",
   "hermesJobRunning": "Läuft gerade",
   "hermesJobLastCancelled": "Letzte Ausführung gestoppt: {reason}",
-  "@hermesJobLastCancelled": {"placeholders": {"reason": {"type": "String"}}},
+  "@hermesJobLastCancelled": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "hermesJobLastCancelledNoReason": "Letzte Ausführung gestoppt",
   "hermesJobCatchUpLabel": "Verpasste Ausführungen",
   "hermesJobCatchUpHint": "Was mit Ausführungen geschieht, die verpasst wurden, während Hermes nicht lief.",
@@ -3402,9 +3472,21 @@
   "hermesJobDeliverBotChats": "Bot-Chats",
   "hermesJobDeliverGroupChats": "Gruppenchats",
   "hermesJobDeliverBotChat": "Bot-Chat: {name}",
-  "@hermesJobDeliverBotChat": {"placeholders": {"name": {"type": "String"}}},
+  "@hermesJobDeliverBotChat": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hermesJobDeliverGroupChat": "Gruppenchat: {name}",
-  "@hermesJobDeliverGroupChat": {"placeholders": {"name": {"type": "String"}}},
+  "@hermesJobDeliverGroupChat": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hermesJobDeliverNeedsHomeChannel": "Lege zuerst in Hermes einen Home-Kanal fest.",
   "hermesJobDeliverRoomHint": "Gruppenchats wecken nur die Bots, die der Job mit @ erwähnt.",
   "hermesRoomsTitle": "Räume",
@@ -3417,11 +3499,24 @@
   "hermesRoomScheduled": "Geplant",
   "hermesRoomEveryone": "Alle",
   "hermesRoomBotCount": "{count, plural, =1{1 Bot} other{{count} Bots}}",
-  "@hermesRoomBotCount": {"placeholders": {"count": {"type": "int", "example": "2"}}},
+  "@hermesRoomBotCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
   "hermesRoomWorking": "arbeitet",
   "hermesRoomWaiting": "wartet",
   "hermesRoomQuiet": "still seit {elapsed}",
-  "@hermesRoomQuiet": {"placeholders": {"elapsed": {"type": "String"}}},
+  "@hermesRoomQuiet": {
+    "placeholders": {
+      "elapsed": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomNeedsYou": "Wartet auf deine Antwort",
   "hermesRoomTurnFailed": "Antwort fehlgeschlagen",
   "hermesRoomTurnCancelled": "Antwort abgebrochen",
@@ -3432,29 +3527,85 @@
   "hermesRoomAuthorityLost": "Ein anderes Gateway hat diesen Raum übernommen",
   "hermesRoomWorkLimit": "Antwortlimit erreicht",
   "hermesRoomRoutedTo": "Zugewiesen an {names}",
-  "@hermesRoomRoutedTo": {"placeholders": {"names": {"type": "String"}}},
+  "@hermesRoomRoutedTo": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomRoutedEveryone": "An alle zugewiesen",
   "hermesRoomRoutedFallback": "Konnte nicht wählen, wer antwortet, daher antworten alle",
   "hermesRoomAssigned": "{lead} hat das an {names} gegeben",
-  "@hermesRoomAssigned": {"placeholders": {"lead": {"type": "String"}, "names": {"type": "String"}}},
+  "@hermesRoomAssigned": {
+    "placeholders": {
+      "lead": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomLeadTaking": "{lead} übernimmt das",
-  "@hermesRoomLeadTaking": {"placeholders": {"lead": {"type": "String"}}},
+  "@hermesRoomLeadTaking": {
+    "placeholders": {
+      "lead": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomContinued": "Fortgesetzt",
   "hermesRoomHandoff": "{from} hat {to} gefragt",
-  "@hermesRoomHandoff": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "@hermesRoomHandoff": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomPaused": "{count, plural, =1{Pausiert nach 1 Nachricht} other{Pausiert nach {count} Nachrichten}}",
-  "@hermesRoomPaused": {"placeholders": {"count": {"type": "int", "example": "2"}}},
+  "@hermesRoomPaused": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
   "hermesRoomRetryPrompt": "Die Antwort von {name} endete ohne klares Ergebnis.",
-  "@hermesRoomRetryPrompt": {"placeholders": {"name": {"type": "String"}}},
+  "@hermesRoomRetryPrompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomLoadFailed": "Dieser Raum konnte nicht geladen werden.",
   "hermesRoomRefreshFailed": "Der Raum konnte nicht aktualisiert werden.",
   "hermesRoomGone": "Dieser Raum ist nicht mehr verfügbar.",
   "hermesRoomNotRunning": "Hermes führt diesen Raum gerade nicht aus, daher kann er keine Nachrichten annehmen.",
   "hermesRoomSendUnclear": "Hermes hat die Nachricht nicht bestätigt. Sende sie erneut; sie wird nicht doppelt gepostet.",
   "hermesRoomStoppedCount": "{count, plural, =0{Es lief nichts} =1{1 Aufgabe gestoppt} other{{count} Aufgaben gestoppt}}",
-  "@hermesRoomStoppedCount": {"placeholders": {"count": {"type": "int", "example": "2"}}},
+  "@hermesRoomStoppedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
   "hermesRoomRefused": "Hermes hat abgelehnt: {reason}",
-  "@hermesRoomRefused": {"placeholders": {"reason": {"type": "String"}}},
+  "@hermesRoomRefused": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomActionFailed": "Das hat nicht funktioniert. Versuche es erneut.",
   "hermesRoomInfoTitle": "Rauminfo",
   "hermesRoomPurpose": "Zweck",
@@ -3474,7 +3625,13 @@
   "hermesRoomStopWork": "Alle Arbeit stoppen",
   "hermesRoomDisband": "Raum auflösen",
   "hermesRoomDisbandTitle": "„{name}“ auflösen?",
-  "@hermesRoomDisbandTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@hermesRoomDisbandTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomDisbandMessage": "Seine Arbeit stoppt und der Raum ist endgültig weg.",
   "hermesRoomRenameTitle": "Raum umbenennen",
   "hermesApprovalAllowOnce": "Einmal erlauben",
@@ -3499,12 +3656,20 @@
   "hermesTurnControlsUnsupported": "Aktualisiere Hermes, um sichere Zugsteuerung zu aktivieren.",
   "sidebarHermesTab": "Hermes",
   "markdownShowMoreLines": "{count, plural, =1{1 weitere Zeile anzeigen} other{{count} weitere Zeilen anzeigen}}",
-  "@markdownShowMoreLines": {"placeholders":{"count":{"type":"int"}}},
+  "@markdownShowMoreLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "markdownShowLess": "Weniger anzeigen",
   "voiceBargeIn": "Dazwischenreden",
   "voiceBargeInDescription": "Die Spracherkennung hört weiter zu, während der Assistent spricht, damit du ihn unterbrechen kannst.",
+  "voiceBargeInDeviceOnlyDescription": "Erfordert Spracherkennung auf dem Gerät.",
   "voiceCallSpeakerOn": "Lautsprecher einschalten",
   "voiceCallSpeakerOff": "Lautsprecher ausschalten",
+  "voiceCallStopSpeaking": "Sprechen beenden",
   "channelEmptyHint": "Erstelle einen Kanal, um eine Gruppenunterhaltung zu beginnen.",
   "colorScheme": "Farbschema",
   "disabled": "Aus",
@@ -3560,56 +3725,151 @@
   "notificationRequiresSound": "Aktiviere Ton, um diese Einstellung zu ändern.",
   "passwordChangeDescription": "Passwort deines Kontos aktualisieren",
   "profileDetailsSummary": "Geschlecht und Geburtstag",
-  "directMcpServersTitle": "MCP-Server", "directMcpEmptyTitle": "Noch keine MCP-Server", "directMcpReachabilityHelp": "Füge einen Streamable-HTTP-Endpunkt hinzu, den dieses Gerät erreichen kann.", "directMcpEditorTitle": "MCP-Server bearbeiten", "directMcpAddTitle": "MCP-Server hinzufügen", "directMcpName": "Servername", "directMcpEndpoint": "Streamable-HTTP-Endpunkt", "directMcpBearerToken": "Bearer-Token (optional)", "directMcpCustomHeaders": "Eigene Header (optional)", "directMcpCustomHeadersHint": "Einer pro Zeile: Name: Wert", "directMcpTestConnection": "Verbindung testen", "directMcpTesting": "Verbindung wird getestet…", "directMcpTestSucceeded": "{count, plural, =1{Verbunden – 1 Werkzeug gefunden.} other{Verbunden – {count} Werkzeuge gefunden.}}", "directMcpTestFailed": "Die Werkzeuge dieses MCP-Servers konnten nicht abgerufen werden.", "directMcpSaveFailed": "Dieser MCP-Server konnte nicht gespeichert werden.", "directMcpLoadFailed": "MCP-Server konnten nicht aus dem sicheren Speicher geladen werden.", "directMcpMissing": "Dieser MCP-Server existiert nicht mehr.", "directMcpCredentialTransferTitle": "Anmeldedaten mit dem neuen Server verwenden?", "directMcpCredentialTransferMessage": "Dabei werden das Bearer-Token und die eigenen Header an den neuen Server gesendet. Fahre nur fort, wenn du ihm vertraust. „Abbrechen“ speichert den Server ohne Anmeldedaten.", "directMcpCredentialTransferConfirm": "Anmeldedaten verwenden", "directMcpDeleteTitle": "MCP-Server löschen?", "directMcpDeleteMessage": "Dadurch werden {name} und die zugehörigen Anmeldedaten von diesem Gerät entfernt.", "directMcpDeleteFailed": "Dieser MCP-Server konnte nicht gelöscht werden.", "directMcpAuthMode": "Authentifizierung", "directMcpAuthNone": "Keine", "directMcpAuthBearer": "Bearer-Token", "directMcpAuthOAuth": "OAuth", "directMcpOAuthConnect": "Im Browser verbinden", "directMcpOAuthReconnect": "Im Browser neu verbinden", "directMcpOAuthDisconnect": "OAuth trennen", "directMcpOAuthPending": "Warte auf Autorisierung im Browser…", "directMcpOAuthConnected": "OAuth verbunden.", "directMcpOAuthConnectionDetails": "Verbunden mit {issuerHost} · {scopes}", "directMcpOAuthNoScopes": "Keine Scopes gemeldet", "directMcpOAuthConnectFailed": "Dieser MCP-Server konnte nicht per OAuth verbunden werden.", "directMcpOAuthDisconnectFailed": "OAuth konnte für diesen MCP-Server nicht getrennt werden.", "directMcpApprovalTitle": "Werkzeugfreigabe", "directMcpApprovalAllowOnce": "Einmal erlauben", "directMcpApprovalAllowSession": "Für diese Sitzung erlauben", "directMcpApprovalAllowAlways": "Immer erlauben", "directMcpApprovalAlwaysTitle": "Dieses Werkzeug immer erlauben?", "directMcpApprovalAlwaysMessage": "{serverName} darf {toolName} künftig ohne Nachfrage ausführen. Die Freigabe wird automatisch widerrufen, wenn sich das Schema des Werkzeugs ändert.", "@directMcpApprovalAlwaysMessage": {"placeholders":{"serverName":{"type":"String"},"toolName":{"type":"String"}}}, "directMcpApprovalSaveFailed": "Diese Freigabe konnte nicht gespeichert werden. Du kannst es erneut versuchen oder eine andere Option wählen.", "directMcpApprovalDeny": "Ablehnen", "directMcpApprovalAllowed": "Einmal erlaubt", "directMcpApprovalAllowedSession": "Für diese Sitzung erlaubt", "directMcpApprovalAllowedAlways": "Immer erlaubt", "directMcpApprovalDenied": "Abgelehnt", "directMcpApprovalExpired": "Freigabe abgelaufen", "directMcpRememberedApprovalsTitle": "Immer erlaubte Werkzeuge", "directMcpRememberedApprovalsSubtitle": "Genau diese Werkzeuge dürfen ohne Nachfrage laufen, solange ihr Server und ihr Eingabeschema unverändert bleiben.", "directMcpRememberedApprovalRevoke": "Widerrufen", "directMcpRememberedApprovalsRevokeAll": "Alle widerrufen", "directMcpRememberedApprovalRevokeFailed": "Die gespeicherte Freigabe konnte nicht widerrufen werden."
-  ,"directMcpContentAction": "MCP-Inhalte"
-  ,"directMcpContentTitle": "MCP-Inhalte"
-  ,"directMcpContentServer": "MCP-Server"
-  ,"directMcpContentSearch": "Prompts und Ressourcen suchen"
-  ,"directMcpContentPrompts": "Prompts"
-  ,"directMcpContentResources": "Ressourcen"
-  ,"directMcpContentEmpty": "Dieser Server hat keine Prompts oder Ressourcen."
-  ,"directMcpContentNoMatches": "Keine passenden Prompts oder Ressourcen."
-  ,"directMcpContentLoadFailed": "Inhalte dieses MCP-Servers konnten nicht geladen werden."
-  ,"directMcpContentRefresh": "MCP-Inhalte aktualisieren"
-  ,"directMcpContentPreviewTitle": "Vorschau"
-  ,"directMcpContentInsert": "Einfügen"
-  ,"directMcpContentPromptHeading": "MCP-Prompt von {serverName}: {promptName}"
-  ,"@directMcpContentPromptHeading": {"placeholders":{"serverName":{"type":"String"},"promptName":{"type":"String"}}}
-  ,"directMcpContentResourceHeading": "MCP-Ressource von {serverName}: {resourceUri}"
-  ,"@directMcpContentResourceHeading": {"placeholders":{"serverName":{"type":"String"},"resourceUri":{"type":"String"}}}
-  ,"directMcpContentRoleUser": "Benutzer"
-  ,"directMcpContentRoleAssistant": "Assistent"
-  ,"directMcpContentRequestFailed": "Dieser MCP-Inhalt konnte nicht geladen werden. Versuche es erneut."
-  ,"directMcpContentUnsupported": "Dieses Element ist binär oder wird nicht unterstützt. Wähle einen Text-Prompt oder eine Textressource."
-  ,"directMcpContentChanged": "Dieses Element wurde auf dem Server geändert. Aktualisiere und wähle es erneut aus."
-  ,"directMcpContentTooLarge": "Dieser Inhalt ist zu groß zum Einfügen."
-  ,"directMcpContentComposerTooLarge": "Entwurf und Inhalt überschreiten zusammen das Nachrichtenlimit von 256 KiB. Kürze den Entwurf oder den Inhalt und versuche es erneut."
-  ,"directMcpContentLoading": "MCP-Inhalt wird geladen…"
-  ,"directMcpInsecureCredentialsTitle": "Zugangsdaten unverschlüsselt senden?"
-  ,"directMcpInsecureCredentialsMessage": "Dieser Server verwendet unverschlüsseltes HTTP. Dein Bearer-Token, OAuth-Token und deine eigenen Header könnten im Netzwerk gelesen oder verändert werden."
-  ,"directMcpInsecureCredentialsConfirm": "Unverschlüsselt senden"
-  ,"hermesSessionTooLarge": "Diese Unterhaltung ist zu groß, um sie auf diesem Gerät zu laden."
-  ,"hermesSessionNotFound": "Diese Unterhaltung ist auf dem Hermes-Server nicht mehr verfügbar."
-  ,"hermesSessionLoadFailedDetail": "Diese Unterhaltung konnte nicht geladen werden: {detail}"
-  ,"@hermesSessionLoadFailedDetail": {
+  "directMcpServersTitle": "MCP-Server",
+  "directMcpEmptyTitle": "Noch keine MCP-Server",
+  "directMcpReachabilityHelp": "Füge einen Streamable-HTTP-Endpunkt hinzu, den dieses Gerät erreichen kann.",
+  "directMcpEditorTitle": "MCP-Server bearbeiten",
+  "directMcpAddTitle": "MCP-Server hinzufügen",
+  "directMcpName": "Servername",
+  "directMcpEndpoint": "Streamable-HTTP-Endpunkt",
+  "directMcpBearerToken": "Bearer-Token (optional)",
+  "directMcpCustomHeaders": "Eigene Header (optional)",
+  "directMcpCustomHeadersHint": "Einer pro Zeile: Name: Wert",
+  "directMcpTestConnection": "Verbindung testen",
+  "directMcpTesting": "Verbindung wird getestet…",
+  "directMcpTestSucceeded": "{count, plural, =1{Verbunden – 1 Werkzeug gefunden.} other{Verbunden – {count} Werkzeuge gefunden.}}",
+  "directMcpTestFailed": "Die Werkzeuge dieses MCP-Servers konnten nicht abgerufen werden.",
+  "directMcpSaveFailed": "Dieser MCP-Server konnte nicht gespeichert werden.",
+  "directMcpLoadFailed": "MCP-Server konnten nicht aus dem sicheren Speicher geladen werden.",
+  "directMcpMissing": "Dieser MCP-Server existiert nicht mehr.",
+  "directMcpCredentialTransferTitle": "Anmeldedaten mit dem neuen Server verwenden?",
+  "directMcpCredentialTransferMessage": "Dabei werden das Bearer-Token und die eigenen Header an den neuen Server gesendet. Fahre nur fort, wenn du ihm vertraust. „Abbrechen“ speichert den Server ohne Anmeldedaten.",
+  "directMcpCredentialTransferConfirm": "Anmeldedaten verwenden",
+  "directMcpDeleteTitle": "MCP-Server löschen?",
+  "directMcpDeleteMessage": "Dadurch werden {name} und die zugehörigen Anmeldedaten von diesem Gerät entfernt.",
+  "directMcpDeleteFailed": "Dieser MCP-Server konnte nicht gelöscht werden.",
+  "directMcpAuthMode": "Authentifizierung",
+  "directMcpAuthNone": "Keine",
+  "directMcpAuthBearer": "Bearer-Token",
+  "directMcpAuthOAuth": "OAuth",
+  "directMcpOAuthConnect": "Im Browser verbinden",
+  "directMcpOAuthReconnect": "Im Browser neu verbinden",
+  "directMcpOAuthDisconnect": "OAuth trennen",
+  "directMcpOAuthPending": "Warte auf Autorisierung im Browser…",
+  "directMcpOAuthConnected": "OAuth verbunden.",
+  "directMcpOAuthConnectionDetails": "Verbunden mit {issuerHost} · {scopes}",
+  "directMcpOAuthNoScopes": "Keine Scopes gemeldet",
+  "directMcpOAuthConnectFailed": "Dieser MCP-Server konnte nicht per OAuth verbunden werden.",
+  "directMcpOAuthDisconnectFailed": "OAuth konnte für diesen MCP-Server nicht getrennt werden.",
+  "directMcpApprovalTitle": "Werkzeugfreigabe",
+  "directMcpApprovalAllowOnce": "Einmal erlauben",
+  "directMcpApprovalAllowSession": "Für diese Sitzung erlauben",
+  "directMcpApprovalAllowAlways": "Immer erlauben",
+  "directMcpApprovalAlwaysTitle": "Dieses Werkzeug immer erlauben?",
+  "directMcpApprovalAlwaysMessage": "{serverName} darf {toolName} künftig ohne Nachfrage ausführen. Die Freigabe wird automatisch widerrufen, wenn sich das Schema des Werkzeugs ändert.",
+  "@directMcpApprovalAlwaysMessage": {
+    "placeholders": {
+      "serverName": {
+        "type": "String"
+      },
+      "toolName": {
+        "type": "String"
+      }
+    }
+  },
+  "directMcpApprovalSaveFailed": "Diese Freigabe konnte nicht gespeichert werden. Du kannst es erneut versuchen oder eine andere Option wählen.",
+  "directMcpApprovalDeny": "Ablehnen",
+  "directMcpApprovalAllowed": "Einmal erlaubt",
+  "directMcpApprovalAllowedSession": "Für diese Sitzung erlaubt",
+  "directMcpApprovalAllowedAlways": "Immer erlaubt",
+  "directMcpApprovalDenied": "Abgelehnt",
+  "directMcpApprovalExpired": "Freigabe abgelaufen",
+  "directMcpRememberedApprovalsTitle": "Immer erlaubte Werkzeuge",
+  "directMcpRememberedApprovalsSubtitle": "Genau diese Werkzeuge dürfen ohne Nachfrage laufen, solange ihr Server und ihr Eingabeschema unverändert bleiben.",
+  "directMcpRememberedApprovalRevoke": "Widerrufen",
+  "directMcpRememberedApprovalsRevokeAll": "Alle widerrufen",
+  "directMcpRememberedApprovalRevokeFailed": "Die gespeicherte Freigabe konnte nicht widerrufen werden.",
+  "directMcpContentAction": "MCP-Inhalte",
+  "directMcpContentTitle": "MCP-Inhalte",
+  "directMcpContentServer": "MCP-Server",
+  "directMcpContentSearch": "Prompts und Ressourcen suchen",
+  "directMcpContentPrompts": "Prompts",
+  "directMcpContentResources": "Ressourcen",
+  "directMcpContentEmpty": "Dieser Server hat keine Prompts oder Ressourcen.",
+  "directMcpContentNoMatches": "Keine passenden Prompts oder Ressourcen.",
+  "directMcpContentLoadFailed": "Inhalte dieses MCP-Servers konnten nicht geladen werden.",
+  "directMcpContentRefresh": "MCP-Inhalte aktualisieren",
+  "directMcpContentPreviewTitle": "Vorschau",
+  "directMcpContentInsert": "Einfügen",
+  "directMcpContentPromptHeading": "MCP-Prompt von {serverName}: {promptName}",
+  "@directMcpContentPromptHeading": {
+    "placeholders": {
+      "serverName": {
+        "type": "String"
+      },
+      "promptName": {
+        "type": "String"
+      }
+    }
+  },
+  "directMcpContentResourceHeading": "MCP-Ressource von {serverName}: {resourceUri}",
+  "@directMcpContentResourceHeading": {
+    "placeholders": {
+      "serverName": {
+        "type": "String"
+      },
+      "resourceUri": {
+        "type": "String"
+      }
+    }
+  },
+  "directMcpContentRoleUser": "Benutzer",
+  "directMcpContentRoleAssistant": "Assistent",
+  "directMcpContentRequestFailed": "Dieser MCP-Inhalt konnte nicht geladen werden. Versuche es erneut.",
+  "directMcpContentUnsupported": "Dieses Element ist binär oder wird nicht unterstützt. Wähle einen Text-Prompt oder eine Textressource.",
+  "directMcpContentChanged": "Dieses Element wurde auf dem Server geändert. Aktualisiere und wähle es erneut aus.",
+  "directMcpContentTooLarge": "Dieser Inhalt ist zu groß zum Einfügen.",
+  "directMcpContentComposerTooLarge": "Entwurf und Inhalt überschreiten zusammen das Nachrichtenlimit von 256 KiB. Kürze den Entwurf oder den Inhalt und versuche es erneut.",
+  "directMcpContentLoading": "MCP-Inhalt wird geladen…",
+  "directMcpInsecureCredentialsTitle": "Zugangsdaten unverschlüsselt senden?",
+  "directMcpInsecureCredentialsMessage": "Dieser Server verwendet unverschlüsseltes HTTP. Dein Bearer-Token, OAuth-Token und deine eigenen Header könnten im Netzwerk gelesen oder verändert werden.",
+  "directMcpInsecureCredentialsConfirm": "Unverschlüsselt senden",
+  "hermesSessionTooLarge": "Diese Unterhaltung ist zu groß, um sie auf diesem Gerät zu laden.",
+  "hermesSessionNotFound": "Diese Unterhaltung ist auf dem Hermes-Server nicht mehr verfügbar.",
+  "hermesSessionLoadFailedDetail": "Diese Unterhaltung konnte nicht geladen werden: {detail}",
+  "@hermesSessionLoadFailedDetail": {
     "placeholders": {
       "detail": {
         "type": "String"
       }
     }
-  }
-  ,"directBearerDescription": "Sendet die Anmeldedaten im Header Authorization: Bearer. Die meisten OpenAI-kompatiblen Server (llama.cpp, vLLM, LM Studio, Ollama) erwarten das."
-  ,"directApiKeyHeaderAzureOnlyDescription": "Sendet die Anmeldedaten im Header api-key. Nur für Azure OpenAI verwenden; andere OpenAI-kompatible Server erwarten ein Bearer-Token.",
+  },
+  "directBearerDescription": "Sendet die Anmeldedaten im Header Authorization: Bearer. Die meisten OpenAI-kompatiblen Server (llama.cpp, vLLM, LM Studio, Ollama) erwarten das.",
+  "directApiKeyHeaderAzureOnlyDescription": "Sendet die Anmeldedaten im Header api-key. Nur für Azure OpenAI verwenden; andere OpenAI-kompatible Server erwarten ein Bearer-Token.",
   "appleOnDeviceUnavailable": "Apple On-Device ist auf diesem Gerät nicht verfügbar.",
   "applePccContextSize": "Kontext: {tokens} Token",
-  "@applePccContextSize": {"description": "Apple PCC context size label.", "placeholders": {"tokens": {"type": "String"}}},
+  "@applePccContextSize": {
+    "description": "Apple PCC context size label.",
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "applePccCurrentLanguageUnsupported": "Die aktuelle Gerätesprache wird möglicherweise nicht unterstützt.",
   "applePccOnDeviceFallback": "Fallback auf dem Gerät",
   "applePccOnDeviceFallbackSubtitle": "Das kleinere Apple-Modell auf dem Gerät verwenden, wenn PCC nicht erreichbar ist. Anfragen mit Reasoning greifen nie darauf zurück.",
   "applePccQuotaApproaching": "Tageslimit fast erreicht",
   "applePccQuotaReached": "Tageslimit erreicht",
   "applePccQuotaResetsAt": "Zurücksetzung: {time}",
-  "@applePccQuotaResetsAt": {"description": "Apple PCC quota reset time.", "placeholders": {"time": {"type": "String"}}},
+  "@applePccQuotaResetsAt": {
+    "description": "Apple PCC quota reset time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "applePccShowQuotaOptions": "Nutzungsoptionen anzeigen",
   "applePccStatusAvailable": "Verfügbar",
   "applePccUnavailable": "Apple Private Cloud Compute ist auf diesem Gerät nicht verfügbar.",
@@ -3628,7 +3888,14 @@
   "directContextCompactionPickerDescription": "Wähle das Kontextfenster, das Conduit für die automatische Komprimierung verwenden soll.",
   "directContextCompactionTitle": "Kontextkomprimierung",
   "directContextLimit": "Kontextlimit: {tokens}",
-  "@directContextLimit": {"description": "Provider-neutral model context limit label.", "placeholders": {"tokens": {"type": "String"}}},
+  "@directContextLimit": {
+    "description": "Provider-neutral model context limit label.",
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "notificationSystemSettingsDescription": "Berechtigung, Ton und Banner-Optionen für Conduit ändern.",
   "notificationSystemSettingsOpenFailed": "Systemeinstellungen für Mitteilungen konnten nicht geöffnet werden.",
   "notificationTargetsTitle": "Webhook-Ziele",
@@ -3661,7 +3928,13 @@
   "notificationTargetTestFailed": "Die Testbenachrichtigung konnte nicht zugestellt werden.",
   "notificationTargetDelete": "Ziel löschen",
   "notificationTargetDeleteConfirm": "{name} löschen? Dein Server sendet dann keine Benachrichtigungen mehr dorthin.",
-  "@notificationTargetDeleteConfirm": {"placeholders":{"name":{"type":"String"}}},
+  "@notificationTargetDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "notificationSystemSettingsTitle": "Systemeinstellungen für Mitteilungen",
   "proxyAuthSignInAgain": "Erneut über Proxy anmelden",
   "readOnly": "Schreibgeschützt",
@@ -3671,7 +3944,15 @@
   "reasoningEffortModerate": "Mittel",
   "sharedBadge": "Geteilt",
   "sharedFolderOwner": "Geteilt von {name}",
-  "@sharedFolderOwner": {"description": "Owner label on a folder another user shared with this account.", "placeholders": {"name": {"type": "String", "example": "Alex"}}},
+  "@sharedFolderOwner": {
+    "description": "Owner label on a folder another user shared with this account.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
   "transcribingAudio": "Wird transkribiert...",
   "chatTaskProgress": "Aufgaben: {completed} von {total} abgeschlossen",
   "@chatTaskProgress": {
@@ -3691,7 +3972,14 @@
   "chatTaskCancelled": "Abgebrochen",
   "webSearchSettingsFooterAuto": "Wird von Direct-Modellen ohne eigene Websuche verwendet. Die Suche läuft von diesem Gerät aus: Anfragen gehen an DuckDuckGo und, wenn keine Antwort kommt, an Brave, Bing, Mojeek oder Wikipedia. Seiten, die das Modell liest, werden ebenfalls von diesem Gerät abgerufen.",
   "webSearchSettingsFooterEngine": "Wird von Direct-Modellen ohne eigene Websuche verwendet. Die Suche läuft von diesem Gerät aus, und Anfragen gehen nur an {engine}. Seiten, die das Modell liest, werden ebenfalls von diesem Gerät abgerufen.",
-  "@webSearchSettingsFooterEngine": {"placeholders": {"engine": {"type": "String", "example": "DuckDuckGo"}}},
+  "@webSearchSettingsFooterEngine": {
+    "placeholders": {
+      "engine": {
+        "type": "String",
+        "example": "DuckDuckGo"
+      }
+    }
+  },
   "webSearchEngineLabel": "Suchmaschine",
   "webSearchEngineAuto": "Automatisch",
   "webSearchSafeSearchLabel": "Sichere Suche",
@@ -3710,9 +3998,27 @@
   "heldReplyStillRunning": "Der Server arbeitet noch an dieser Antwort. Öffne diesen Chat später erneut, um sie zu sehen.",
   "directContextLimitOllamaNote": "Bei Ollama-Modellen auf deinem eigenen Server ist ein hier gewähltes Limit auch das Kontextfenster, mit dem Ollama das Modell lädt. Ein größeres Fenster braucht mehr Speicher.",
   "directContextCompactionModelCount": "{count, plural, =1{1 Modell} other{{count} Modelle}}",
-  "@directContextCompactionModelCount": {"placeholders": {"count": {"type": "int", "example": "42"}}},
+  "@directContextCompactionModelCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
   "imageViewerPosition": "{current} von {total}",
-  "@imageViewerPosition": {"placeholders": {"current": {"type": "int", "example": "2"}, "total": {"type": "int", "example": "5"}}},
+  "@imageViewerPosition": {
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
   "saveImage": "Bild speichern",
   "imageSaved": "Bild gespeichert",
   "imageSaveFailed": "Das Bild konnte nicht gespeichert werden.",
@@ -3736,11 +4042,17 @@
   },
   "askConduitAction": "Frag Conduit",
   "voiceCallStartTimeout": "Das Starten des Sprachanrufs hat zu lange gedauert. Versuche es erneut.",
-  "@voiceCallStartTimeout": {"description": "Error shown when starting a voice call takes too long."},
+  "@voiceCallStartTimeout": {
+    "description": "Error shown when starting a voice call takes too long."
+  },
   "voiceCallNoSpeech": "Keine Sprache erkannt.",
-  "@voiceCallNoSpeech": {"description": "Message shown when the voice call heard no speech for several tries."},
+  "@voiceCallNoSpeech": {
+    "description": "Message shown when the voice call heard no speech for several tries."
+  },
   "voiceCallFailed": "Der Sprachanruf konnte nicht fortgesetzt werden.",
-  "@voiceCallFailed": {"description": "Generic error shown when a voice call fails for a reason with no specific message."},
+  "@voiceCallFailed": {
+    "description": "Generic error shown when a voice call fails for a reason with no specific message."
+  },
   "personalToolSettings": "Werkzeugeinstellungen",
   "personalToolSettingsDescription": "Deine persönlichen Optionen für die ausgewählten Werkzeuge und das Modell.",
   "personalToolSettingsYours": "Deine Einstellungen",
@@ -3780,7 +4092,15 @@
   "channelMembersAdd": "Mitglieder hinzufügen",
   "channelMembersAddConfirm": "Hinzufügen",
   "channelMembersRemoveMember": "{name} entfernen",
-  "@channelMembersRemoveMember": {"description": "Accessibility label for the button that removes one person from the channel.", "placeholders": {"name": {"type": "String", "example": "Alex"}}},
+  "@channelMembersRemoveMember": {
+    "description": "Accessibility label for the button that removes one person from the channel.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
   "channelMembersChangeFailed": "Die Mitglieder konnten nicht aktualisiert werden. Versuche es erneut.",
   "channelMembersChangeDenied": "Der Server hat diese Änderung nicht erlaubt.",
   "channelMembersChangeNotPermitted": "Du kannst die Mitglieder dieses Kanals nicht verwalten.",
@@ -3851,8 +4171,20 @@
   "folderProjectReadOnly": "Dieser geteilte Ordner ist schreibgeschützt, daher können seine Projekteinstellungen nicht geändert werden.",
   "folderProjectGone": "Dieser Ordner ist nicht mehr verfügbar.",
   "folderProjectModelFallbackNotice": "Das Standardmodell dieses Ordners ist nicht verfügbar, daher wird dein Standardmodell verwendet.",
-  "@folderProjectMoveUp": {"placeholders": {"name": {"type": "String"}}},
-  "@folderProjectRemove": {"placeholders": {"name": {"type": "String"}}},
+  "@folderProjectMoveUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@folderProjectRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTasksTitle": "Geplante Aufgaben",
   "scheduledTasksDescription": "Dein Open-WebUI-Server führt diese Aufgaben nach eigenem Zeitplan aus, auch wenn dieses Telefon offline ist.",
   "scheduledTasksUnavailable": "Geplante Aufgaben sind für dieses Konto auf diesem Server nicht verfügbar.",
@@ -3871,20 +4203,53 @@
   "scheduledTaskStatusActive": "Aktiv",
   "scheduledTaskStatusPaused": "Pausiert",
   "scheduledTaskNextRun": "Nächste Ausführung {time}",
-  "@scheduledTaskNextRun": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduledTaskNextRun": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskNoNextRun": "Keine bevorstehende Ausführung",
   "scheduledTaskLastRun": "Letzte Ausführung {time}",
-  "@scheduledTaskLastRun": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduledTaskLastRun": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskNeverRun": "Noch nie ausgeführt",
   "scheduledTaskScheduleOnce": "Einmalig",
   "scheduledTaskScheduleDaily": "Täglich",
   "scheduledTaskScheduleWeekly": "Wöchentlich",
   "scheduledTaskScheduleOnceSummary": "Einmalig, {date}",
-  "@scheduledTaskScheduleOnceSummary": {"placeholders": {"date": {"type": "String"}}},
+  "@scheduledTaskScheduleOnceSummary": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleDailySummary": "Täglich um {time}",
-  "@scheduledTaskScheduleDailySummary": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduledTaskScheduleDailySummary": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleWeeklySummary": "{days} um {time}",
-  "@scheduledTaskScheduleWeeklySummary": {"placeholders": {"days": {"type": "String"}, "time": {"type": "String"}}},
+  "@scheduledTaskScheduleWeeklySummary": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleCustom": "Benutzerdefinierter Zeitplan",
   "scheduledTaskNewTitle": "Neue geplante Aufgabe",
   "scheduledTaskEditTitle": "Geplante Aufgabe bearbeiten",
@@ -3894,7 +4259,13 @@
   "scheduledTaskModelLabel": "Modell",
   "scheduledTaskModelChoose": "Modell auswählen",
   "scheduledTaskModelUnavailable": "{id} (nicht mehr verfügbar)",
-  "@scheduledTaskModelUnavailable": {"placeholders": {"id": {"type": "String"}}},
+  "@scheduledTaskModelUnavailable": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleLabel": "Zeitplan",
   "scheduledTaskTimeLabel": "Uhrzeit",
   "scheduledTaskDateLabel": "Datum",
@@ -3936,7 +4307,13 @@
   "scheduledTaskOpenResultFailed": "Dieses Ergebnis konnte nicht geöffnet werden.",
   "scheduledTaskDelete": "Aufgabe löschen",
   "scheduledTaskDeleteConfirm": "{name} wird auf dem Server nicht mehr ausgeführt, und der Ausführungsverlauf wird entfernt.",
-  "@scheduledTaskDeleteConfirm": {"placeholders": {"name": {"type": "String"}}},
+  "@scheduledTaskDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskChangeFailed": "Diese Aufgabe konnte nicht geändert werden.",
   "scheduledTaskTerminalKept": "An diese Aufgabe ist ein Terminal angehängt. Es bleibt beim Bearbeiten erhalten.",
   "scheduledTaskPromptSection": "Anweisungen",
@@ -3949,12 +4326,27 @@
   "queuedDraftFileFailed": "Eine Datei wurde nicht hochgeladen. Versuche es erneut oder entferne sie.",
   "queuedDraftsSendFailed": "Die Nachrichten in der Warteschlange konnten nicht gesendet werden. Sie bleiben in der Warteschlange.",
   "queuedDraftsSending": "Nachrichten aus der Warteschlange werden gesendet …",
-  "@queuedDraftsCount": {"placeholders": {"count": {"type": "int"}}},
+  "@queuedDraftsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "calendarTitle": "Kalender",
   "calendarUnavailable": "Der Kalender ist für dieses Konto auf diesem Server nicht verfügbar.",
   "calendarTimezoneNote": "Die Zeiten werden in der Zeitzone dieses Geräts angezeigt.",
   "calendarRangeLabel": "{start} – {end}",
-  "@calendarRangeLabel": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+  "@calendarRangeLabel": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
   "calendarToday": "Heute",
   "calendarEmpty": "Keine Termine in diesem Zeitraum.",
   "calendarLoadFailed": "Der Kalender konnte nicht geladen werden.",
@@ -3981,9 +4373,21 @@
   "calendarEventDelete": "Löschen",
   "calendarEventDeleteSeries": "Serie löschen",
   "calendarEventDeleteConfirm": "{title} löschen? Dies kann nicht rückgängig gemacht werden.",
-  "@calendarEventDeleteConfirm": {"placeholders": {"title": {"type": "String"}}},
+  "@calendarEventDeleteConfirm": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "calendarEventDeleteSeriesConfirm": "{title} und alle Wiederholungen löschen? Dies kann nicht rückgängig gemacht werden.",
-  "@calendarEventDeleteSeriesConfirm": {"placeholders": {"title": {"type": "String"}}},
+  "@calendarEventDeleteSeriesConfirm": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "calendarEventDeleteFailed": "Dieser Termin konnte nicht gelöscht werden.",
   "calendarEventLoadFailed": "Dieser Termin konnte nicht zum Bearbeiten geöffnet werden.",
   "calendarEventReadOnly": "Du kannst diesen Termin nicht ändern. Eine Einladung kannst du aber weiterhin beantworten.",
@@ -4016,7 +4420,13 @@
   "calendarAddPeople": "Personen hinzufügen",
   "calendarInvitedPerson": "Eingeladene Person",
   "calendarRemovePerson": "{name} entfernen",
-  "@calendarRemovePerson": {"placeholders": {"name": {"type": "String"}}},
+  "@calendarRemovePerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "calendarAttendeesNote": "Eingeladene Personen antworten selbst. Ihre Antworten bleiben erhalten, wenn du die Liste änderst.",
   "calendarNoWritableCalendar": "Du hast keinen Kalender, dem du Termine hinzufügen kannst. Erstelle einen Kalender, um fortzufahren.",
   "calendarTitleRequired": "Gib einen Titel ein.",
@@ -4595,7 +5005,13 @@
   "libreChatMemoryUsage": "{used} von {limit} Tokens verwendet",
   "hermesReadOnlySessionNotice": "Dieser Chat wurde in einer anderen Hermes-App begonnen. Du kannst ihn hier lesen, aber Hermes lässt Conduit nur in Chats antworten, die Conduit begonnen hat.",
   "hermesReadOnlySessionNoticeFrom": "Dieser Chat wurde in {source} begonnen. Du kannst ihn hier lesen, aber Hermes lässt Conduit nur in Chats antworten, die Conduit begonnen hat.",
-  "@hermesReadOnlySessionNoticeFrom": {"placeholders": {"source": {"type": "String"}}},
+  "@hermesReadOnlySessionNoticeFrom": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
   "hermesContinueInCopy": "In einer Kopie fortsetzen",
   "hermesContinueInCopyFailed": "Dieser Chat konnte nicht kopiert werden. Versuche es erneut.",
   "hermesContinueHere": "Hier fortsetzen",
@@ -4616,7 +5032,16 @@
   "hermesUndoLastTurnFailed": "Der letzte Nachrichtenaustausch konnte nicht rückgängig gemacht werden. Versuche es erneut.",
   "hermesArchivedLoadError": "Archivierte Chats konnten nicht geladen werden.",
   "hermesClarifyProgress": "{answered} von {total} erledigt",
-  "@hermesClarifyProgress": {"placeholders": {"answered": {"type": "int"}, "total": {"type": "int"}}},
+  "@hermesClarifyProgress": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "hermesClarifySendFailed": "Deine Antworten konnten nicht gesendet werden. Versuche es erneut.",
   "hermesClarifyAlreadySettled": "Diese Frage wurde bereits anderswo beantwortet oder ist abgelaufen, daher wurde deine Antwort nicht gesendet.",
   "hermesClarifyAnswerOrSkip": "Beantworte oder überspringe jede Frage.",
@@ -4625,35 +5050,117 @@
   "hermesClarifySkipped": "Übersprungen",
   "hermesClarifyRecommended": "Empfohlen",
   "hermesChangedFiles": "{count, plural, =1{1 Datei geändert} other{{count} Dateien geändert}}",
-  "@hermesChangedFiles": {"placeholders": {"count": {"type": "int"}}},
+  "@hermesChangedFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesChangedFilesMore": "{count, plural, =1{1 weitere Datei} other{{count} weitere Dateien}}",
-  "@hermesChangedFilesMore": {"placeholders": {"count": {"type": "int"}}},
+  "@hermesChangedFilesMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesDiffUnnamedFile": "Geänderte Datei",
   "hermesDiffLineCounts": "Zeilen hinzugefügt: {added}, entfernt: {removed}",
-  "@hermesDiffLineCounts": {"placeholders": {"added": {"type": "int"}, "removed": {"type": "int"}}},
+  "@hermesDiffLineCounts": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "removed": {
+        "type": "int"
+      }
+    }
+  },
   "hermesApprovalSpentOfLimit": "Etwa {spent} von {limit} verbraucht",
-  "@hermesApprovalSpentOfLimit": {"placeholders": {"spent": {"type": "String"}, "limit": {"type": "String"}}},
+  "@hermesApprovalSpentOfLimit": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
   "hermesApprovalSpent": "Etwa {spent} verbraucht",
-  "@hermesApprovalSpent": {"placeholders": {"spent": {"type": "String"}}},
+  "@hermesApprovalSpent": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      }
+    }
+  },
   "hermesApprovalSpendLimit": "Limit {limit}",
-  "@hermesApprovalSpendLimit": {"placeholders": {"limit": {"type": "String"}}},
+  "@hermesApprovalSpendLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
   "hermesApprovalOverLimit": "Dieser Aufruf überschreitet das Ausgabenlimit dieses Chats. Du kannst ihn nur einmal erlauben.",
   "hermesApprovalCost": "Geschätzte Kosten: {cost}",
-  "@hermesApprovalCost": {"placeholders": {"cost": {"type": "String"}}},
+  "@hermesApprovalCost": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
   "hermesPlanTitle": "Plan",
   "hermesPlanProgress": "{done} von {total} erledigt",
-  "@hermesPlanProgress": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "@hermesPlanProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "hermesPlanShow": "Plan anzeigen",
   "hermesPlanHide": "Plan ausblenden",
   "hermesContextUsage": "Kontext & Nutzung",
   "hermesContextWindow": "Kontextfenster",
   "hermesContextUsed": "{used} von {max} Tokens",
-  "@hermesContextUsed": {"placeholders": {"used": {"type": "String", "example": "32,768"}, "max": {"type": "String", "example": "131,072"}}},
+  "@hermesContextUsed": {
+    "placeholders": {
+      "used": {
+        "type": "String",
+        "example": "32,768"
+      },
+      "max": {
+        "type": "String",
+        "example": "131,072"
+      }
+    }
+  },
   "hermesContextPercentFull": "{percent} % belegt",
-  "@hermesContextPercentFull": {"placeholders": {"percent": {"type": "int", "example": "25"}}},
+  "@hermesContextPercentFull": {
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "25"
+      }
+    }
+  },
   "hermesContextEstimatedNote": "Geschätzt",
   "hermesContextRequestEstimate": "Etwa {tokens} Tokens pro Anfrage",
-  "@hermesContextRequestEstimate": {"placeholders": {"tokens": {"type": "String", "example": "13,036"}}},
+  "@hermesContextRequestEstimate": {
+    "placeholders": {
+      "tokens": {
+        "type": "String",
+        "example": "13,036"
+      }
+    }
+  },
   "hermesContextNoWindow": "Diese Verbindung meldet kein Kontextfenster.",
   "hermesContextBreakdown": "Was es füllt",
   "hermesContextSystemPrompt": "Systemprompt",
@@ -4677,19 +5184,65 @@
   "hermesContextGaugeMonth": "Dieser Monat",
   "hermesContextGaugeTopTier": "Top-Modelle",
   "hermesContextUsedPercent": "{percent} % verbraucht",
-  "@hermesContextUsedPercent": {"placeholders": {"percent": {"type": "int", "example": "63"}}},
+  "@hermesContextUsedPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "63"
+      }
+    }
+  },
   "hermesContextResets": "Zurücksetzung: {time}",
-  "@hermesContextResets": {"placeholders": {"time": {"type": "String", "example": "3:00 PM"}}},
+  "@hermesContextResets": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3:00 PM"
+      }
+    }
+  },
   "hermesContextLeftOf": "{remaining} von {total} übrig",
-  "@hermesContextLeftOf": {"placeholders": {"remaining": {"type": "String", "example": "$12.00"}, "total": {"type": "String", "example": "$20.00"}}},
+  "@hermesContextLeftOf": {
+    "placeholders": {
+      "remaining": {
+        "type": "String",
+        "example": "$12.00"
+      },
+      "total": {
+        "type": "String",
+        "example": "$20.00"
+      }
+    }
+  },
   "hermesContextRenews": "Verlängerung: {date}",
-  "@hermesContextRenews": {"placeholders": {"date": {"type": "String", "example": "Dec 1"}}},
+  "@hermesContextRenews": {
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Dec 1"
+      }
+    }
+  },
   "hermesContextTopUp": "Aufgeladenes Guthaben",
   "hermesContextRateLimited": "Ratenlimit erreicht",
   "hermesContextRateLimitedUntil": "Ratenlimit bis {time}",
-  "@hermesContextRateLimitedUntil": {"placeholders": {"time": {"type": "String", "example": "3:00 PM"}}},
+  "@hermesContextRateLimitedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3:00 PM"
+      }
+    }
+  },
   "hermesContextUsageLevel": "Verbrauch dieses Modells: {level}",
-  "@hermesContextUsageLevel": {"placeholders": {"level": {"type": "String", "example": "medium"}}},
+  "@hermesContextUsageLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "example": "medium"
+      }
+    }
+  },
   "hermesContextLevelFree": "kostenlos",
   "hermesContextLevelLow": "niedrig",
   "hermesContextLevelMedium": "mittel",
@@ -4700,9 +5253,31 @@
   "hermesContextCompactNow": "Jetzt komprimieren",
   "hermesContextCompacted": "Chat komprimiert.",
   "hermesContextCompactedTokens": "Tokens: ~{before} → ~{after}",
-  "@hermesContextCompactedTokens": {"placeholders": {"before": {"type": "String", "example": "12,351"}, "after": {"type": "String", "example": "4,020"}}},
+  "@hermesContextCompactedTokens": {
+    "placeholders": {
+      "before": {
+        "type": "String",
+        "example": "12,351"
+      },
+      "after": {
+        "type": "String",
+        "example": "4,020"
+      }
+    }
+  },
   "hermesContextCompactedMessages": "Nachrichten: {before} → {after}",
-  "@hermesContextCompactedMessages": {"placeholders": {"before": {"type": "int", "example": "24"}, "after": {"type": "int", "example": "8"}}},
+  "@hermesContextCompactedMessages": {
+    "placeholders": {
+      "before": {
+        "type": "int",
+        "example": "24"
+      },
+      "after": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
   "hermesContextCompactUnchanged": "Noch nichts zu komprimieren.",
   "hermesContextCompactRefused": "Unverändert gelassen: Eine Zusammenfassung wäre länger als die Nachrichten, die sie ersetzt.",
   "hermesContextCompactAborted": "Komprimierung fehlgeschlagen. Es wurden keine Nachrichten entfernt.",
@@ -4734,21 +5309,54 @@
   "hermesErrorBlocking": "Blockiert, bis das behoben ist",
   "hermesErrorDegraded": "Du kannst weiterchatten",
   "hermesErrorResetsAt": "Wird um {time} zurückgesetzt",
-  "@hermesErrorResetsAt": {"placeholders": {"time": {"type": "String", "example": "3:00 PM"}}},
+  "@hermesErrorResetsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3:00 PM"
+      }
+    }
+  },
   "hermesErrorPartialKept": "Die bisherige Antwort bleibt oben erhalten.",
   "hermesErrorContinue": "Fortsetzen",
   "hermesErrorCompact": "Chat komprimieren",
   "hermesErrorSwitchModel": "Zu {model} wechseln",
-  "@hermesErrorSwitchModel": {"placeholders": {"model": {"type": "String", "example": "Hermes 4 70B"}}},
+  "@hermesErrorSwitchModel": {
+    "placeholders": {
+      "model": {
+        "type": "String",
+        "example": "Hermes 4 70B"
+      }
+    }
+  },
   "hermesErrorOpenProviderSettings": "{provider}-Einstellungen öffnen",
-  "@hermesErrorOpenProviderSettings": {"placeholders": {"provider": {"type": "String", "example": "OpenRouter"}}},
+  "@hermesErrorOpenProviderSettings": {
+    "placeholders": {
+      "provider": {
+        "type": "String",
+        "example": "OpenRouter"
+      }
+    }
+  },
   "hermesErrorOpenBilling": "Abrechnung öffnen",
   "hermesErrorUseCredits": "Guthaben verwenden",
   "hermesErrorActionFailed": "Das hat nicht geklappt. Versuche es erneut.",
   "hermesBackgroundAgentCount": "{count, plural, =1{1 Agent} other{{count} Agenten}}",
-  "@hermesBackgroundAgentCount": {"placeholders": {"count": {"type": "int"}}},
+  "@hermesBackgroundAgentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesBackgroundProcessCount": "{count, plural, =1{1 Prozess} other{{count} Prozesse}}",
-  "@hermesBackgroundProcessCount": {"placeholders": {"count": {"type": "int"}}},
+  "@hermesBackgroundProcessCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesBackgroundWorkShow": "Hintergrundarbeit anzeigen",
   "hermesBackgroundWorkTitle": "Hintergrundarbeit",
   "hermesBackgroundWorkEmpty": "Im Hintergrund läuft nichts.",
@@ -4756,7 +5364,13 @@
   "hermesBackgroundProcesses": "Prozesse",
   "hermesSubagentQueued": "in der Warteschlange",
   "hermesSubagentLastTool": "letztes Tool: {tool}",
-  "@hermesSubagentLastTool": {"placeholders": {"tool": {"type": "String"}}},
+  "@hermesSubagentLastTool": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
   "hermesSubagentFinished": "Dieser Agent ist fertig.",
   "hermesSubagentOutput": "Live-Ausgabe",
   "hermesSubagentNoOutput": "Noch keine Ausgabe.",
@@ -4773,11 +5387,23 @@
   "hermesProcessKillLabel": "Prozess beenden",
   "hermesProcessKillTitle": "Diesen Prozess beenden?",
   "hermesProcessKillMessage": "Hermes versucht, diesen Befehl und alles, was er gestartet hat, zu stoppen:\n{command}\nManche Prozesse laufen möglicherweise weiter.",
-  "@hermesProcessKillMessage": {"placeholders": {"command": {"type": "String"}}},
+  "@hermesProcessKillMessage": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
   "hermesProcessKilled": "Prozess beendet.",
   "hermesProcessAlreadyStopped": "Er war bereits beendet.",
   "hermesProcessKillFailed": "Beenden fehlgeschlagen: {error}",
-  "@hermesProcessKillFailed": {"placeholders": {"error": {"type": "String"}}},
+  "@hermesProcessKillFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "modelPickerCodingAgents": "Coding-Agenten",
   "modelControlServiceTier": "Service-Stufe",
   "scheduledTaskWorkingFolderLabel": "Arbeitsordner",
@@ -5121,7 +5747,7 @@
   },
   "hermesShowScheduledRuns": "Geplante Ausführungen zeigen",
   "hermesShowScheduledRunsDescription": "Jede Ausführung eines geplanten Agenten startet einen eigenen Chat. Schalte dies aus, um diese Chats aus der Hermes-Liste herauszulassen. Angeheftete bleiben.",
-  "hermesScheduledRunsHidden": "{count, plural, =1{1 geplante Ausführung ausgeblendet} other{{count} geplante Ausführungen ausgeblendet}}",
+  "hermesScheduledRunsHidden": "{count, plural, one{1 geplante Ausführung ausgeblendet} other{{count} geplante Ausführungen ausgeblendet}}",
   "@hermesScheduledRunsHidden": {
     "placeholders": {
       "count": {
@@ -5392,7 +6018,19 @@
   "labsTitle": "Labor",
   "labsArchivedChats": "Native archivierte Chats",
   "labsFooter": "Probiere native Versionen einiger Bildschirme aus. Sie können sich ändern oder wegfallen. Hermes-Sitzungen behalten ihre eigene Liste „Archiviert“.",
+  "labsChatList": "Native Chatliste",
+  "labsChatListFooter": "Diese Chatliste ist neu. Im Hermes-Verlauf fehlen noch „Geplante Agenten“, „Bots“, „Räume“ und „Verbindung wechseln“; schalte dies aus, um sie zurückzubekommen. Solange Hermes dein einziges Backend ist, bleibt die Seitenleiste, wie sie ist.",
+  "chatListSectionExpanded": "Erweitert",
+  "chatListSectionCollapsed": "Reduziert",
   "archivedChatsEmpty": "Keine archivierten Chats",
+  "chatShowEarlier": "Frühere anzeigen",
+  "chatShowEarlierFailed": "Ältere Nachrichten konnten nicht geladen werden. Versuche es erneut.",
+  "@chatShowEarlier": {
+    "description": "Button at the top of a chat transcript that loads an older page of messages."
+  },
+  "memoryServerOff": "Erinnerungen sind auf diesem Server ausgeschaltet.",
+  "ttsVoiceRequiresNetwork": "Erfordert Netzwerk",
+  "voiceCallPowerSaveBlocked": "Der Energiesparmodus blockiert möglicherweise die Spracherkennung auf dem Gerät. Schalte den Energiesparmodus aus oder stelle Sprache-zu-Text auf Server um.",
   "largeResponseSafeMode": "Lange Antwort · Nur-Text-Ansicht (Verlauf bleibt erhalten)",
   "largeResponseFirstPage": "Erste",
   "largeResponseLatestPage": "Neueste"

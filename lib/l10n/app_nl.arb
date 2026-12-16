@@ -31,7 +31,13 @@
   "buyMeACoffeeSubtitle": "Doe een eenmalige donatie om bedankt te zeggen.",
   "releaseNotesTitle": "Nieuw",
   "releaseNotesAnnouncementTitle": "Nieuw in {version}",
-  "@releaseNotesAnnouncementTitle": {"placeholders": {"version": {"type": "String"}}},
+  "@releaseNotesAnnouncementTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "releaseNotesLearnMore": "Meer informatie",
   "releaseNotesReviewButton": "Beoordeel Conduit",
   "releaseNotesDoneButton": "Gereed",
@@ -392,7 +398,9 @@
   "appCustomizationSubtitle": "Thema, taal, stem en quick actions",
   "quickActionsDescription": "Snelkoppelingen in chat",
   "messageActionsAutomatic": "Automatische acties",
-  "@messageActionsAutomatic": {"description": "Toggle for choosing response actions automatically from the actions eligible for each message."},
+  "@messageActionsAutomatic": {
+    "description": "Toggle for choosing response actions automatically from the actions eligible for each message."
+  },
   "messageActionsTitle": "Berichtacties",
   "messageActionsDescription": "Kies welke acties onder antwoorden verschijnen. Versleep ingeschakelde acties om de volgorde te wijzigen. Andere acties blijven onder Meer.",
   "messageActionsInline": "Onder antwoorden",
@@ -1200,9 +1208,24 @@
   "chatSettingErrorNotANumber": "Voer een getal in.",
   "chatSettingErrorNotAWholeNumber": "Voer een geheel getal in.",
   "chatSettingErrorRange": "Voer een waarde van {min} tot {max} in.",
-  "@chatSettingErrorRange": {"placeholders": {"min": {"type": "String"}, "max": {"type": "String"}}},
+  "@chatSettingErrorRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "chatSettingErrorMinimum": "Voer {min} of meer in.",
-  "@chatSettingErrorMinimum": {"placeholders": {"min": {"type": "String"}}},
+  "@chatSettingErrorMinimum": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
   "chatSettingErrorNotJson": "Voer een woord zoals json of een geldig JSON-schema in.",
   "chatSettingErrorNotAChoice": "Kies een ondersteunde waarde.",
   "personalConnectionsTitle": "Persoonlijke verbindingen",
@@ -1263,13 +1286,21 @@
   "sidebarNotesTab": "Notities",
   "sidebarChannelsTab": "Kanalen",
   "sidebarResizeHandle": "Breedte van zijbalk wijzigen",
-  "@sidebarResizeHandle": {"description": "Accessibility label for the draggable tablet sidebar divider."},
+  "@sidebarResizeHandle": {
+    "description": "Accessibility label for the draggable tablet sidebar divider."
+  },
   "sidebarResizeResetHint": "Tik dubbel om de breedte van de zijbalk te herstellen",
-  "@sidebarResizeResetHint": {"description": "Accessibility hint for resetting the tablet sidebar width."},
+  "@sidebarResizeResetHint": {
+    "description": "Accessibility hint for resetting the tablet sidebar width."
+  },
   "sidebarWidthValue": "{width} punten",
   "@sidebarWidthValue": {
     "description": "Accessibility value describing the current tablet sidebar width.",
-    "placeholders": {"width": {"type": "int"}}
+    "placeholders": {
+      "width": {
+        "type": "int"
+      }
+    }
   },
   "closeSidebar": "Zijbalk sluiten",
   "terminalSelectServer": "Selecteer een terminalserver",
@@ -2235,7 +2266,9 @@
   },
   "workspaceModelBaseModelNone": "Geen (aangepast)",
   "workspaceModelBaseModelRequired": "Kies een basismodel.",
-  "@workspaceModelBaseModelRequired": {"description": "Validation shown when a non-admin model create or protected edit has no base model."},
+  "@workspaceModelBaseModelRequired": {
+    "description": "Validation shown when a non-admin model create or protected edit has no base model."
+  },
   "@workspaceModelBaseModelNone": {
     "description": "Base-model option meaning no base model is used."
   },
@@ -3087,7 +3120,13 @@
   "workspaceToolManifestFunding": "Financiering: {url}",
   "workspaceToolSpecs": "Gegenereerde specificaties",
   "workspaceToolFunctionCount": "{count, plural, =1{1 functie} other{{count} functies}}",
-  "@workspaceToolFunctionCount": {"placeholders":{"count":{"type":"int"}}},
+  "@workspaceToolFunctionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "workspaceToolSpecsEmpty": "Er zijn geen specificaties voor deze tool gegenereerd.",
   "workspaceToolIncompatible": "Deze tool vereist Open WebUI v{required}, maar de server draait v{current}. Werk de server bij om op te slaan.",
   "workspaceToolValves": "Kleppen",
@@ -3140,11 +3179,17 @@
   "hermesApprovalRequired": "Toestemming vereist",
   "hermesApprovalFallback": "De agent vraagt toestemming om door te gaan.",
   "openWebUiPromptOther": "Anders",
-  "@openWebUiPromptOther": {"description": "Label for a free-form answer to an Open WebUI ask-user question."},
+  "@openWebUiPromptOther": {
+    "description": "Label for a free-form answer to an Open WebUI ask-user question."
+  },
   "openWebUiPromptAnswerHint": "Typ je antwoord",
-  "@openWebUiPromptAnswerHint": {"description": "Placeholder for a free-form Open WebUI ask-user answer."},
+  "@openWebUiPromptAnswerHint": {
+    "description": "Placeholder for a free-form Open WebUI ask-user answer."
+  },
   "openWebUiPromptSubmit": "Indienen",
-  "@openWebUiPromptSubmit": {"description": "Action that submits all answers to an Open WebUI ask-user prompt."},
+  "@openWebUiPromptSubmit": {
+    "description": "Action that submits all answers to an Open WebUI ask-user prompt."
+  },
   "hermesApprovalApproved": "Goedgekeurd ✓",
   "hermesApprovalDenied": "Geweigerd",
   "hermesApprovalApproveAction": "Goedkeuren",
@@ -3171,6 +3216,8 @@
   "hermesConversationsTitle": "Gesprekken",
   "hermesBotsTitle": "Bots",
   "hermesConversationsLoadError": "Kan Hermes-gesprekken niet laden.\nControleer de verbinding in Instellingen → Hermes Agent.",
+  "hermesSearchTitlesOnlyNoServerSearch": "Deze Hermes-verbinding kan niet in chats zoeken, dus alleen chattitels worden doorzocht.",
+  "hermesSearchTitlesOnlyUnreachable": "Hermes-zoeken is nu niet bereikbaar, dus alleen de titels van al geladen chats worden doorzocht.",
   "hermesSchedulesLoading": "Planningen laden…",
   "hermesSchedulesUnavailable": "Planningen niet beschikbaar",
   "hermesNoSchedulesYet": "Geen planningen",
@@ -3207,7 +3254,14 @@
   "openWebUiDirectConnectionsUnavailable": "Open WebUI-verbindingen zijn niet beschikbaar.",
   "directConnectionNoLongerExists": "Deze verbinding bestaat niet meer.",
   "openWebUiDirectConnectionDeleteMessage": "Hiermee verwijder je {name} uit je Open WebUI-account en uit andere clients waarop je bent aangemeld.",
-  "@openWebUiDirectConnectionDeleteMessage": {"description":"Confirmation message shown before deleting an Open WebUI-synced direct connection.","placeholders":{"name":{"type":"String"}}},
+  "@openWebUiDirectConnectionDeleteMessage": {
+    "description": "Confirmation message shown before deleting an Open WebUI-synced direct connection.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "addDirectConnection": "Verbinding toevoegen",
   "editDirectConnection": "Verbinding bewerken",
   "directConnectionName": "Naam van verbinding",
@@ -3253,7 +3307,9 @@
   "directCustomHeaders": "Aangepaste headers",
   "directManualModelIds": "Handmatige model-ID’s",
   "directManualModelIdsDescription": "Optioneel. Voer één ID per regel in als de server de modellen niet kan weergeven.",
-  "@directManualModelIdsDescription": {"placeholders":{}},
+  "@directManualModelIdsDescription": {
+    "placeholders": {}
+  },
   "directModelIdPrefix": "Voorvoegsel voor model-ID",
   "directModelIdPrefixDescription": "Optioneel. Voegt een zichtbare naamruimte toe, zoals studio.model-name, zonder de model-ID te wijzigen die naar de aanbieder gaat.",
   "directModelTags": "Modeltags",
@@ -3346,7 +3402,13 @@
   "hermesMemoryKeyShortDescription": "Houdt het langetermijngeheugen van de agent aan jou gekoppeld. Laat leeg zodat Conduit een sleutel maakt.",
   "hermesConnectAction": "Hermes verbinden",
   "hermesToolCount": "{count, plural, =1{1 hulpmiddel} other{{count} hulpmiddelen}}",
-  "@hermesToolCount": {"placeholders":{"count":{"type":"int"}}},
+  "@hermesToolCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesNoToolsets": "De server heeft geen toolsets gemeld.",
   "hermesToolsetsNewSessions": "Wijzigingen gelden voor nieuwe Hermes-sessies. Bestaande chats behouden hun huidige tools.",
   "hermesServerStatusTitle": "Serverstatus",
@@ -3363,6 +3425,8 @@
   "hermesAuthNative": "Systeemeigen",
   "hermesAuthDashboard": "Dashboard",
   "hermesNativeSignIn": "Aanmelden met Hermes",
+  "hermesSwitchToNativeSignIn": "Overschakelen naar Aanmelden met Hermes",
+  "hermesNativeSignInOffer": "Deze server biedt ook Aanmelden met Hermes, dat rechtstreeks verbindt in plaats van via de dashboardpagina. Je meldt je nog één keer aan; de chats en instellingen van deze verbinding blijven behouden.",
   "hermesDashboardSignIn": "Dashboard-aanmelding openen",
   "hermesGatewayAccessHeaders": "Gateway-toegangsheaders",
   "hermesGatewayAccessHeadersHelp": "Optionele headers voor een beveiligd Hermes-dashboard.",
@@ -3388,7 +3452,13 @@
   "hermesJobStopUnsupported": "Werk Hermes bij om lopende taken te stoppen.",
   "hermesJobRunning": "Loopt nu",
   "hermesJobLastCancelled": "Laatste uitvoering gestopt: {reason}",
-  "@hermesJobLastCancelled": {"placeholders": {"reason": {"type": "String"}}},
+  "@hermesJobLastCancelled": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "hermesJobLastCancelledNoReason": "Laatste uitvoering gestopt",
   "hermesJobCatchUpLabel": "Gemiste uitvoeringen",
   "hermesJobCatchUpHint": "Wat er gebeurt met uitvoeringen die zijn gemist terwijl Hermes niet draaide.",
@@ -3401,9 +3471,21 @@
   "hermesJobDeliverBotChats": "Botchats",
   "hermesJobDeliverGroupChats": "Groepschats",
   "hermesJobDeliverBotChat": "Botchat: {name}",
-  "@hermesJobDeliverBotChat": {"placeholders": {"name": {"type": "String"}}},
+  "@hermesJobDeliverBotChat": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hermesJobDeliverGroupChat": "Groepschat: {name}",
-  "@hermesJobDeliverGroupChat": {"placeholders": {"name": {"type": "String"}}},
+  "@hermesJobDeliverGroupChat": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hermesJobDeliverNeedsHomeChannel": "Stel eerst een thuiskanaal in Hermes in.",
   "hermesJobDeliverRoomHint": "Groepschats wekken alleen de bots die de taak via @ vermeldt.",
   "hermesRoomsTitle": "Ruimtes",
@@ -3416,11 +3498,24 @@
   "hermesRoomScheduled": "Gepland",
   "hermesRoomEveryone": "Iedereen",
   "hermesRoomBotCount": "{count, plural, =1{1 bot} other{{count} bots}}",
-  "@hermesRoomBotCount": {"placeholders": {"count": {"type": "int", "example": "2"}}},
+  "@hermesRoomBotCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
   "hermesRoomWorking": "bezig",
   "hermesRoomWaiting": "wacht",
   "hermesRoomQuiet": "stil sinds {elapsed}",
-  "@hermesRoomQuiet": {"placeholders": {"elapsed": {"type": "String"}}},
+  "@hermesRoomQuiet": {
+    "placeholders": {
+      "elapsed": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomNeedsYou": "Wacht op je antwoord",
   "hermesRoomTurnFailed": "Beurt mislukt",
   "hermesRoomTurnCancelled": "Beurt geannuleerd",
@@ -3431,29 +3526,85 @@
   "hermesRoomAuthorityLost": "Een andere gateway heeft deze ruimte overgenomen",
   "hermesRoomWorkLimit": "Beurtlimiet bereikt",
   "hermesRoomRoutedTo": "Toegewezen aan {names}",
-  "@hermesRoomRoutedTo": {"placeholders": {"names": {"type": "String"}}},
+  "@hermesRoomRoutedTo": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomRoutedEveryone": "Toegewezen aan iedereen",
   "hermesRoomRoutedFallback": "Kon niet kiezen wie antwoordt, dus iedereen antwoordt",
   "hermesRoomAssigned": "{lead} gaf dit aan {names}",
-  "@hermesRoomAssigned": {"placeholders": {"lead": {"type": "String"}, "names": {"type": "String"}}},
+  "@hermesRoomAssigned": {
+    "placeholders": {
+      "lead": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomLeadTaking": "{lead} neemt dit op zich",
-  "@hermesRoomLeadTaking": {"placeholders": {"lead": {"type": "String"}}},
+  "@hermesRoomLeadTaking": {
+    "placeholders": {
+      "lead": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomContinued": "Voortgezet",
   "hermesRoomHandoff": "{from} vroeg {to}",
-  "@hermesRoomHandoff": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "@hermesRoomHandoff": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomPaused": "{count, plural, =1{Gepauzeerd na 1 bericht} other{Gepauzeerd na {count} berichten}}",
-  "@hermesRoomPaused": {"placeholders": {"count": {"type": "int", "example": "2"}}},
+  "@hermesRoomPaused": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
   "hermesRoomRetryPrompt": "De beurt van {name} eindigde zonder duidelijk resultaat.",
-  "@hermesRoomRetryPrompt": {"placeholders": {"name": {"type": "String"}}},
+  "@hermesRoomRetryPrompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomLoadFailed": "Kan deze ruimte niet laden.",
   "hermesRoomRefreshFailed": "Kan de ruimte niet vernieuwen.",
   "hermesRoomGone": "Deze ruimte is niet meer beschikbaar.",
   "hermesRoomNotRunning": "Hermes voert deze ruimte nu niet uit, dus er kunnen geen berichten in.",
   "hermesRoomSendUnclear": "Hermes heeft het bericht niet bevestigd. Stuur het opnieuw; het wordt niet dubbel geplaatst.",
   "hermesRoomStoppedCount": "{count, plural, =0{Er liep niets} =1{1 taak gestopt} other{{count} taken gestopt}}",
-  "@hermesRoomStoppedCount": {"placeholders": {"count": {"type": "int", "example": "2"}}},
+  "@hermesRoomStoppedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
   "hermesRoomRefused": "Hermes weigerde: {reason}",
-  "@hermesRoomRefused": {"placeholders": {"reason": {"type": "String"}}},
+  "@hermesRoomRefused": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomActionFailed": "Dat werkte niet. Probeer het opnieuw.",
   "hermesRoomInfoTitle": "Ruimte-info",
   "hermesRoomPurpose": "Doel",
@@ -3473,7 +3624,13 @@
   "hermesRoomStopWork": "Al het werk stoppen",
   "hermesRoomDisband": "Ruimte opheffen",
   "hermesRoomDisbandTitle": "„{name}” opheffen?",
-  "@hermesRoomDisbandTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@hermesRoomDisbandTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomDisbandMessage": "Het werk stopt en de ruimte is voorgoed weg.",
   "hermesRoomRenameTitle": "Ruimte hernoemen",
   "hermesApprovalAllowOnce": "Eenmaal toestaan",
@@ -3498,12 +3655,20 @@
   "hermesTurnControlsUnsupported": "Werk Hermes bij om veilige beurtbediening in te schakelen.",
   "sidebarHermesTab": "Hermes",
   "markdownShowMoreLines": "{count, plural, =1{Toon nog 1 regel} other{Toon nog {count} regels}}",
-  "@markdownShowMoreLines": {"placeholders":{"count":{"type":"int"}}},
+  "@markdownShowMoreLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "markdownShowLess": "Toon minder",
   "voiceBargeIn": "Onderbreken",
   "voiceBargeInDescription": "Blijft luisteren terwijl de assistent praat, zodat je hem kunt onderbreken.",
+  "voiceBargeInDeviceOnlyDescription": "Vereist spraakherkenning op het apparaat.",
   "voiceCallSpeakerOn": "Luidspreker inschakelen",
   "voiceCallSpeakerOff": "Luidspreker uitschakelen",
+  "voiceCallStopSpeaking": "Stop met spreken",
   "colorScheme": "Kleurenschema",
   "channelEmptyHint": "Maak een kanaal om een groepsgesprek te starten.",
   "passwordChangeDescription": "Werk je accountwachtwoord bij",
@@ -3559,56 +3724,151 @@
   "hermesSessionDeleteFailed": "Het gesprek kon niet worden verwijderd.",
   "hermesSessionLoadFailed": "Dit gesprek kon niet worden geladen. Controleer de verbinding en probeer het opnieuw.",
   "hermesMemoryKeyFieldLabel": "Geheugensleutel",
-  "directMcpServersTitle": "MCP-servers", "directMcpEmptyTitle": "Nog geen MCP-servers", "directMcpReachabilityHelp": "Voeg een Streamable HTTP-endpoint toe dat dit apparaat kan bereiken.", "directMcpEditorTitle": "MCP-server bewerken", "directMcpAddTitle": "MCP-server toevoegen", "directMcpName": "Servernaam", "directMcpEndpoint": "Streamable HTTP-endpoint", "directMcpBearerToken": "Bearer-token (optioneel)", "directMcpCustomHeaders": "Aangepaste headers (optioneel)", "directMcpCustomHeadersHint": "Eén per regel: Naam: Waarde", "directMcpTestConnection": "Verbinding testen", "directMcpTesting": "Verbinding testen…", "directMcpTestSucceeded": "{count, plural, =1{Verbonden — 1 tool gevonden.} other{Verbonden — {count} tools gevonden.}}", "directMcpTestFailed": "Kan de tools van deze MCP-server niet ophalen.", "directMcpSaveFailed": "Kan deze MCP-server niet opslaan.", "directMcpLoadFailed": "Kan MCP-servers niet laden uit de beveiligde opslag.", "directMcpMissing": "Deze MCP-server bestaat niet meer.", "directMcpCredentialTransferTitle": "Inloggegevens gebruiken met nieuwe server?", "directMcpCredentialTransferMessage": "Hiermee worden het bearer-token en de aangepaste headers naar de nieuwe server gestuurd. Ga alleen verder als je deze server vertrouwt. Met Annuleren sla je de server op zonder inloggegevens.", "directMcpCredentialTransferConfirm": "Inloggegevens gebruiken", "directMcpDeleteTitle": "MCP-server verwijderen?", "directMcpDeleteMessage": "Hiermee worden {name} en de bijbehorende inloggegevens van dit apparaat verwijderd.", "directMcpDeleteFailed": "Kan deze MCP-server niet verwijderen.", "directMcpAuthMode": "Authenticatie", "directMcpAuthNone": "Geen", "directMcpAuthBearer": "Bearer-token", "directMcpAuthOAuth": "OAuth", "directMcpOAuthConnect": "Verbinden in browser", "directMcpOAuthReconnect": "Opnieuw verbinden in browser", "directMcpOAuthDisconnect": "OAuth loskoppelen", "directMcpOAuthPending": "Wachten op autorisatie in de browser…", "directMcpOAuthConnected": "OAuth verbonden.", "directMcpOAuthConnectionDetails": "Verbonden met {issuerHost} · {scopes}", "directMcpOAuthNoScopes": "Geen scopes gemeld", "directMcpOAuthConnectFailed": "Kan deze MCP-server niet verbinden via OAuth.", "directMcpOAuthDisconnectFailed": "Kan OAuth niet loskoppelen van deze MCP-server.", "directMcpApprovalTitle": "Toestemming voor tool", "directMcpApprovalAllowOnce": "Eenmalig toestaan", "directMcpApprovalAllowSession": "Toestaan voor deze sessie", "directMcpApprovalAllowAlways": "Altijd toestaan", "directMcpApprovalAlwaysTitle": "Deze tool altijd toestaan?", "directMcpApprovalAlwaysMessage": "{serverName} mag {toolName} voortaan uitvoeren zonder het opnieuw te vragen. De toestemming wordt automatisch ingetrokken als het schema van de tool verandert.", "@directMcpApprovalAlwaysMessage": {"placeholders":{"serverName":{"type":"String"},"toolName":{"type":"String"}}}, "directMcpApprovalSaveFailed": "Kan deze toestemming niet onthouden. Je kunt het opnieuw proberen of een andere optie kiezen.", "directMcpApprovalDeny": "Weigeren", "directMcpApprovalAllowed": "Eenmalig toegestaan", "directMcpApprovalAllowedSession": "Toegestaan voor deze sessie", "directMcpApprovalAllowedAlways": "Altijd toegestaan", "directMcpApprovalDenied": "Geweigerd", "directMcpApprovalExpired": "Toestemming verlopen", "directMcpRememberedApprovalsTitle": "Altijd toegestane tools", "directMcpRememberedApprovalsSubtitle": "Precies deze tools mogen zonder te vragen worden uitgevoerd zolang hun server en invoerschema ongewijzigd blijven.", "directMcpRememberedApprovalRevoke": "Intrekken", "directMcpRememberedApprovalsRevokeAll": "Alles intrekken", "directMcpRememberedApprovalRevokeFailed": "Kan de onthouden toestemming niet intrekken."
-  ,"directMcpContentAction": "MCP-inhoud"
-  ,"directMcpContentTitle": "MCP-inhoud"
-  ,"directMcpContentServer": "MCP-server"
-  ,"directMcpContentSearch": "Prompts en bronnen zoeken"
-  ,"directMcpContentPrompts": "Prompts"
-  ,"directMcpContentResources": "Bronnen"
-  ,"directMcpContentEmpty": "Deze server heeft geen prompts of bronnen."
-  ,"directMcpContentNoMatches": "Geen overeenkomende prompts of bronnen."
-  ,"directMcpContentLoadFailed": "Kan geen inhoud laden van deze MCP-server."
-  ,"directMcpContentRefresh": "MCP-inhoud vernieuwen"
-  ,"directMcpContentPreviewTitle": "Voorvertoning"
-  ,"directMcpContentInsert": "Invoegen"
-  ,"directMcpContentPromptHeading": "MCP-prompt van {serverName}: {promptName}"
-  ,"@directMcpContentPromptHeading": {"placeholders":{"serverName":{"type":"String"},"promptName":{"type":"String"}}}
-  ,"directMcpContentResourceHeading": "MCP-bron van {serverName}: {resourceUri}"
-  ,"@directMcpContentResourceHeading": {"placeholders":{"serverName":{"type":"String"},"resourceUri":{"type":"String"}}}
-  ,"directMcpContentRoleUser": "Gebruiker"
-  ,"directMcpContentRoleAssistant": "Assistent"
-  ,"directMcpContentRequestFailed": "Kan deze MCP-inhoud niet laden. Probeer het opnieuw."
-  ,"directMcpContentUnsupported": "Dit item is binair of wordt niet ondersteund. Kies een tekstprompt of tekstbron."
-  ,"directMcpContentChanged": "Dit item is op de server gewijzigd. Vernieuw en kies het opnieuw."
-  ,"directMcpContentTooLarge": "Deze inhoud is te groot om in te voegen."
-  ,"directMcpContentComposerTooLarge": "Het concept en deze inhoud overschrijden samen de berichtlimiet van 256 KiB. Maak het concept of de inhoud korter en probeer het opnieuw."
-  ,"directMcpContentLoading": "MCP-inhoud laden…"
-  ,"directMcpInsecureCredentialsTitle": "Inloggegevens zonder versleuteling verzenden?"
-  ,"directMcpInsecureCredentialsMessage": "Deze server gebruikt onversleutelde HTTP. Je bearer-token, OAuth-token en aangepaste headers kunnen op het netwerk worden gelezen of gewijzigd."
-  ,"directMcpInsecureCredentialsConfirm": "Zonder versleuteling verzenden"
-  ,"hermesSessionTooLarge": "Dit gesprek is te groot om op dit apparaat te laden."
-  ,"hermesSessionNotFound": "Dit gesprek is niet meer beschikbaar op de Hermes-server."
-  ,"hermesSessionLoadFailedDetail": "Kan dit gesprek niet laden: {detail}"
-  ,"@hermesSessionLoadFailedDetail": {
+  "directMcpServersTitle": "MCP-servers",
+  "directMcpEmptyTitle": "Nog geen MCP-servers",
+  "directMcpReachabilityHelp": "Voeg een Streamable HTTP-endpoint toe dat dit apparaat kan bereiken.",
+  "directMcpEditorTitle": "MCP-server bewerken",
+  "directMcpAddTitle": "MCP-server toevoegen",
+  "directMcpName": "Servernaam",
+  "directMcpEndpoint": "Streamable HTTP-endpoint",
+  "directMcpBearerToken": "Bearer-token (optioneel)",
+  "directMcpCustomHeaders": "Aangepaste headers (optioneel)",
+  "directMcpCustomHeadersHint": "Eén per regel: Naam: Waarde",
+  "directMcpTestConnection": "Verbinding testen",
+  "directMcpTesting": "Verbinding testen…",
+  "directMcpTestSucceeded": "{count, plural, =1{Verbonden — 1 tool gevonden.} other{Verbonden — {count} tools gevonden.}}",
+  "directMcpTestFailed": "Kan de tools van deze MCP-server niet ophalen.",
+  "directMcpSaveFailed": "Kan deze MCP-server niet opslaan.",
+  "directMcpLoadFailed": "Kan MCP-servers niet laden uit de beveiligde opslag.",
+  "directMcpMissing": "Deze MCP-server bestaat niet meer.",
+  "directMcpCredentialTransferTitle": "Inloggegevens gebruiken met nieuwe server?",
+  "directMcpCredentialTransferMessage": "Hiermee worden het bearer-token en de aangepaste headers naar de nieuwe server gestuurd. Ga alleen verder als je deze server vertrouwt. Met Annuleren sla je de server op zonder inloggegevens.",
+  "directMcpCredentialTransferConfirm": "Inloggegevens gebruiken",
+  "directMcpDeleteTitle": "MCP-server verwijderen?",
+  "directMcpDeleteMessage": "Hiermee worden {name} en de bijbehorende inloggegevens van dit apparaat verwijderd.",
+  "directMcpDeleteFailed": "Kan deze MCP-server niet verwijderen.",
+  "directMcpAuthMode": "Authenticatie",
+  "directMcpAuthNone": "Geen",
+  "directMcpAuthBearer": "Bearer-token",
+  "directMcpAuthOAuth": "OAuth",
+  "directMcpOAuthConnect": "Verbinden in browser",
+  "directMcpOAuthReconnect": "Opnieuw verbinden in browser",
+  "directMcpOAuthDisconnect": "OAuth loskoppelen",
+  "directMcpOAuthPending": "Wachten op autorisatie in de browser…",
+  "directMcpOAuthConnected": "OAuth verbonden.",
+  "directMcpOAuthConnectionDetails": "Verbonden met {issuerHost} · {scopes}",
+  "directMcpOAuthNoScopes": "Geen scopes gemeld",
+  "directMcpOAuthConnectFailed": "Kan deze MCP-server niet verbinden via OAuth.",
+  "directMcpOAuthDisconnectFailed": "Kan OAuth niet loskoppelen van deze MCP-server.",
+  "directMcpApprovalTitle": "Toestemming voor tool",
+  "directMcpApprovalAllowOnce": "Eenmalig toestaan",
+  "directMcpApprovalAllowSession": "Toestaan voor deze sessie",
+  "directMcpApprovalAllowAlways": "Altijd toestaan",
+  "directMcpApprovalAlwaysTitle": "Deze tool altijd toestaan?",
+  "directMcpApprovalAlwaysMessage": "{serverName} mag {toolName} voortaan uitvoeren zonder het opnieuw te vragen. De toestemming wordt automatisch ingetrokken als het schema van de tool verandert.",
+  "@directMcpApprovalAlwaysMessage": {
+    "placeholders": {
+      "serverName": {
+        "type": "String"
+      },
+      "toolName": {
+        "type": "String"
+      }
+    }
+  },
+  "directMcpApprovalSaveFailed": "Kan deze toestemming niet onthouden. Je kunt het opnieuw proberen of een andere optie kiezen.",
+  "directMcpApprovalDeny": "Weigeren",
+  "directMcpApprovalAllowed": "Eenmalig toegestaan",
+  "directMcpApprovalAllowedSession": "Toegestaan voor deze sessie",
+  "directMcpApprovalAllowedAlways": "Altijd toegestaan",
+  "directMcpApprovalDenied": "Geweigerd",
+  "directMcpApprovalExpired": "Toestemming verlopen",
+  "directMcpRememberedApprovalsTitle": "Altijd toegestane tools",
+  "directMcpRememberedApprovalsSubtitle": "Precies deze tools mogen zonder te vragen worden uitgevoerd zolang hun server en invoerschema ongewijzigd blijven.",
+  "directMcpRememberedApprovalRevoke": "Intrekken",
+  "directMcpRememberedApprovalsRevokeAll": "Alles intrekken",
+  "directMcpRememberedApprovalRevokeFailed": "Kan de onthouden toestemming niet intrekken.",
+  "directMcpContentAction": "MCP-inhoud",
+  "directMcpContentTitle": "MCP-inhoud",
+  "directMcpContentServer": "MCP-server",
+  "directMcpContentSearch": "Prompts en bronnen zoeken",
+  "directMcpContentPrompts": "Prompts",
+  "directMcpContentResources": "Bronnen",
+  "directMcpContentEmpty": "Deze server heeft geen prompts of bronnen.",
+  "directMcpContentNoMatches": "Geen overeenkomende prompts of bronnen.",
+  "directMcpContentLoadFailed": "Kan geen inhoud laden van deze MCP-server.",
+  "directMcpContentRefresh": "MCP-inhoud vernieuwen",
+  "directMcpContentPreviewTitle": "Voorvertoning",
+  "directMcpContentInsert": "Invoegen",
+  "directMcpContentPromptHeading": "MCP-prompt van {serverName}: {promptName}",
+  "@directMcpContentPromptHeading": {
+    "placeholders": {
+      "serverName": {
+        "type": "String"
+      },
+      "promptName": {
+        "type": "String"
+      }
+    }
+  },
+  "directMcpContentResourceHeading": "MCP-bron van {serverName}: {resourceUri}",
+  "@directMcpContentResourceHeading": {
+    "placeholders": {
+      "serverName": {
+        "type": "String"
+      },
+      "resourceUri": {
+        "type": "String"
+      }
+    }
+  },
+  "directMcpContentRoleUser": "Gebruiker",
+  "directMcpContentRoleAssistant": "Assistent",
+  "directMcpContentRequestFailed": "Kan deze MCP-inhoud niet laden. Probeer het opnieuw.",
+  "directMcpContentUnsupported": "Dit item is binair of wordt niet ondersteund. Kies een tekstprompt of tekstbron.",
+  "directMcpContentChanged": "Dit item is op de server gewijzigd. Vernieuw en kies het opnieuw.",
+  "directMcpContentTooLarge": "Deze inhoud is te groot om in te voegen.",
+  "directMcpContentComposerTooLarge": "Het concept en deze inhoud overschrijden samen de berichtlimiet van 256 KiB. Maak het concept of de inhoud korter en probeer het opnieuw.",
+  "directMcpContentLoading": "MCP-inhoud laden…",
+  "directMcpInsecureCredentialsTitle": "Inloggegevens zonder versleuteling verzenden?",
+  "directMcpInsecureCredentialsMessage": "Deze server gebruikt onversleutelde HTTP. Je bearer-token, OAuth-token en aangepaste headers kunnen op het netwerk worden gelezen of gewijzigd.",
+  "directMcpInsecureCredentialsConfirm": "Zonder versleuteling verzenden",
+  "hermesSessionTooLarge": "Dit gesprek is te groot om op dit apparaat te laden.",
+  "hermesSessionNotFound": "Dit gesprek is niet meer beschikbaar op de Hermes-server.",
+  "hermesSessionLoadFailedDetail": "Kan dit gesprek niet laden: {detail}",
+  "@hermesSessionLoadFailedDetail": {
     "placeholders": {
       "detail": {
         "type": "String"
       }
     }
-  }
-  ,"directBearerDescription": "Verstuurt de inloggegevens in de header Authorization: Bearer. De meeste OpenAI-compatibele servers (llama.cpp, vLLM, LM Studio, Ollama) verwachten dit."
-  ,"directApiKeyHeaderAzureOnlyDescription": "Verstuurt de inloggegevens in de header api-key. Gebruik dit alleen voor Azure OpenAI; andere OpenAI-compatibele servers verwachten een Bearer-token.",
+  },
+  "directBearerDescription": "Verstuurt de inloggegevens in de header Authorization: Bearer. De meeste OpenAI-compatibele servers (llama.cpp, vLLM, LM Studio, Ollama) verwachten dit.",
+  "directApiKeyHeaderAzureOnlyDescription": "Verstuurt de inloggegevens in de header api-key. Gebruik dit alleen voor Azure OpenAI; andere OpenAI-compatibele servers verwachten een Bearer-token.",
   "appleOnDeviceUnavailable": "Apple On-Device is niet beschikbaar op dit apparaat.",
   "applePccContextSize": "Context van {tokens} tokens",
-  "@applePccContextSize": {"description": "Apple PCC context size label.", "placeholders": {"tokens": {"type": "String"}}},
+  "@applePccContextSize": {
+    "description": "Apple PCC context size label.",
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "applePccCurrentLanguageUnsupported": "De huidige apparaattaal wordt mogelijk niet ondersteund.",
   "applePccOnDeviceFallback": "Terugval op apparaat",
   "applePccOnDeviceFallbackSubtitle": "Gebruik het kleinere Apple-model op het apparaat wanneer PCC niet bereikbaar is. Verzoeken met redeneren vallen nooit terug.",
   "applePccQuotaApproaching": "Bijna aan de daglimiet",
   "applePccQuotaReached": "Daglimiet bereikt",
   "applePccQuotaResetsAt": "Reset {time}",
-  "@applePccQuotaResetsAt": {"description": "Apple PCC quota reset time.", "placeholders": {"time": {"type": "String"}}},
+  "@applePccQuotaResetsAt": {
+    "description": "Apple PCC quota reset time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "applePccShowQuotaOptions": "Gebruiksopties tonen",
   "applePccStatusAvailable": "Beschikbaar",
   "applePccUnavailable": "Apple Private Cloud Compute is niet beschikbaar op dit apparaat.",
@@ -3627,7 +3887,14 @@
   "directContextCompactionPickerDescription": "Kies het contextvenster dat Conduit moet gebruiken voor automatisch comprimeren.",
   "directContextCompactionTitle": "Context comprimeren",
   "directContextLimit": "Contextlimiet: {tokens}",
-  "@directContextLimit": {"description": "Provider-neutral model context limit label.", "placeholders": {"tokens": {"type": "String"}}},
+  "@directContextLimit": {
+    "description": "Provider-neutral model context limit label.",
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "notificationSystemSettingsDescription": "Wijzig toestemming, geluid en bannerinstellingen voor Conduit.",
   "notificationSystemSettingsOpenFailed": "Kan systeeminstellingen voor meldingen niet openen.",
   "notificationTargetsTitle": "Webhookbestemmingen",
@@ -3660,7 +3927,13 @@
   "notificationTargetTestFailed": "De testmelding kon niet worden bezorgd.",
   "notificationTargetDelete": "Bestemming verwijderen",
   "notificationTargetDeleteConfirm": "{name} verwijderen? Je server stuurt er dan geen meldingen meer naartoe.",
-  "@notificationTargetDeleteConfirm": {"placeholders":{"name":{"type":"String"}}},
+  "@notificationTargetDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "notificationSystemSettingsTitle": "Systeeminstellingen voor meldingen",
   "proxyAuthSignInAgain": "Opnieuw aanmelden via proxy",
   "readOnly": "Alleen-lezen",
@@ -3670,7 +3943,15 @@
   "reasoningEffortModerate": "Gemiddeld",
   "sharedBadge": "Gedeeld",
   "sharedFolderOwner": "Gedeeld door {name}",
-  "@sharedFolderOwner": {"description": "Owner label on a folder another user shared with this account.", "placeholders": {"name": {"type": "String", "example": "Alex"}}},
+  "@sharedFolderOwner": {
+    "description": "Owner label on a folder another user shared with this account.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
   "transcribingAudio": "Transcriberen...",
   "chatTaskProgress": "Taken: {completed} van {total} voltooid",
   "@chatTaskProgress": {
@@ -3690,7 +3971,14 @@
   "chatTaskCancelled": "Geannuleerd",
   "webSearchSettingsFooterAuto": "Gebruikt door Direct-modellen zonder eigen webzoekfunctie. Zoekopdrachten lopen via dit apparaat: ze gaan naar DuckDuckGo en, als die niet antwoordt, naar Brave, Bing, Mojeek of Wikipedia. Pagina's die het model leest, worden ook via dit apparaat opgehaald.",
   "webSearchSettingsFooterEngine": "Gebruikt door Direct-modellen zonder eigen webzoekfunctie. Zoekopdrachten lopen via dit apparaat en gaan alleen naar {engine}. Pagina's die het model leest, worden ook via dit apparaat opgehaald.",
-  "@webSearchSettingsFooterEngine": {"placeholders": {"engine": {"type": "String", "example": "DuckDuckGo"}}},
+  "@webSearchSettingsFooterEngine": {
+    "placeholders": {
+      "engine": {
+        "type": "String",
+        "example": "DuckDuckGo"
+      }
+    }
+  },
   "webSearchEngineLabel": "Zoekmachine",
   "webSearchEngineAuto": "Automatisch",
   "webSearchSafeSearchLabel": "Veilig zoeken",
@@ -3709,9 +3997,27 @@
   "heldReplyStillRunning": "De server werkt nog aan dit antwoord. Open deze chat later opnieuw om het te zien.",
   "directContextLimitOllamaNote": "Voor Ollama-modellen op je eigen server is een hier gekozen limiet ook het contextvenster waarmee Ollama het model laadt. Een groter venster gebruikt meer geheugen.",
   "directContextCompactionModelCount": "{count, plural, =1{1 model} other{{count} modellen}}",
-  "@directContextCompactionModelCount": {"placeholders": {"count": {"type": "int", "example": "42"}}},
+  "@directContextCompactionModelCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
   "imageViewerPosition": "{current} van {total}",
-  "@imageViewerPosition": {"placeholders": {"current": {"type": "int", "example": "2"}, "total": {"type": "int", "example": "5"}}},
+  "@imageViewerPosition": {
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
   "saveImage": "Afbeelding opslaan",
   "imageSaved": "Afbeelding opgeslagen",
   "imageSaveFailed": "Kan de afbeelding niet opslaan.",
@@ -3735,11 +4041,17 @@
   },
   "askConduitAction": "Vraag Conduit",
   "voiceCallStartTimeout": "Het starten van het spraakgesprek duurde te lang. Probeer het opnieuw.",
-  "@voiceCallStartTimeout": {"description": "Error shown when starting a voice call takes too long."},
+  "@voiceCallStartTimeout": {
+    "description": "Error shown when starting a voice call takes too long."
+  },
   "voiceCallNoSpeech": "Geen spraak gedetecteerd.",
-  "@voiceCallNoSpeech": {"description": "Message shown when the voice call heard no speech for several tries."},
+  "@voiceCallNoSpeech": {
+    "description": "Message shown when the voice call heard no speech for several tries."
+  },
   "voiceCallFailed": "Het spraakgesprek kon niet worden voortgezet.",
-  "@voiceCallFailed": {"description": "Generic error shown when a voice call fails for a reason with no specific message."},
+  "@voiceCallFailed": {
+    "description": "Generic error shown when a voice call fails for a reason with no specific message."
+  },
   "personalToolSettings": "Gereedschapsinstellingen",
   "personalToolSettingsDescription": "Je persoonlijke opties voor de geselecteerde gereedschappen en het model.",
   "personalToolSettingsYours": "Jouw instellingen",
@@ -3779,7 +4091,15 @@
   "channelMembersAdd": "Leden toevoegen",
   "channelMembersAddConfirm": "Toevoegen",
   "channelMembersRemoveMember": "{name} verwijderen",
-  "@channelMembersRemoveMember": {"description": "Accessibility label for the button that removes one person from the channel.", "placeholders": {"name": {"type": "String", "example": "Alex"}}},
+  "@channelMembersRemoveMember": {
+    "description": "Accessibility label for the button that removes one person from the channel.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
   "channelMembersChangeFailed": "De leden konden niet worden bijgewerkt. Probeer het opnieuw.",
   "channelMembersChangeDenied": "De server stond deze wijziging niet toe.",
   "channelMembersChangeNotPermitted": "Je kunt de leden van dit kanaal niet beheren.",
@@ -3850,8 +4170,20 @@
   "folderProjectReadOnly": "Deze gedeelde map is alleen-lezen, dus de projectinstellingen kunnen niet worden gewijzigd.",
   "folderProjectGone": "Deze map is niet meer beschikbaar.",
   "folderProjectModelFallbackNotice": "Het standaardmodel van deze map is niet beschikbaar, dus je standaardmodel wordt gebruikt.",
-  "@folderProjectMoveUp": {"placeholders": {"name": {"type": "String"}}},
-  "@folderProjectRemove": {"placeholders": {"name": {"type": "String"}}},
+  "@folderProjectMoveUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@folderProjectRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTasksTitle": "Geplande taken",
   "scheduledTasksDescription": "Je Open WebUI-server voert deze taken uit volgens een eigen schema, ook als deze telefoon offline is.",
   "scheduledTasksUnavailable": "Geplande taken zijn niet beschikbaar voor dit account op deze server.",
@@ -3870,20 +4202,53 @@
   "scheduledTaskStatusActive": "Actief",
   "scheduledTaskStatusPaused": "Gepauzeerd",
   "scheduledTaskNextRun": "Volgende uitvoering {time}",
-  "@scheduledTaskNextRun": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduledTaskNextRun": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskNoNextRun": "Geen geplande uitvoering",
   "scheduledTaskLastRun": "Laatste uitvoering {time}",
-  "@scheduledTaskLastRun": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduledTaskLastRun": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskNeverRun": "Nog nooit uitgevoerd",
   "scheduledTaskScheduleOnce": "Eenmalig",
   "scheduledTaskScheduleDaily": "Dagelijks",
   "scheduledTaskScheduleWeekly": "Wekelijks",
   "scheduledTaskScheduleOnceSummary": "Eenmalig, {date}",
-  "@scheduledTaskScheduleOnceSummary": {"placeholders": {"date": {"type": "String"}}},
+  "@scheduledTaskScheduleOnceSummary": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleDailySummary": "Dagelijks om {time}",
-  "@scheduledTaskScheduleDailySummary": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduledTaskScheduleDailySummary": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleWeeklySummary": "{days} om {time}",
-  "@scheduledTaskScheduleWeeklySummary": {"placeholders": {"days": {"type": "String"}, "time": {"type": "String"}}},
+  "@scheduledTaskScheduleWeeklySummary": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleCustom": "Aangepast schema",
   "scheduledTaskNewTitle": "Nieuwe geplande taak",
   "scheduledTaskEditTitle": "Geplande taak bewerken",
@@ -3893,7 +4258,13 @@
   "scheduledTaskModelLabel": "Model",
   "scheduledTaskModelChoose": "Kies een model",
   "scheduledTaskModelUnavailable": "{id} (niet meer beschikbaar)",
-  "@scheduledTaskModelUnavailable": {"placeholders": {"id": {"type": "String"}}},
+  "@scheduledTaskModelUnavailable": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleLabel": "Schema",
   "scheduledTaskTimeLabel": "Tijd",
   "scheduledTaskDateLabel": "Datum",
@@ -3935,7 +4306,13 @@
   "scheduledTaskOpenResultFailed": "Dat resultaat kon niet worden geopend.",
   "scheduledTaskDelete": "Taak verwijderen",
   "scheduledTaskDeleteConfirm": "{name} wordt niet meer uitgevoerd op de server en de uitvoeringsgeschiedenis wordt verwijderd.",
-  "@scheduledTaskDeleteConfirm": {"placeholders": {"name": {"type": "String"}}},
+  "@scheduledTaskDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskChangeFailed": "Deze taak kon niet worden gewijzigd.",
   "scheduledTaskTerminalKept": "Aan deze taak is een terminal gekoppeld. Die blijft behouden als je de taak bewerkt.",
   "scheduledTaskPromptSection": "Instructies",
@@ -3948,12 +4325,27 @@
   "queuedDraftFileFailed": "Een bestand is niet geüpload. Probeer het opnieuw of verwijder het.",
   "queuedDraftsSendFailed": "De berichten in de wachtrij konden niet worden verzonden. Ze blijven in de wachtrij staan.",
   "queuedDraftsSending": "Berichten uit de wachtrij verzenden…",
-  "@queuedDraftsCount": {"placeholders": {"count": {"type": "int"}}},
+  "@queuedDraftsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "calendarTitle": "Agenda",
   "calendarUnavailable": "De agenda is niet beschikbaar voor dit account op deze server.",
   "calendarTimezoneNote": "Tijden worden getoond in de tijdzone van dit apparaat.",
   "calendarRangeLabel": "{start} – {end}",
-  "@calendarRangeLabel": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+  "@calendarRangeLabel": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
   "calendarToday": "Vandaag",
   "calendarEmpty": "Geen afspraken in deze periode.",
   "calendarLoadFailed": "De agenda kon niet worden geladen.",
@@ -3980,9 +4372,21 @@
   "calendarEventDelete": "Verwijderen",
   "calendarEventDeleteSeries": "Reeks verwijderen",
   "calendarEventDeleteConfirm": "{title} verwijderen? Dit kan niet ongedaan worden gemaakt.",
-  "@calendarEventDeleteConfirm": {"placeholders": {"title": {"type": "String"}}},
+  "@calendarEventDeleteConfirm": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "calendarEventDeleteSeriesConfirm": "{title} en alle herhalingen ervan verwijderen? Dit kan niet ongedaan worden gemaakt.",
-  "@calendarEventDeleteSeriesConfirm": {"placeholders": {"title": {"type": "String"}}},
+  "@calendarEventDeleteSeriesConfirm": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "calendarEventDeleteFailed": "Deze afspraak kon niet worden verwijderd.",
   "calendarEventLoadFailed": "Deze afspraak kon niet worden geopend om te bewerken.",
   "calendarEventReadOnly": "Je kunt deze afspraak niet wijzigen. Je kunt nog wel op een uitnodiging antwoorden.",
@@ -4015,7 +4419,13 @@
   "calendarAddPeople": "Mensen toevoegen",
   "calendarInvitedPerson": "Uitgenodigde persoon",
   "calendarRemovePerson": "{name} verwijderen",
-  "@calendarRemovePerson": {"placeholders": {"name": {"type": "String"}}},
+  "@calendarRemovePerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "calendarAttendeesNote": "Uitgenodigde mensen antwoorden voor zichzelf. Hun antwoorden blijven behouden als je de lijst wijzigt.",
   "calendarNoWritableCalendar": "Je hebt geen agenda waaraan je afspraken kunt toevoegen. Maak een agenda aan om verder te gaan.",
   "calendarTitleRequired": "Voer een titel in.",
@@ -4594,7 +5004,13 @@
   "libreChatMemoryUsage": "{used} van {limit} tokens gebruikt",
   "hermesReadOnlySessionNotice": "Deze chat is gestart in een andere Hermes-app. Je kunt hem hier lezen, maar Hermes laat Conduit alleen antwoorden in chats die Conduit zelf is begonnen.",
   "hermesReadOnlySessionNoticeFrom": "Deze chat is gestart in {source}. Je kunt hem hier lezen, maar Hermes laat Conduit alleen antwoorden in chats die Conduit zelf is begonnen.",
-  "@hermesReadOnlySessionNoticeFrom": {"placeholders": {"source": {"type": "String"}}},
+  "@hermesReadOnlySessionNoticeFrom": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
   "hermesContinueInCopy": "Doorgaan in een kopie",
   "hermesContinueInCopyFailed": "Deze chat kon niet worden gekopieerd. Probeer het opnieuw.",
   "hermesContinueHere": "Hier doorgaan",
@@ -4615,7 +5031,16 @@
   "hermesUndoLastTurnFailed": "De laatste beurt kon niet ongedaan worden gemaakt. Probeer het opnieuw.",
   "hermesArchivedLoadError": "Gearchiveerde chats konden niet worden geladen.",
   "hermesClarifyProgress": "{answered} van {total} afgehandeld",
-  "@hermesClarifyProgress": {"placeholders": {"answered": {"type": "int"}, "total": {"type": "int"}}},
+  "@hermesClarifyProgress": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "hermesClarifySendFailed": "Je antwoorden konden niet worden verzonden. Probeer het opnieuw.",
   "hermesClarifyAlreadySettled": "Deze vraag is elders al beantwoord of verlopen, dus je antwoord is niet verzonden.",
   "hermesClarifyAnswerOrSkip": "Beantwoord of sla elke vraag over.",
@@ -4624,35 +5049,117 @@
   "hermesClarifySkipped": "Overgeslagen",
   "hermesClarifyRecommended": "Aanbevolen",
   "hermesChangedFiles": "{count, plural, =1{1 bestand gewijzigd} other{{count} bestanden gewijzigd}}",
-  "@hermesChangedFiles": {"placeholders": {"count": {"type": "int"}}},
+  "@hermesChangedFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesChangedFilesMore": "{count, plural, =1{Nog 1 bestand} other{Nog {count} bestanden}}",
-  "@hermesChangedFilesMore": {"placeholders": {"count": {"type": "int"}}},
+  "@hermesChangedFilesMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesDiffUnnamedFile": "Gewijzigd bestand",
   "hermesDiffLineCounts": "Regels toegevoegd: {added}, verwijderd: {removed}",
-  "@hermesDiffLineCounts": {"placeholders": {"added": {"type": "int"}, "removed": {"type": "int"}}},
+  "@hermesDiffLineCounts": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "removed": {
+        "type": "int"
+      }
+    }
+  },
   "hermesApprovalSpentOfLimit": "Ongeveer {spent} van {limit} gebruikt",
-  "@hermesApprovalSpentOfLimit": {"placeholders": {"spent": {"type": "String"}, "limit": {"type": "String"}}},
+  "@hermesApprovalSpentOfLimit": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
   "hermesApprovalSpent": "Ongeveer {spent} gebruikt",
-  "@hermesApprovalSpent": {"placeholders": {"spent": {"type": "String"}}},
+  "@hermesApprovalSpent": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      }
+    }
+  },
   "hermesApprovalSpendLimit": "Limiet {limit}",
-  "@hermesApprovalSpendLimit": {"placeholders": {"limit": {"type": "String"}}},
+  "@hermesApprovalSpendLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
   "hermesApprovalOverLimit": "Deze aanroep gaat over de bestedingslimiet van deze chat. Je kunt hem maar één keer toestaan.",
   "hermesApprovalCost": "Geschatte kosten: {cost}",
-  "@hermesApprovalCost": {"placeholders": {"cost": {"type": "String"}}},
+  "@hermesApprovalCost": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
   "hermesPlanTitle": "Plan",
   "hermesPlanProgress": "{done} van {total} klaar",
-  "@hermesPlanProgress": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "@hermesPlanProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "hermesPlanShow": "Plan tonen",
   "hermesPlanHide": "Plan verbergen",
   "hermesContextUsage": "Context en gebruik",
   "hermesContextWindow": "Contextvenster",
   "hermesContextUsed": "{used} van {max} tokens",
-  "@hermesContextUsed": {"placeholders": {"used": {"type": "String", "example": "32,768"}, "max": {"type": "String", "example": "131,072"}}},
+  "@hermesContextUsed": {
+    "placeholders": {
+      "used": {
+        "type": "String",
+        "example": "32,768"
+      },
+      "max": {
+        "type": "String",
+        "example": "131,072"
+      }
+    }
+  },
   "hermesContextPercentFull": "{percent}% vol",
-  "@hermesContextPercentFull": {"placeholders": {"percent": {"type": "int", "example": "25"}}},
+  "@hermesContextPercentFull": {
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "25"
+      }
+    }
+  },
   "hermesContextEstimatedNote": "Geschat",
   "hermesContextRequestEstimate": "Ongeveer {tokens} tokens per verzoek",
-  "@hermesContextRequestEstimate": {"placeholders": {"tokens": {"type": "String", "example": "13,036"}}},
+  "@hermesContextRequestEstimate": {
+    "placeholders": {
+      "tokens": {
+        "type": "String",
+        "example": "13,036"
+      }
+    }
+  },
   "hermesContextNoWindow": "Deze verbinding meldt het contextvenster niet.",
   "hermesContextBreakdown": "Waarmee het gevuld is",
   "hermesContextSystemPrompt": "Systeemprompt",
@@ -4676,19 +5183,65 @@
   "hermesContextGaugeMonth": "Deze maand",
   "hermesContextGaugeTopTier": "Topmodellen",
   "hermesContextUsedPercent": "{percent}% gebruikt",
-  "@hermesContextUsedPercent": {"placeholders": {"percent": {"type": "int", "example": "63"}}},
+  "@hermesContextUsedPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "63"
+      }
+    }
+  },
   "hermesContextResets": "Reset: {time}",
-  "@hermesContextResets": {"placeholders": {"time": {"type": "String", "example": "3:00 PM"}}},
+  "@hermesContextResets": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3:00 PM"
+      }
+    }
+  },
   "hermesContextLeftOf": "{remaining} van {total} over",
-  "@hermesContextLeftOf": {"placeholders": {"remaining": {"type": "String", "example": "$12.00"}, "total": {"type": "String", "example": "$20.00"}}},
+  "@hermesContextLeftOf": {
+    "placeholders": {
+      "remaining": {
+        "type": "String",
+        "example": "$12.00"
+      },
+      "total": {
+        "type": "String",
+        "example": "$20.00"
+      }
+    }
+  },
   "hermesContextRenews": "Verlengt: {date}",
-  "@hermesContextRenews": {"placeholders": {"date": {"type": "String", "example": "Dec 1"}}},
+  "@hermesContextRenews": {
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Dec 1"
+      }
+    }
+  },
   "hermesContextTopUp": "Opgewaardeerd tegoed",
   "hermesContextRateLimited": "Snelheidslimiet bereikt",
   "hermesContextRateLimitedUntil": "Snelheidslimiet tot {time}",
-  "@hermesContextRateLimitedUntil": {"placeholders": {"time": {"type": "String", "example": "3:00 PM"}}},
+  "@hermesContextRateLimitedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3:00 PM"
+      }
+    }
+  },
   "hermesContextUsageLevel": "Verbruik van dit model: {level}",
-  "@hermesContextUsageLevel": {"placeholders": {"level": {"type": "String", "example": "medium"}}},
+  "@hermesContextUsageLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "example": "medium"
+      }
+    }
+  },
   "hermesContextLevelFree": "gratis",
   "hermesContextLevelLow": "laag",
   "hermesContextLevelMedium": "gemiddeld",
@@ -4699,9 +5252,31 @@
   "hermesContextCompactNow": "Nu compacteren",
   "hermesContextCompacted": "Chat gecompacteerd.",
   "hermesContextCompactedTokens": "Tokens: ~{before} → ~{after}",
-  "@hermesContextCompactedTokens": {"placeholders": {"before": {"type": "String", "example": "12,351"}, "after": {"type": "String", "example": "4,020"}}},
+  "@hermesContextCompactedTokens": {
+    "placeholders": {
+      "before": {
+        "type": "String",
+        "example": "12,351"
+      },
+      "after": {
+        "type": "String",
+        "example": "4,020"
+      }
+    }
+  },
   "hermesContextCompactedMessages": "Berichten: {before} → {after}",
-  "@hermesContextCompactedMessages": {"placeholders": {"before": {"type": "int", "example": "24"}, "after": {"type": "int", "example": "8"}}},
+  "@hermesContextCompactedMessages": {
+    "placeholders": {
+      "before": {
+        "type": "int",
+        "example": "24"
+      },
+      "after": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
   "hermesContextCompactUnchanged": "Nog niets om te compacteren.",
   "hermesContextCompactRefused": "Ongewijzigd gelaten: een samenvatting zou langer zijn dan de berichten die ze vervangt.",
   "hermesContextCompactAborted": "Compacteren mislukt. Er zijn geen berichten verwijderd.",
@@ -4733,21 +5308,54 @@
   "hermesErrorBlocking": "Geblokkeerd tot dit is opgelost",
   "hermesErrorDegraded": "Je kunt verder chatten",
   "hermesErrorResetsAt": "Wordt om {time} gereset",
-  "@hermesErrorResetsAt": {"placeholders": {"time": {"type": "String", "example": "3:00 PM"}}},
+  "@hermesErrorResetsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3:00 PM"
+      }
+    }
+  },
   "hermesErrorPartialKept": "Het antwoord tot nu toe staat hierboven.",
   "hermesErrorContinue": "Doorgaan",
   "hermesErrorCompact": "Chat compacteren",
   "hermesErrorSwitchModel": "Overschakelen naar {model}",
-  "@hermesErrorSwitchModel": {"placeholders": {"model": {"type": "String", "example": "Hermes 4 70B"}}},
+  "@hermesErrorSwitchModel": {
+    "placeholders": {
+      "model": {
+        "type": "String",
+        "example": "Hermes 4 70B"
+      }
+    }
+  },
   "hermesErrorOpenProviderSettings": "Instellingen van {provider} openen",
-  "@hermesErrorOpenProviderSettings": {"placeholders": {"provider": {"type": "String", "example": "OpenRouter"}}},
+  "@hermesErrorOpenProviderSettings": {
+    "placeholders": {
+      "provider": {
+        "type": "String",
+        "example": "OpenRouter"
+      }
+    }
+  },
   "hermesErrorOpenBilling": "Facturering openen",
   "hermesErrorUseCredits": "Tegoed gebruiken",
   "hermesErrorActionFailed": "Dat is niet gelukt. Probeer het opnieuw.",
   "hermesBackgroundAgentCount": "{count, plural, =1{1 agent} other{{count} agents}}",
-  "@hermesBackgroundAgentCount": {"placeholders": {"count": {"type": "int"}}},
+  "@hermesBackgroundAgentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesBackgroundProcessCount": "{count, plural, =1{1 proces} other{{count} processen}}",
-  "@hermesBackgroundProcessCount": {"placeholders": {"count": {"type": "int"}}},
+  "@hermesBackgroundProcessCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesBackgroundWorkShow": "Achtergrondwerk tonen",
   "hermesBackgroundWorkTitle": "Achtergrondwerk",
   "hermesBackgroundWorkEmpty": "Er draait niets op de achtergrond.",
@@ -4755,7 +5363,13 @@
   "hermesBackgroundProcesses": "Processen",
   "hermesSubagentQueued": "in de wachtrij",
   "hermesSubagentLastTool": "laatste tool: {tool}",
-  "@hermesSubagentLastTool": {"placeholders": {"tool": {"type": "String"}}},
+  "@hermesSubagentLastTool": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
   "hermesSubagentFinished": "Deze agent is klaar.",
   "hermesSubagentOutput": "Live-uitvoer",
   "hermesSubagentNoOutput": "Nog geen uitvoer.",
@@ -4772,11 +5386,23 @@
   "hermesProcessKillLabel": "Proces beëindigen",
   "hermesProcessKillTitle": "Dit proces beëindigen?",
   "hermesProcessKillMessage": "Hermes probeert deze opdracht en alles wat die heeft gestart te stoppen:\n{command}\nSommige processen kunnen blijven draaien.",
-  "@hermesProcessKillMessage": {"placeholders": {"command": {"type": "String"}}},
+  "@hermesProcessKillMessage": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
   "hermesProcessKilled": "Proces beëindigd.",
   "hermesProcessAlreadyStopped": "Het was al gestopt.",
   "hermesProcessKillFailed": "Beëindigen mislukt: {error}",
-  "@hermesProcessKillFailed": {"placeholders": {"error": {"type": "String"}}},
+  "@hermesProcessKillFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "modelPickerCodingAgents": "Codeeragents",
   "modelControlServiceTier": "Serviceniveau",
   "scheduledTaskWorkingFolderLabel": "Werkmap",
@@ -5120,7 +5746,7 @@
   },
   "hermesShowScheduledRuns": "Geplande uitvoeringen tonen",
   "hermesShowScheduledRunsDescription": "Elke uitvoering van een geplande agent start een eigen chat. Zet dit uit om die chats uit de Hermes-lijst weg te laten. Vastgepinde chats blijven staan.",
-  "hermesScheduledRunsHidden": "{count, plural, =1{1 geplande uitvoering verborgen} other{{count} geplande uitvoeringen verborgen}}",
+  "hermesScheduledRunsHidden": "{count, plural, one{1 geplande uitvoering verborgen} other{{count} geplande uitvoeringen verborgen}}",
   "@hermesScheduledRunsHidden": {
     "placeholders": {
       "count": {
@@ -5391,7 +6017,19 @@
   "labsTitle": "Lab",
   "labsArchivedChats": "Native gearchiveerde chats",
   "labsFooter": "Probeer native versies van sommige schermen. Ze kunnen veranderen of verdwijnen. Hermes-sessies houden hun eigen lijst Gearchiveerd.",
+  "labsChatList": "Native chatlijst",
+  "labsChatListFooter": "Deze chatlijst is nieuw. De Hermes-geschiedenis mist nog ‘Geplande agents’, ‘Bots’, ‘Ruimtes’ en ‘Verbinding wisselen’; zet dit uit om ze terug te krijgen. Zolang Hermes je enige backend is, blijft de zijbalk zoals hij is.",
+  "chatListSectionExpanded": "Uitgevouwen",
+  "chatListSectionCollapsed": "Ingevouwen",
   "archivedChatsEmpty": "Geen gearchiveerde chats",
+  "chatShowEarlier": "Eerdere tonen",
+  "chatShowEarlierFailed": "Eerdere berichten konden niet worden geladen. Probeer het opnieuw.",
+  "@chatShowEarlier": {
+    "description": "Button at the top of a chat transcript that loads an older page of messages."
+  },
+  "memoryServerOff": "Herinneringen staan uit op deze server.",
+  "ttsVoiceRequiresNetwork": "Vereist netwerk",
+  "voiceCallPowerSaveBlocked": "De energiebesparingsmodus blokkeert mogelijk spraakherkenning op het apparaat. Zet energiebesparing uit of schakel spraak-naar-tekst over op Server.",
   "largeResponseSafeMode": "Lang antwoord · platte tekst (geschiedenis behouden)",
   "largeResponseFirstPage": "Eerste",
   "largeResponseLatestPage": "Laatste"

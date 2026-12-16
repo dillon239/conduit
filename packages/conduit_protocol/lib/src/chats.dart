@@ -116,7 +116,8 @@ abstract class FolderSummary with _$FolderSummary {
     String? parentId,
 
     /// Whether the account last left it open, which is where a new window
-    /// should start.
+    /// should start. `folders.setExpanded` changes it; on a phone it is what
+    /// the phone's sidebar shows now.
     @Default(false) bool expanded,
 
     /// Owned by another user and shared with this account (issue #710). Its
@@ -474,6 +475,10 @@ abstract class ChatDetail with _$ChatDetail {
     /// A shared chat opened from its link (`chats.openShared`), shown
     /// read-only: its link, and whether Clone Chat is offered.
     SharedLinkChatDto? sharedLink,
+
+    /// Whether older messages remain on the server before [messages] and can
+    /// be fetched on demand with `chats.loadOlder`.
+    @Default(false) bool hasOlder,
   }) = _ChatDetail;
 
   factory ChatDetail.fromJson(Map<String, dynamic> json) =>
@@ -1025,6 +1030,32 @@ abstract class RenameFolder with _$RenameFolder {
       _$RenameFolderFromJson(json);
 }
 
+/// Params for `folders.move`.
+@freezed
+abstract class MoveFolder with _$MoveFolder {
+  const factory MoveFolder({
+    required String id,
+
+    /// Another of the account's own folders, or null for the top level.
+    String? parentId,
+  }) = _MoveFolder;
+
+  factory MoveFolder.fromJson(Map<String, dynamic> json) =>
+      _$MoveFolderFromJson(json);
+}
+
+/// Params for `folders.setExpanded`.
+@freezed
+abstract class SetFolderExpanded with _$SetFolderExpanded {
+  const factory SetFolderExpanded({
+    required String id,
+    required bool expanded,
+  }) = _SetFolderExpanded;
+
+  factory SetFolderExpanded.fromJson(Map<String, dynamic> json) =>
+      _$SetFolderExpandedFromJson(json);
+}
+
 /// Params for `chats.setSystemPrompt`.
 @freezed
 abstract class ChatSystemPrompt with _$ChatSystemPrompt {
@@ -1203,6 +1234,10 @@ abstract class ChatSearchQuery with _$ChatSearchQuery {
 }
 
 /// One search hit: the chat, and where the match was.
+///
+/// The account in charge's server answers while it can, so a hit may be a
+/// chat this device has not pulled; chats kept on this device only are
+/// among the hits too.
 @freezed
 abstract class ChatSearchHit with _$ChatSearchHit {
   const factory ChatSearchHit({
@@ -1214,6 +1249,12 @@ abstract class ChatSearchHit with _$ChatSearchHit {
     /// have to reimplement the tokenizer to agree with it.
     String? snippet,
     required int updatedAtMs,
+
+    /// The chat as the list has it, for a row's menus and markers; null
+    /// for a chat the host's list does not hold (one past the loaded page,
+    /// or found only by the server), which a window can open but has no
+    /// menu rules for.
+    ChatSummary? summary,
   }) = _ChatSearchHit;
 
   factory ChatSearchHit.fromJson(Map<String, dynamic> json) =>
@@ -1423,6 +1464,34 @@ abstract class ChatResult with _$ChatResult {
 
   factory ChatResult.fromJson(Map<String, dynamic> json) =>
       _$ChatResultFromJson(json);
+}
+
+/// Reply to `chats.loadOlder`: the older messages to add before the ones the
+/// window holds, in chronological order, and whether even older messages
+/// remain on the server.
+///
+/// With [hasOlder] false the page used up the older rows, and [messages] is
+/// the whole window the chat now holds rather than only the rows just read:
+/// a window that missed pages while another one paged takes them from this
+/// reply. Consumers take that window in the order given, keeping what only
+/// they hold where they showed it, even with [reset] unset: prepending the
+/// rows they lack could put them before rows they already hold. A page with
+/// [hasOlder] true is prepended, by id, unless [reset] is set, in which case
+/// [messages] replaces the window.
+@freezed
+abstract class ChatOlderResult with _$ChatOlderResult {
+  const factory ChatOlderResult({
+    @Default(<ChatMessageDto>[]) List<ChatMessageDto> messages,
+    @Default(false) bool hasOlder,
+
+    /// True when the server reset its paging cursor (for example after a
+    /// compaction rotation) and [messages] replaces the transcript instead
+    /// of prepending to it.
+    @Default(false) bool reset,
+  }) = _ChatOlderResult;
+
+  factory ChatOlderResult.fromJson(Map<String, dynamic> json) =>
+      _$ChatOlderResultFromJson(json);
 }
 
 /// Params for `chats.fork`: a new chat from the start of [chatId] to

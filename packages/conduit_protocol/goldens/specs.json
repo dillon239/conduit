@@ -1,5 +1,5 @@
 {
-  "protocolVersion": "1.108.0",
+  "protocolVersion": "1.127.0",
   "appOrigin": "app://conduit",
   "subprotocol": "conduit.v1",
   "subprotocolsExample": {
@@ -314,7 +314,7 @@
     {
       "name": "profile.apiKey.create",
       "params": "AccountChangeRef",
-      "result": "OkResult"
+      "result": "ApiKeyCreated"
     },
     {
       "name": "profile.apiKey.delete",
@@ -324,6 +324,26 @@
     {
       "name": "profile.twoStep.regenerate",
       "params": "AccountTwoStepCode",
+      "result": "OkResult"
+    },
+    {
+      "name": "profile.twoStep.replace",
+      "params": "AccountTwoStepCode",
+      "result": "OkResult"
+    },
+    {
+      "name": "profile.twoStep.setup",
+      "params": "AccountChangeRef",
+      "result": "TwoStepSetup"
+    },
+    {
+      "name": "profile.twoStep.confirm",
+      "params": "AccountTwoStepCode",
+      "result": "OkResult"
+    },
+    {
+      "name": "profile.twoStep.cancel",
+      "params": "AccountChangeRef",
       "result": "OkResult"
     },
     {
@@ -532,6 +552,11 @@
       "result": "ChatResult"
     },
     {
+      "name": "chats.loadOlder",
+      "params": "ChatRef",
+      "result": "ChatOlderResult"
+    },
+    {
       "name": "chats.search",
       "params": "ChatSearchQuery",
       "result": "ChatSearchResults"
@@ -604,6 +629,16 @@
     {
       "name": "folders.delete",
       "params": "FolderRef",
+      "result": "ChatList"
+    },
+    {
+      "name": "folders.move",
+      "params": "MoveFolder",
+      "result": "ChatList"
+    },
+    {
+      "name": "folders.setExpanded",
+      "params": "SetFolderExpanded",
       "result": "ChatList"
     },
     {
@@ -1342,6 +1377,101 @@
       "result": "AdminAddResult"
     },
     {
+      "name": "admin.groups.list",
+      "params": "AdminGroupListQuery",
+      "result": "AdminGroupList"
+    },
+    {
+      "name": "admin.groups.get",
+      "params": "AdminGroupKey",
+      "result": "AdminGroupDetail"
+    },
+    {
+      "name": "admin.groups.permissions",
+      "params": "AdminGroupKey",
+      "result": "AdminGroupPermissions"
+    },
+    {
+      "name": "admin.groups.access",
+      "params": "AdminGroupKey",
+      "result": "AdminGroupAccess"
+    },
+    {
+      "name": "admin.permissions.defaults",
+      "params": "AdminDefaultPermissionsQuery",
+      "result": "AdminDefaultPermissions"
+    },
+    {
+      "name": "admin.permissions.saveDefaults",
+      "params": "AdminDefaultPermissionsEdit",
+      "result": "AdminDefaultPermissionsResult"
+    },
+    {
+      "name": "admin.settings.get",
+      "params": "AdminSettingsQuery",
+      "result": "AdminSettings"
+    },
+    {
+      "name": "admin.settings.save",
+      "params": "AdminSettingsEdit",
+      "result": "AdminSettingsResult"
+    },
+    {
+      "name": "admin.settings.check",
+      "params": "AdminSettingsEdit",
+      "result": "AdminSettingsResult"
+    },
+    {
+      "name": "admin.groups.create",
+      "params": "AdminGroupNew",
+      "result": "AdminGroupChangeResult"
+    },
+    {
+      "name": "admin.groups.update",
+      "params": "AdminGroupEdit",
+      "result": "AdminGroupChangeResult"
+    },
+    {
+      "name": "admin.groups.delete",
+      "params": "AdminGroupKey",
+      "result": "AdminGroupChangeResult"
+    },
+    {
+      "name": "admin.groups.members",
+      "params": "AdminGroupMembersQuery",
+      "result": "AdminGroupMembersPage"
+    },
+    {
+      "name": "admin.groups.addMembers",
+      "params": "AdminGroupMemberChange",
+      "result": "AdminGroupChangeResult"
+    },
+    {
+      "name": "admin.groups.removeMembers",
+      "params": "AdminGroupMemberChange",
+      "result": "AdminGroupChangeResult"
+    },
+    {
+      "name": "admin.import.preview",
+      "params": "AdminImportFile",
+      "result": "AdminImportPreview"
+    },
+    {
+      "name": "admin.import.row",
+      "params": "AdminImportRowKey",
+      "result": "AdminImportRowResult"
+    },
+    {
+      "name": "admin.import.check",
+      "params": "AdminImportRowKey",
+      "result": "AdminImportRowResult"
+    },
+    {
+      "name": "admin.import.cancel",
+      "params": "AdminImportKey",
+      "result": "OkResult"
+    },
+    {
       "name": "automations.list",
       "params": "AutomationQuery",
       "result": "AutomationList"
@@ -1880,6 +2010,41 @@
       "name": "hermes.gatewaySettings.set",
       "params": "HermesSettingSet",
       "result": "HermesSettingChange"
+    },
+    {
+      "name": "hermes.gatewayModel.get",
+      "params": null,
+      "result": "HermesGatewayModelDto"
+    },
+    {
+      "name": "hermes.gatewayModel.set",
+      "params": "HermesGatewayModelSet",
+      "result": "HermesGatewayModelChange"
+    },
+    {
+      "name": "hermes.gatewayFallbacks.get",
+      "params": null,
+      "result": "HermesGatewayFallbacksDto"
+    },
+    {
+      "name": "hermes.gatewayFallbacks.set",
+      "params": "HermesGatewayFallbacksSet",
+      "result": "HermesGatewayFallbacksChange"
+    },
+    {
+      "name": "hermes.gatewayTasks.get",
+      "params": null,
+      "result": "HermesGatewayTasksDto"
+    },
+    {
+      "name": "hermes.gatewayTasks.set",
+      "params": "HermesGatewayTaskSet",
+      "result": "HermesGatewayTasksChange"
+    },
+    {
+      "name": "hermes.gatewayTasks.useMainForAll",
+      "params": "HermesGatewayTasksReset",
+      "result": "HermesGatewayTasksChange"
     },
     {
       "name": "hermes.jobs.runs",

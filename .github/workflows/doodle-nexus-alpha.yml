@@ -2,7 +2,7 @@ name: Doodle Nexus Android Alpha
 
 on:
   push:
-    branches: [doodle/machine-compatibility, doodle/large-chat-performance]
+    branches: [doodle/machine-compatibility, doodle/large-chat-performance, doodle/upstream-4.3.4]
   workflow_dispatch:
 
 permissions:

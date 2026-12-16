@@ -6,10 +6,13 @@ part of 'hermes_desktop_api_service.dart';
 /// A dashboard sign-in the gateway refused (401 or 403) after it was
 /// reloaded. A [StateError] still, as callers caught it before.
 final class HermesDashboardSignInExpired extends StateError {
-  HermesDashboardSignInExpired(this.status)
+  HermesDashboardSignInExpired(this.status, {this.detail})
     : super('Hermes dashboard sign-in expired.');
 
   final int status;
+
+  /// The bounded `detail` Hermes gave, when it gave one; kept in core.
+  final String? detail;
 }
 
 final class HermesDesktopHttpException implements Exception {
@@ -148,7 +151,9 @@ extension _HermesDesktopAuthRest on HermesDesktopApiService {
     final state = oidcRandomToken();
     final verifier = oidcRandomToken(byteCount: 64);
     final challenge = oidcS256Challenge(verifier);
-    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    final server = _bindLoopbackServer != null
+        ? await _bindLoopbackServer()
+        : await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     final redirectUri = Uri.parse('http://127.0.0.1:${server.port}/callback');
     final authorize = _uri('/auth/native/authorize').replace(
       queryParameters: {
@@ -240,10 +245,20 @@ extension _HermesDesktopAuthRest on HermesDesktopApiService {
       }
     });
     try {
-      final result = await _browserAuth.authorize(
-        authorize,
-        redirectUri: appRedirect,
-      );
+      final BrowserAuthResult result;
+      try {
+        result = await _browserAuth
+            .authorize(authorize, redirectUri: appRedirect)
+            .timeout(nativeSignInTimeout);
+      } on TimeoutException {
+        try {
+          await _browserAuth.cancel();
+        } catch (_) {}
+        throw TimeoutException(
+          'Hermes sign-in timed out waiting for the local callback.',
+          nativeSignInTimeout,
+        );
+      }
       if (result.outcome == BrowserAuthOutcome.cancelled) return null;
       // A sheet can end on the app's redirect only after the listener sent
       // it there, which settled the callback first.
@@ -277,7 +292,7 @@ extension _HermesDesktopAuthRest on HermesDesktopApiService {
         await candidate.response.close();
       }
       throw StateError('Hermes sign-in callback closed.');
-    })().timeout(const Duration(minutes: 5));
+    })().timeout(nativeSignInTimeout);
     // This sign-in's own callback: it signs in only with a code.
     final code = request.uri.queryParameters['code'] ?? '';
     request.response
@@ -634,7 +649,10 @@ extension _HermesDesktopAuthRest on HermesDesktopApiService {
           beforeSend: beforeSend,
         );
       }
-      throw HermesDashboardSignInExpired(response.status);
+      throw HermesDashboardSignInExpired(
+        response.status,
+        detail: _hermesDesktopErrorDetail(response.body),
+      );
     }
     if (response.status < 200 || response.status >= 300) {
       throw HermesDesktopHttpException(

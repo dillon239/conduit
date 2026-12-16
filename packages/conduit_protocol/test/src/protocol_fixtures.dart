@@ -1536,6 +1536,7 @@ final Map<String, Object> protocolFixtures = <String, Object>{
     chatId: 'local:hermes_s1',
     title: 'Plan the trip',
     preview: 'Where to?',
+    listTitle: 'Plan the trip',
     updatedAtMs: 1767225600000,
     pinned: true,
   ),
@@ -1596,6 +1597,21 @@ final Map<String, Object> protocolFixtures = <String, Object>{
     offered: true,
   ),
   'hermesSessionSearchUnavailable': const HermesSessionSearchResults(),
+  'hermesSessionSearchTitles': const HermesSessionSearch(
+    query: 'ferry',
+    matchTitles: true,
+  ),
+  'hermesSessionSearchTitlesOnly': const HermesSessionSearchResults(
+    hits: <HermesSessionSearchHitDto>[
+      HermesSessionSearchHitDto(
+        sessionId: 's6',
+        chatId: 'local:hermes_s6',
+        title: 'Ferry times',
+        archived: true,
+      ),
+    ],
+    titlesOnly: HermesSearchTitlesOnly.unreachable,
+  ),
   'hermesSessionSearchHitDto': const HermesSessionSearchHitDto(
     sessionId: 's7',
     chatId: 'local:hermes_s7',
@@ -2017,6 +2033,207 @@ final Map<String, Object> protocolFixtures = <String, Object>{
   'hermesSettingChangeUnverified': const HermesSettingChange(
     outcome: HermesSettingOutcome.unknown,
     reason: HermesSettingReason.unverified,
+  ),
+  'hermesGatewayModelDto': const HermesGatewayModelDto(
+    available: true,
+    current: HermesGatewayModelChoiceDto(
+      provider: 'custom',
+      model: 'demo-model',
+    ),
+    options: <HermesGatewayModelOptionDto>[
+      HermesGatewayModelOptionDto(
+        choice: HermesGatewayModelChoiceDto(
+          provider: 'custom',
+          model: 'demo-model',
+        ),
+        name: 'Demo Model',
+        providerName: 'Demo Lab',
+      ),
+      HermesGatewayModelOptionDto(
+        choice: HermesGatewayModelChoiceDto(
+          provider: 'custom',
+          model: 'demo-fast',
+        ),
+        name: 'demo-fast',
+        providerName: 'Demo Lab',
+        reasoning: true,
+        fast: true,
+      ),
+    ],
+    detectedContextLength: 131072,
+  ),
+  'hermesGatewayModelUnavailable': const HermesGatewayModelDto(),
+  'hermesGatewayModelChoiceDto': const HermesGatewayModelChoiceDto(
+    provider: 'openrouter',
+    model: 'vendor/demo-model',
+  ),
+  'hermesGatewayModelOptionDto': const HermesGatewayModelOptionDto(
+    choice: HermesGatewayModelChoiceDto(
+      provider: 'custom',
+      model: 'demo-model',
+    ),
+    name: 'Demo Model',
+    providerName: 'custom',
+    reasoning: false,
+  ),
+  'hermesGatewayModelSet': const HermesGatewayModelSet(
+    choice: HermesGatewayModelChoiceDto(provider: 'custom', model: 'demo-fast'),
+    seen: HermesGatewayModelChoiceDto(provider: 'custom', model: 'demo-model'),
+    confirmed: true,
+    connection: '0a1b2c3d:2',
+  ),
+  'hermesGatewayModelChange': const HermesGatewayModelChange(
+    outcome: HermesModelChangeOutcome.made,
+    current: HermesGatewayModelChoiceDto(provider: 'nous', model: 'demo-model'),
+    staleTasks: <String>['vision'],
+    routedTools: <String>['web'],
+    notice: 'A larger window costs more.',
+  ),
+  'hermesGatewayModelChangeConfirm': const HermesGatewayModelChange(
+    outcome: HermesModelChangeOutcome.confirm,
+    current: HermesGatewayModelChoiceDto(
+      provider: 'custom',
+      model: 'demo-model',
+    ),
+    warning: 'demo-fast has known pricing above the threshold.',
+  ),
+  'hermesGatewayModelChangeRefused': const HermesGatewayModelChange(
+    outcome: HermesModelChangeOutcome.refused,
+    reason: HermesModelChangeReason.restartRequired,
+  ),
+  'hermesGatewayFallbacksDto': const HermesGatewayFallbacksDto(
+    available: true,
+    entries: <HermesGatewayModelChoiceDto>[
+      HermesGatewayModelChoiceDto(
+        provider: 'harbor-labs',
+        model: 'kestrel-pro',
+      ),
+      HermesGatewayModelChoiceDto(provider: 'lumen-ai', model: 'lumen-7b'),
+    ],
+    legacy: <HermesGatewayModelChoiceDto>[
+      HermesGatewayModelChoiceDto(
+        provider: 'lumen-ai',
+        model: 'lumen-reasoner',
+      ),
+    ],
+  ),
+  'hermesGatewayFallbacksUnavailable': const HermesGatewayFallbacksDto(),
+  'hermesFallbackRowKept': const HermesFallbackRowDto(from: 1),
+  'hermesFallbackRowAdded': const HermesFallbackRowDto(
+    added: HermesGatewayModelChoiceDto(
+      provider: 'lumen-ai',
+      model: 'lumen-reasoner',
+    ),
+  ),
+  'hermesGatewayFallbacksSet': const HermesGatewayFallbacksSet(
+    seen: <HermesGatewayModelChoiceDto>[
+      HermesGatewayModelChoiceDto(
+        provider: 'harbor-labs',
+        model: 'kestrel-pro',
+      ),
+      HermesGatewayModelChoiceDto(provider: 'lumen-ai', model: 'lumen-7b'),
+    ],
+    rows: <HermesFallbackRowDto>[
+      HermesFallbackRowDto(from: 1),
+      HermesFallbackRowDto(
+        added: HermesGatewayModelChoiceDto(
+          provider: 'lumen-ai',
+          model: 'lumen-reasoner',
+        ),
+      ),
+    ],
+    connection: '0a1b2c3d:2',
+  ),
+  'hermesGatewayFallbacksChange': const HermesGatewayFallbacksChange(
+    outcome: HermesSettingOutcome.made,
+    current: HermesGatewayFallbacksDto(
+      available: true,
+      entries: <HermesGatewayModelChoiceDto>[
+        HermesGatewayModelChoiceDto(provider: 'lumen-ai', model: 'lumen-7b'),
+      ],
+    ),
+  ),
+  'hermesGatewayFallbacksChangeRefused': const HermesGatewayFallbacksChange(
+    outcome: HermesSettingOutcome.refused,
+    reason: HermesSettingReason.changedElsewhere,
+  ),
+  'hermesGatewayTasksDto': const HermesGatewayTasksDto(
+    available: true,
+    tasks: <HermesGatewayTaskDto>[
+      HermesGatewayTaskDto(task: 'vision'),
+      HermesGatewayTaskDto(
+        task: 'compression',
+        route: HermesTaskRouteDto(
+          choice: HermesGatewayModelChoiceDto(
+            provider: 'lumen-ai',
+            model: 'lumen-7b',
+          ),
+          effort: 'high',
+        ),
+        onMainRoute: false,
+      ),
+      HermesGatewayTaskDto(
+        task: 'demo_digest',
+        label: 'Daily Digest',
+        plugin: true,
+        inheritsFrom: 'compression',
+      ),
+    ],
+  ),
+  'hermesGatewayTasksUnavailable': const HermesGatewayTasksDto(),
+  'hermesTaskRouteDto': const HermesTaskRouteDto(
+    choice: HermesGatewayModelChoiceDto(
+      provider: 'harbor-labs',
+      model: 'kestrel-mini',
+    ),
+    effort: 'minimal',
+  ),
+  'hermesGatewayTaskDto': const HermesGatewayTaskDto(
+    task: 'demo_digest',
+    label: 'Daily Digest',
+    plugin: true,
+    route: HermesTaskRouteDto(effort: 'low'),
+  ),
+  'hermesGatewayTaskSet': const HermesGatewayTaskSet(
+    task: 'title_generation',
+    target: HermesTaskRouteDto(
+      choice: HermesGatewayModelChoiceDto(
+        provider: 'harbor-labs',
+        model: 'kestrel-mini',
+      ),
+    ),
+    seen: HermesTaskRouteDto(effort: 'low'),
+    confirmed: true,
+    connection: '0a1b2c3d:2',
+  ),
+  'hermesGatewayTasksReset': const HermesGatewayTasksReset(
+    seen: <HermesGatewayTaskDto>[
+      HermesGatewayTaskDto(
+        task: 'vision',
+        route: HermesTaskRouteDto(
+          choice: HermesGatewayModelChoiceDto(
+            provider: 'harbor-labs',
+            model: 'kestrel-pro',
+          ),
+        ),
+      ),
+      HermesGatewayTaskDto(
+        task: 'voice_chat',
+        route: HermesTaskRouteDto(effort: 'none'),
+      ),
+    ],
+    connection: '0a1b2c3d:2',
+  ),
+  'hermesGatewayTasksChange': const HermesGatewayTasksChange(
+    outcome: HermesModelChangeOutcome.made,
+    current: HermesGatewayTasksDto(
+      available: true,
+      tasks: <HermesGatewayTaskDto>[HermesGatewayTaskDto(task: 'vision')],
+    ),
+  ),
+  'hermesGatewayTasksChangeConfirm': const HermesGatewayTasksChange(
+    outcome: HermesModelChangeOutcome.confirm,
+    warning: 'kestrel-contributor trains on the prompts it is sent.',
   ),
   'hermesJobDtoScheduled': const HermesJobDto(
     id: 'j3',
@@ -3074,6 +3291,9 @@ final Map<String, Object> protocolFixtures = <String, Object>{
     ),
   ),
   'renameFolder': const RenameFolder(id: 'folder-1', name: 'Side project'),
+  'moveFolder': const MoveFolder(id: 'folder-2', parentId: 'folder-1'),
+  'moveFolderTop': const MoveFolder(id: 'folder-2'),
+  'setFolderExpanded': const SetFolderExpanded(id: 'folder-1', expanded: true),
   'chatListFoldersOff': const ChatList(foldersEnabled: false),
   'moveChat': const MoveChat(chatId: 'chat-7c1f0b2a', folderId: 'folder-1'),
   'tag': const TagDto(id: 'work_notes', name: 'Work notes'),
@@ -3288,6 +3508,13 @@ final Map<String, Object> protocolFixtures = <String, Object>{
     title: 'Rewriting the sync engine',
     snippet: 'the <b>outbox</b> drains oldest-first',
     updatedAtMs: 1758412800000,
+    summary: ChatSummary(
+      id: 'chat-7c1f0b2a',
+      title: 'Rewriting the sync engine',
+      updatedAtMs: 1758412800000,
+      pinned: true,
+      menu: ChatMenuAbilities(move: true, markUnread: true, tags: true),
+    ),
   ),
   'chatSearchResults': const ChatSearchResults(
     hits: <ChatSearchHit>[
@@ -3335,11 +3562,14 @@ final Map<String, Object> protocolFixtures = <String, Object>{
     themePaletteId: 't3_chat',
     uiFontSize: 16,
     localeCode: 'zh-Hant',
+    drawerShowPinned: false,
+    drawerShowRecent: false,
   ),
   'appPreferencesPatch': const AppPreferencesPatch(
     themePaletteId: 'claude',
     uiFontSize: 15,
     clearLocaleCode: true,
+    drawerShowFolders: false,
   ),
 
   // Replies and payloads that were ad-hoc maps before 1.51.0; the goldens
@@ -3367,6 +3597,18 @@ final Map<String, Object> protocolFixtures = <String, Object>{
   ),
   // `chat` stays on the wire as null rather than being left out.
   'chatResultMissing': const ChatResult(),
+  'chatOlderResult': const ChatOlderResult(
+    messages: <ChatMessageDto>[
+      ChatMessageDto(
+        id: 'msg-older-1',
+        role: 'user',
+        content: 'Earlier question',
+        timestampMs: 1758412700000,
+      ),
+    ],
+    hasOlder: true,
+    reset: false,
+  ),
   'ratedResult': const RatedResult(rated: true),
   'stoppedResult': const StoppedResult(stopped: true),
   'noteResult': const NoteResult(
@@ -3537,10 +3779,11 @@ final Map<String, Object> protocolFixtures = <String, Object>{
       recoveryCodesRemaining: 8,
     ),
   ),
-  'twoStepStatusDto': const TwoStepStatusDto(
-    required: true,
-  ),
+  'twoStepStatusDto': const TwoStepStatusDto(required: true),
   'apiKeyValue': const ApiKeyValue(key: 'demo-api-key'),
+  'apiKeyValueHint': const ApiKeyValue(key: 'sk-…demo', hint: true),
+  'apiKeyCreated': const ApiKeyCreated(key: 'demo-api-key', shownOnce: true),
+  'apiKeyCreatedUnread': const ApiKeyCreated(),
   'accountChangeRef': const AccountChangeRef(accountId: 'account-1'),
   'accountTwoStepCode': const AccountTwoStepCode(
     accountId: 'account-1',
@@ -3918,9 +4161,7 @@ final Map<String, Object> protocolFixtures = <String, Object>{
     maxItems: 2,
     defaultChoices: <int>[1],
   ),
-  'chatElicitation': const ChatElicitationDto(
-    supported: false,
-  ),
+  'chatElicitation': const ChatElicitationDto(supported: false),
   'chatElicitationValue': const ChatElicitationValueDto(
     name: 'pilot',
     boolean: true,
@@ -5388,6 +5629,7 @@ final Map<String, Object> protocolFixtures = <String, Object>{
     role: 'pending',
     lastActiveAt: 1764940000000,
     createdAt: 1764930000000,
+    groupIds: ['group-2', 'group-5'],
   ),
   'adminUserPage': const AdminUserPage(
     accountId: 'account-1',
@@ -5460,6 +5702,257 @@ final Map<String, Object> protocolFixtures = <String, Object>{
     accountId: 'account-1',
     outcome: AdminChangeOutcome.made,
     userId: 'user-2',
+  ),
+  'adminGroup': const AdminGroup(
+    id: 'group-1',
+    name: 'Harbour Crew',
+    share: AdminGroupShare.members,
+    memberCount: 3,
+    updatedAt: 1796452828,
+    customPermissions: true,
+  ),
+  'adminGroupListQuery': const AdminGroupListQuery(accountId: 'account-1'),
+  'adminGroupList': const AdminGroupList(
+    accountId: 'account-1',
+    groups: [
+      AdminGroup(id: 'group-1', name: 'Harbour Crew'),
+      AdminGroup(
+        id: 'group-2',
+        name: 'Night Shift',
+        parentGroupId: 'group-1',
+        share: AdminGroupShare.noOne,
+      ),
+    ],
+  ),
+  'adminGroupKey': const AdminGroupKey(
+    accountId: 'account-1',
+    groupId: 'group-1',
+  ),
+  'adminGroupDetail': const AdminGroupDetail(
+    accountId: 'account-1',
+    groupId: 'group-1',
+    group: AdminGroup(id: 'group-1', name: 'Harbour Crew'),
+  ),
+  'adminGroupNew': const AdminGroupNew(
+    accountId: 'account-1',
+    name: 'Night Shift',
+    parentGroupId: 'group-1',
+  ),
+  'adminGroupEdit': const AdminGroupEdit(
+    accountId: 'account-1',
+    groupId: 'group-2',
+    seenUpdatedAt: 1796452828,
+    name: 'Night Crew',
+    move: true,
+    permissionChanges: [
+      AdminPermissionChange(section: 'workspace', key: 'tools', value: true),
+    ],
+  ),
+  'adminPermissionChange': const AdminPermissionChange(
+    section: 'features',
+    key: 'api_keys',
+    value: false,
+  ),
+  'adminPermission': const AdminPermission(
+    section: 'workspace',
+    key: 'tools',
+    own: true,
+    granted: false,
+    sensitive: true,
+  ),
+  'adminGroupPermissions': const AdminGroupPermissions(
+    accountId: 'account-1',
+    groupId: 'group-2',
+    updatedAt: 1796452828,
+    entries: [
+      AdminPermission(section: 'features', key: 'notes', granted: true),
+      AdminPermission(
+        section: 'features',
+        key: 'api_keys',
+        own: true,
+        sensitive: true,
+      ),
+    ],
+  ),
+  'adminImportFile': const AdminImportFile(
+    accountId: 'account-1',
+    path: '/tmp/invented-people.csv',
+    kind: AdminImportKind.members,
+    groupId: 'group-2',
+  ),
+  'adminImportRow': const AdminImportRow(
+    line: 3,
+    name: 'Juniper Vale',
+    email: 'juniper.vale@example.test',
+    role: AdminRole.pending,
+    hasPassword: true,
+    problem: AdminImportProblem.duplicateInFile,
+  ),
+  'adminImportPreview': const AdminImportPreview(
+    accountId: 'account-1',
+    importId: 'import-7',
+    rows: [
+      AdminImportRow(
+        line: 2,
+        name: 'Juniper Vale',
+        email: 'juniper.vale@example.test',
+        role: AdminRole.user,
+        hasPassword: true,
+      ),
+    ],
+  ),
+  'adminImportPreviewRefused': const AdminImportPreview(
+    accountId: 'account-1',
+    failure: AdminImportFailure.tooManyRows,
+  ),
+  'adminImportRowKey': const AdminImportRowKey(
+    accountId: 'account-1',
+    importId: 'import-7',
+    line: 2,
+  ),
+  'adminImportRowResult': const AdminImportRowResult(
+    accountId: 'account-1',
+    importId: 'import-7',
+    line: 2,
+    outcome: AdminChangeOutcome.refused,
+    refusal: AdminRefusal.notFound,
+    retry: true,
+  ),
+  'adminImportKey': const AdminImportKey(
+    accountId: 'account-1',
+    importId: 'import-7',
+  ),
+  'adminAccessItem': const AdminAccessItem(id: 'model-3', name: 'Lantern 8B'),
+  'adminAccessList': const AdminAccessList(
+    items: [AdminAccessItem(id: 'kb-1', name: 'Field Notes')],
+    total: 4,
+  ),
+  'adminGroupAccess': const AdminGroupAccess(
+    accountId: 'account-1',
+    groupId: 'group-2',
+    models: AdminAccessList(
+      items: [AdminAccessItem(id: 'model-3', name: 'Lantern 8B')],
+      total: 12,
+    ),
+    tools: AdminAccessList(total: 3),
+  ),
+  'adminDefaultPermissionsQuery': const AdminDefaultPermissionsQuery(
+    accountId: 'account-1',
+  ),
+  'adminDefaultPermissions': const AdminDefaultPermissions(
+    accountId: 'account-1',
+    version: 4503599627370495,
+    entries: [
+      AdminPermission(section: 'chat', key: 'edit', own: true),
+      AdminPermission(
+        section: 'features',
+        key: 'api_keys',
+        own: false,
+        sensitive: true,
+      ),
+    ],
+    stock: [
+      AdminPermissionChange(section: 'chat', key: 'edit', value: true),
+      AdminPermissionChange(section: 'features', key: 'api_keys', value: false),
+    ],
+  ),
+  'adminDefaultPermissionsEdit': const AdminDefaultPermissionsEdit(
+    accountId: 'account-1',
+    seenVersion: 4503599627370495,
+    permissionChanges: [
+      AdminPermissionChange(section: 'chat', key: 'edit', value: false),
+    ],
+  ),
+  'adminDefaultPermissionsResult': const AdminDefaultPermissionsResult(
+    accountId: 'account-1',
+    outcome: AdminChangeOutcome.refused,
+    refusal: AdminRefusal.changedElsewhere,
+    read: AdminDefaultPermissions(accountId: 'account-1', version: 7),
+  ),
+  'adminSettingValue': const AdminSettingValue(text: 'user'),
+  'adminSetting': const AdminSetting(
+    key: 'ENABLE_SIGNUP',
+    value: AdminSettingValue(flag: false),
+    asksWhen: AdminSettingValue(flag: true),
+  ),
+  'adminSettingsQuery': const AdminSettingsQuery(accountId: 'account-1'),
+  'adminSettings': const AdminSettings(
+    accountId: 'account-1',
+    settings: [
+      AdminSetting(
+        key: 'DEFAULT_USER_ROLE',
+        value: AdminSettingValue(text: 'pending'),
+        asksWhen: AdminSettingValue(text: 'admin'),
+      ),
+      AdminSetting(
+        key: 'DEFAULT_GROUP_ID',
+        value: AdminSettingValue(text: 'group-1'),
+      ),
+    ],
+    groups: [AdminGroupRef(id: 'group-1', name: 'Harbour Crew')],
+  ),
+  'adminSettingChange': const AdminSettingChange(
+    key: 'ENABLE_SIGNUP',
+    value: AdminSettingValue(flag: true),
+    seen: AdminSettingValue(flag: false),
+  ),
+  'adminSettingsEdit': const AdminSettingsEdit(
+    accountId: 'account-1',
+    changes: [
+      AdminSettingChange(
+        key: 'ADMIN_EMAIL',
+        value: AdminSettingValue(text: 'office@example.test'),
+        seen: AdminSettingValue(text: ''),
+      ),
+    ],
+  ),
+  'adminSettingsResult': const AdminSettingsResult(
+    accountId: 'account-1',
+    outcome: AdminSettingsOutcome.notStored,
+    notStored: ['DEFAULT_USER_ROLE'],
+    read: AdminSettings(accountId: 'account-1', groupsUnread: true),
+  ),
+  'adminGroupChangeResult': const AdminGroupChangeResult(
+    accountId: 'account-1',
+    outcome: AdminChangeOutcome.made,
+    groupId: 'group-1',
+    droppedUserIds: ['user-9'],
+    detail: AdminGroupDetail(
+      accountId: 'account-1',
+      groupId: 'group-1',
+      group: AdminGroup(id: 'group-1', name: 'Harbour Crew'),
+    ),
+  ),
+  'adminGroupMembersQuery': const AdminGroupMembersQuery(
+    accountId: 'account-1',
+    groupId: 'group-1',
+    membership: AdminGroupMembership.inherited,
+    query: 'wren',
+    page: 2,
+  ),
+  'adminGroupMembersPage': const AdminGroupMembersPage(
+    accountId: 'account-1',
+    groupId: 'group-1',
+    total: 1,
+    direct: 2,
+    inherited: 1,
+    items: [
+      AdminGroupMember(
+        id: 'user-1',
+        name: 'Wren Abernathy',
+        direct: false,
+        viaGroupIds: ['group-2'],
+      ),
+    ],
+  ),
+  'adminGroupMember': const AdminGroupMember(
+    id: 'user-1',
+    name: 'Wren Abernathy',
+  ),
+  'adminGroupMemberChange': const AdminGroupMemberChange(
+    accountId: 'account-1',
+    groupId: 'group-1',
+    userIds: ['user-1'],
   ),
   'automationList': const AutomationList(
     available: true,
@@ -5960,6 +6453,8 @@ final Map<String, Object Function(Map<String, dynamic>)> protocolDecoders =
       'hermesSessionSearch': HermesSessionSearch.fromJson,
       'hermesSessionSearchResults': HermesSessionSearchResults.fromJson,
       'hermesSessionSearchUnavailable': HermesSessionSearchResults.fromJson,
+      'hermesSessionSearchTitles': HermesSessionSearch.fromJson,
+      'hermesSessionSearchTitlesOnly': HermesSessionSearchResults.fromJson,
       'hermesSessionSearchHitDto': HermesSessionSearchHitDto.fromJson,
       'hermesCheckpointDto': HermesCheckpointDto.fromJson,
       'hermesCheckpointList': HermesCheckpointList.fromJson,
@@ -6034,6 +6529,30 @@ final Map<String, Object Function(Map<String, dynamic>)> protocolDecoders =
       'hermesSettingSet': HermesSettingSet.fromJson,
       'hermesSettingChange': HermesSettingChange.fromJson,
       'hermesSettingChangeUnverified': HermesSettingChange.fromJson,
+      'hermesGatewayModelDto': HermesGatewayModelDto.fromJson,
+      'hermesGatewayModelUnavailable': HermesGatewayModelDto.fromJson,
+      'hermesGatewayModelChoiceDto': HermesGatewayModelChoiceDto.fromJson,
+      'hermesGatewayModelOptionDto': HermesGatewayModelOptionDto.fromJson,
+      'hermesGatewayModelSet': HermesGatewayModelSet.fromJson,
+      'hermesGatewayModelChange': HermesGatewayModelChange.fromJson,
+      'hermesGatewayModelChangeConfirm': HermesGatewayModelChange.fromJson,
+      'hermesGatewayModelChangeRefused': HermesGatewayModelChange.fromJson,
+      'hermesGatewayFallbacksDto': HermesGatewayFallbacksDto.fromJson,
+      'hermesGatewayFallbacksUnavailable': HermesGatewayFallbacksDto.fromJson,
+      'hermesFallbackRowKept': HermesFallbackRowDto.fromJson,
+      'hermesFallbackRowAdded': HermesFallbackRowDto.fromJson,
+      'hermesGatewayFallbacksSet': HermesGatewayFallbacksSet.fromJson,
+      'hermesGatewayFallbacksChange': HermesGatewayFallbacksChange.fromJson,
+      'hermesGatewayFallbacksChangeRefused':
+          HermesGatewayFallbacksChange.fromJson,
+      'hermesGatewayTasksDto': HermesGatewayTasksDto.fromJson,
+      'hermesGatewayTasksUnavailable': HermesGatewayTasksDto.fromJson,
+      'hermesTaskRouteDto': HermesTaskRouteDto.fromJson,
+      'hermesGatewayTaskDto': HermesGatewayTaskDto.fromJson,
+      'hermesGatewayTaskSet': HermesGatewayTaskSet.fromJson,
+      'hermesGatewayTasksReset': HermesGatewayTasksReset.fromJson,
+      'hermesGatewayTasksChange': HermesGatewayTasksChange.fromJson,
+      'hermesGatewayTasksChangeConfirm': HermesGatewayTasksChange.fromJson,
       'hermesApprovalModeSet': HermesApprovalModeSet.fromJson,
       'hermesJobDtoScheduled': HermesJobDto.fromJson,
       'hermesJobsScheduling': HermesJobs.fromJson,
@@ -6224,6 +6743,9 @@ final Map<String, Object Function(Map<String, dynamic>)> protocolDecoders =
       'createFolder': CreateFolder.fromJson,
       'folderCreated': FolderCreated.fromJson,
       'renameFolder': RenameFolder.fromJson,
+      'moveFolder': MoveFolder.fromJson,
+      'moveFolderTop': MoveFolder.fromJson,
+      'setFolderExpanded': SetFolderExpanded.fromJson,
       'chatListFoldersOff': ChatList.fromJson,
       'moveChat': MoveChat.fromJson,
       'tag': TagDto.fromJson,
@@ -6274,6 +6796,7 @@ final Map<String, Object Function(Map<String, dynamic>)> protocolDecoders =
       'reviewerMode': ReviewerMode.fromJson,
       'chatResult': ChatResult.fromJson,
       'chatResultMissing': ChatResult.fromJson,
+      'chatOlderResult': ChatOlderResult.fromJson,
       'ratedResult': RatedResult.fromJson,
       'stoppedResult': StoppedResult.fromJson,
       'noteResult': NoteResult.fromJson,
@@ -6305,6 +6828,9 @@ final Map<String, Object Function(Map<String, dynamic>)> protocolDecoders =
       'accountSecurityDto': AccountSecurityDto.fromJson,
       'twoStepStatusDto': TwoStepStatusDto.fromJson,
       'apiKeyValue': ApiKeyValue.fromJson,
+      'apiKeyValueHint': ApiKeyValue.fromJson,
+      'apiKeyCreated': ApiKeyCreated.fromJson,
+      'apiKeyCreatedUnread': ApiKeyCreated.fromJson,
       'accountChangeRef': AccountChangeRef.fromJson,
       'accountTwoStepCode': AccountTwoStepCode.fromJson,
       'userVariableDto': UserVariableDto.fromJson,
@@ -6597,6 +7123,42 @@ final Map<String, Object Function(Map<String, dynamic>)> protocolDecoders =
       'adminPasswordChange': AdminPasswordChange.fromJson,
       'adminUserNew': AdminUserNew.fromJson,
       'adminAddResult': AdminAddResult.fromJson,
+      'adminGroup': AdminGroup.fromJson,
+      'adminGroupListQuery': AdminGroupListQuery.fromJson,
+      'adminGroupList': AdminGroupList.fromJson,
+      'adminGroupKey': AdminGroupKey.fromJson,
+      'adminGroupDetail': AdminGroupDetail.fromJson,
+      'adminGroupNew': AdminGroupNew.fromJson,
+      'adminGroupEdit': AdminGroupEdit.fromJson,
+      'adminPermissionChange': AdminPermissionChange.fromJson,
+      'adminPermission': AdminPermission.fromJson,
+      'adminGroupPermissions': AdminGroupPermissions.fromJson,
+      'adminImportFile': AdminImportFile.fromJson,
+      'adminImportRow': AdminImportRow.fromJson,
+      'adminImportPreview': AdminImportPreview.fromJson,
+      'adminImportPreviewRefused': AdminImportPreview.fromJson,
+      'adminImportRowKey': AdminImportRowKey.fromJson,
+      'adminImportRowResult': AdminImportRowResult.fromJson,
+      'adminImportKey': AdminImportKey.fromJson,
+      'adminAccessItem': AdminAccessItem.fromJson,
+      'adminAccessList': AdminAccessList.fromJson,
+      'adminGroupAccess': AdminGroupAccess.fromJson,
+      'adminDefaultPermissionsQuery': AdminDefaultPermissionsQuery.fromJson,
+      'adminDefaultPermissions': AdminDefaultPermissions.fromJson,
+      'adminDefaultPermissionsEdit': AdminDefaultPermissionsEdit.fromJson,
+      'adminDefaultPermissionsResult': AdminDefaultPermissionsResult.fromJson,
+      'adminSettingValue': AdminSettingValue.fromJson,
+      'adminSetting': AdminSetting.fromJson,
+      'adminSettingsQuery': AdminSettingsQuery.fromJson,
+      'adminSettings': AdminSettings.fromJson,
+      'adminSettingChange': AdminSettingChange.fromJson,
+      'adminSettingsEdit': AdminSettingsEdit.fromJson,
+      'adminSettingsResult': AdminSettingsResult.fromJson,
+      'adminGroupChangeResult': AdminGroupChangeResult.fromJson,
+      'adminGroupMembersQuery': AdminGroupMembersQuery.fromJson,
+      'adminGroupMembersPage': AdminGroupMembersPage.fromJson,
+      'adminGroupMember': AdminGroupMember.fromJson,
+      'adminGroupMemberChange': AdminGroupMemberChange.fromJson,
       'automationQuery': AutomationQuery.fromJson,
       'automationRef': AutomationRef.fromJson,
       'automationRun': AutomationRunDto.fromJson,

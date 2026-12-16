@@ -7,6 +7,7 @@ import 'package:conduit_core/conduit_core.dart'
     show AppLifecyclePhase, CoverableAppLifecycle;
 import 'package:conduit_core/models/conversation.dart';
 import 'package:conduit_core/testing.dart' show FakeAppLifecycle;
+import 'package:fake_async/fake_async.dart';
 import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show RouteInformation;
@@ -56,8 +57,10 @@ void main() {
 
   Future<NativeScreenOutcome> present() => NativeScreens(api: api).present(
     NativeScreen.placeholder,
-    // As the core's handedBackChat finds it, asked once the screen is gone.
-    resolveChat: (id) => listed.where((chat) => chat.id == id).firstOrNull,
+    // As the core's resolveHandedBackChat finds a listed one, asked once the
+    // screen is gone.
+    resolveChat: (id, {required sharing}) =>
+        listed.where((chat) => chat.id == id).firstOrNull,
     openChat: (chat) async => opened.add(chat.id),
     cannotOpen: () => gone++,
     shareChat: (chat) async => shared.add(chat.id),
@@ -158,7 +161,7 @@ void main() {
 
       final showing = screens.present(
         NativeScreen.archivedChats,
-        resolveChat: (_) => null,
+        resolveChat: (_, {required sharing}) => null,
         openChat: (_) async {},
         cannotOpen: () {},
       );
@@ -167,7 +170,7 @@ void main() {
       var secondFellBack = 0;
       final second = await screens.present(
         NativeScreen.archivedChats,
-        resolveChat: (_) => null,
+        resolveChat: (_, {required sharing}) => null,
         openChat: (_) async {},
         cannotOpen: () {},
         orElse: () async => secondFellBack++,
@@ -207,6 +210,84 @@ void main() {
     check(await present()).isA<NativeScreenOpensChat>();
     check(opened).isEmpty();
     check(gone).equals(1);
+  });
+
+  group('a chat read after the screen has gone', () {
+    // What Flutter shows: its route and how many chats were picked.
+    var shownNow = ('/chat', 0);
+    var asked = Completer<bool>();
+    var reading = Completer<Conversation?>();
+
+    void reset() {
+      shownNow = ('/chat', 0);
+      asked = Completer<bool>();
+      reading = Completer<Conversation?>();
+    }
+
+    setUp(reset);
+
+    // A chat past the loaded list, read while the test holds the answer.
+    Future<NativeScreenOutcome> presentReading() =>
+        NativeScreens(api: api).present(
+          NativeScreen.placeholder,
+          resolveChat: (id, {required sharing}) {
+            asked.complete(sharing);
+            return reading.future;
+          },
+          whereShown: () => shownNow,
+          openChat: (chat) async => opened.add(chat.id),
+          cannotOpen: () => gone++,
+          shareChat: (chat) async => shared.add(chat.id),
+        );
+
+    final moves = <String, (String, int) Function((String, int))>{
+      'another chat is picked': (at) => (at.$1, at.$2 + 1),
+      'the router moves': (at) => ('/notes', at.$2),
+    };
+    for (final MapEntry(key: moved, value: move) in moves.entries) {
+      test('opens and shares nothing, and says nothing, when $moved '
+          'meanwhile', () async {
+        for (final exit in [
+          PlatformNativeScreenExit.openChat,
+          PlatformNativeScreenExit.shareChat,
+        ]) {
+          for (final found in [_chat('chat-deep'), null]) {
+            reset();
+            answer(exit, chatId: 'chat-deep');
+            final presenting = presentReading();
+            await asked.future;
+            shownNow = move(shownNow);
+            reading.complete(found);
+            await presenting;
+          }
+        }
+        check(because: 'no "cannot open" over where they are', gone)
+            .equals(0);
+        check(opened).isEmpty();
+        check(shared).isEmpty();
+      });
+    }
+
+    test('opens, shares, or says it cannot, when nothing moved', () async {
+      answer(PlatformNativeScreenExit.openChat, chatId: 'chat-deep');
+      reading.complete(_chat('chat-deep'));
+      await presentReading();
+      check(opened).deepEquals(['chat-deep']);
+      check(await asked.future).isFalse();
+
+      reset();
+      answer(PlatformNativeScreenExit.shareChat, chatId: 'chat-deep');
+      reading.complete(_chat('chat-deep'));
+      await presentReading();
+      check(shared).deepEquals(['chat-deep']);
+      check(because: 'read for sharing', await asked.future).isTrue();
+
+      reset();
+      answer(PlatformNativeScreenExit.openChat, chatId: 'chat-gone');
+      reading.complete(null);
+      await presentReading();
+      check(gone).equals(1);
+    });
   });
 
   test(
@@ -254,7 +335,7 @@ void main() {
 
     await screens.present(
       NativeScreen.placeholder,
-      resolveChat: (_) => null,
+      resolveChat: (_, {required sharing}) => null,
       openChat: (_) async {},
       cannotOpen: () {},
     );
@@ -266,6 +347,54 @@ void main() {
       AppLifecyclePhase.inactive,
       AppLifecyclePhase.resumed,
     ]);
+  });
+
+  test('lets Dart collect under a screen once the host has stopped sending '
+      'to it: one frame per pause, none without a screen', () {
+    fakeAsync((async) {
+      var frames = 0;
+      final shown = Completer<PlatformNativeScreenResult>();
+      when(() => api.present(any())).thenAnswer((_) => shown.future);
+      final screens = NativeScreens(api: api, forceFrame: () => frames++);
+      void sends(int count) {
+        for (var i = 0; i < count; i++) {
+          screens.hostSent();
+          async.elapse(NativeScreens.settleAfter ~/ 2);
+        }
+      }
+
+      sends(1);
+      async.elapse(NativeScreens.settleAfter);
+      check(because: 'no screen is up', frames).equals(0);
+
+      unawaited(
+        screens.present(
+          NativeScreen.placeholder,
+          resolveChat: (_, {required sharing}) => null,
+          openChat: (_) async {},
+          cannotOpen: () {},
+        ),
+      );
+      async.flushMicrotasks();
+      sends(4);
+      check(because: 'still sending', frames).equals(0);
+      async.elapse(NativeScreens.settleAfter);
+      check(frames).equals(1);
+      async.elapse(NativeScreens.settleAfter * 3);
+      check(because: 'once per pause', frames).equals(1);
+
+      sends(2);
+      async.elapse(NativeScreens.settleAfter);
+      check(because: 'the next batch', frames).equals(2);
+
+      screens.hostSent();
+      shown.complete(
+        PlatformNativeScreenResult(exit: PlatformNativeScreenExit.closed),
+      );
+      async.flushMicrotasks();
+      async.elapse(NativeScreens.settleAfter * 2);
+      check(because: 'the screen went before the pause', frames).equals(2);
+    });
   });
 
   test('a build without the screen, or no platform side, is unavailable, '

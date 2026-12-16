@@ -1503,6 +1503,9 @@ NativeAudioSheetParts buildNativeAudioSheetParts(
     value: l10n.ttsPreviewText,
   );
 
+  final bargeInUnavailable =
+      appSettings.sttPreference == SttPreference.serverOnly;
+
   final sttItems = <NativeSheetItemConfig>[
     sttSegment,
     // Android's recognizer takes a locale of its own; iOS's follows the
@@ -1525,10 +1528,13 @@ NativeAudioSheetParts buildNativeAudioSheetParts(
     NativeSheetItemConfig(
       id: 'voice-barge-in',
       title: l10n.voiceBargeIn,
-      subtitle: l10n.voiceBargeInDescription,
+      subtitle: bargeInUnavailable
+          ? l10n.voiceBargeInDeviceOnlyDescription
+          : l10n.voiceBargeInDescription,
       sfSymbol: 'waveform',
       kind: NativeSheetItemKind.toggle,
-      value: appSettings.voiceBargeInEnabled,
+      value: bargeInUnavailable ? false : appSettings.voiceBargeInEnabled,
+      disabled: bargeInUnavailable,
     ),
   ];
 
@@ -2194,6 +2200,9 @@ const nativeMemoryNewContentId = 'memory-new-content';
 const nativeMemoryNewTypeId = 'memory-new-type';
 const nativeMemoryNewPathId = 'memory-new-path';
 const nativeMemoryNewSaveId = 'memory-new-save';
+
+/// Reads the memory list again after it could not be read.
+const nativeMemoryRetryId = 'memory-retry';
 
 /// Prefixes of the Advanced rows of one memory's page, which save its type
 /// and path as they change; the memory id follows, URI-encoded.

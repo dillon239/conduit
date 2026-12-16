@@ -206,6 +206,9 @@ abstract final class ConduitMethods {
   /// One conversation with its transcript.
   static const String chatsGet = 'chats.get';
 
+  /// Fetches the next older page of messages for a remotely paged chat.
+  static const String chatsLoadOlder = 'chats.loadOlder';
+
   /// Full-text search over titles and message bodies.
   static const String chatsSearch = 'chats.search';
 
@@ -259,6 +262,15 @@ abstract final class ConduitMethods {
   /// them are kept: they leave the folder for the chat list, as the sync
   /// engine's own folder delete leaves them.
   static const String foldersDelete = 'folders.delete';
+
+  /// Moves a folder the account owns into another of its own folders, or to
+  /// the top level. Never into the folder itself or one of its subfolders.
+  static const String foldersMove = 'folders.move';
+
+  /// Opens or closes a folder in the sidebar, and keeps that on the server
+  /// for the account's next launch and its other clients. A folder shared
+  /// with the account keeps it on this device only.
+  static const String foldersSetExpanded = 'folders.setExpanded';
 
   /// A folder's settings: name, icon, system prompt, default models and
   /// project knowledge, read from the server as its page shows them.
@@ -828,11 +840,13 @@ abstract final class ConduitMethods {
   /// ([AccountSecurityDto]): no secret.
   static const String profileSecurity = 'profile.security';
 
-  /// The account's API key, to show or copy it.
+  /// The account's API key, to show or copy it, or only a hint of it from
+  /// a server that shows a key once ([ApiKeyValue]).
   static const String profileApiKeyGet = 'profile.apiKey.get';
 
-  /// A new API key, in place of any the account had. Its value is never
-  /// in the reply: `profile.security` and `profile.apiKey.get` read it back.
+  /// A new API key, in place of any the account had, with its value
+  /// ([ApiKeyCreated]): a server that shows a key once shows it nowhere
+  /// else.
   static const String profileApiKeyCreate = 'profile.apiKey.create';
 
   /// Deletes the account's API key.
@@ -845,6 +859,27 @@ abstract final class ConduitMethods {
   /// outcomeUnknown`): the session ends all the same, and the sign-in says
   /// the codes may have been replaced.
   static const String profileTwoStepRegenerate = 'profile.twoStep.regenerate';
+
+  /// Starts replacing the account's authenticator, checked with a current
+  /// code ([AccountTwoStepCode]), as the web's Replace. Nothing changes on
+  /// the server until it is confirmed; a refusal or a lost answer leaves
+  /// the authenticator as it was.
+  static const String profileTwoStepReplace = 'profile.twoStep.replace';
+
+  /// What to add to the new authenticator app ([TwoStepSetup]), for the
+  /// replacement [AccountChangeRef]'s account started. Refused
+  /// (`auth.twoStepExpired`) when none is under way for it.
+  static const String profileTwoStepSetup = 'profile.twoStep.setup';
+
+  /// Confirms the new authenticator with a code from it
+  /// ([AccountTwoStepCode]). Made, the server signs out every session of
+  /// the account, so this one ends too, and the sign-in shows the new
+  /// recovery codes once, as after Generate Recovery Codes.
+  static const String profileTwoStepConfirm = 'profile.twoStep.confirm';
+
+  /// Abandons the replacement [AccountChangeRef]'s account has under way,
+  /// started or still starting. Nothing is sent to the server.
+  static const String profileTwoStepCancel = 'profile.twoStep.cancel';
 
   /// Ends the account's session so it can sign in again, as two-step
   /// changes need a recent sign-in ([AccountChangeRef]). Nothing stored on
@@ -1063,6 +1098,79 @@ abstract final class ConduitMethods {
 
   /// Adds a person.
   static const String adminUsersAdd = 'admin.users.add';
+
+  /// Every group on the server.
+  static const String adminGroupsList = 'admin.groups.list';
+
+  /// One group.
+  static const String adminGroupsGet = 'admin.groups.get';
+
+  /// Makes a group (it uses the default permissions).
+  static const String adminGroupsCreate = 'admin.groups.create';
+
+  /// Changes a group's name, description, parent, sharing or the switches
+  /// of its permissions changed (written into the group as freshly read);
+  /// refused with nothing sent if it changed since editing began.
+  static const String adminGroupsUpdate = 'admin.groups.update';
+
+  /// A group's permissions: its own switches, what its members get anyway
+  /// (the defaults and its parents) and which switches ask first.
+  static const String adminGroupsPermissions = 'admin.groups.permissions';
+
+  /// The models, knowledge and tools a group's members can reach, each
+  /// with how many the server has. Read-only.
+  static const String adminGroupsAccess = 'admin.groups.access';
+
+  /// The default permissions every user starts from, with a version to
+  /// save against and the server's stock values.
+  static const String adminPermissionsDefaults = 'admin.permissions.defaults';
+
+  /// Saves the switches changed in the default permissions, written into
+  /// them as freshly read (the server replaces them whole); refused with
+  /// nothing sent if they changed since editing began.
+  static const String adminPermissionsSaveDefaults =
+      'admin.permissions.saveDefaults';
+
+  /// The admin settings Conduit edits, as the server holds them, with the
+  /// groups a default group can be picked from.
+  static const String adminSettingsGet = 'admin.settings.get';
+
+  /// Saves the admin settings changed, written into the server's admin
+  /// config as read just before (the server replaces it whole, the
+  /// two-step policy left out); refused with nothing sent if a changed
+  /// setting no longer holds the value seen. Told from a read after.
+  static const String adminSettingsSave = 'admin.settings.save';
+
+  /// Check Again after a save whose outcome isn't known: reads the admin
+  /// config and tells, setting by setting, whether it holds each change as
+  /// a save would send it (made, or not stored for the ones it doesn't).
+  /// Writes nothing.
+  static const String adminSettingsCheck = 'admin.settings.check';
+
+  /// Deletes a group.
+  static const String adminGroupsDelete = 'admin.groups.delete';
+
+  /// One page of a group's members.
+  static const String adminGroupsMembers = 'admin.groups.members';
+
+  /// Adds people to a group directly.
+  static const String adminGroupsAddMembers = 'admin.groups.addMembers';
+
+  /// Removes direct members from a group.
+  static const String adminGroupsRemoveMembers = 'admin.groups.removeMembers';
+
+  /// Reads an import file by its path and holds its rows (passwords
+  /// included) in the daemon only, for the account's session.
+  static const String adminImportPreview = 'admin.import.preview';
+
+  /// Sends one held row (a person added, or one added to the group).
+  static const String adminImportRow = 'admin.import.row';
+
+  /// Looks up whether a row not known was made, before any retry.
+  static const String adminImportCheck = 'admin.import.check';
+
+  /// Drops the held rows.
+  static const String adminImportCancel = 'admin.import.cancel';
 
   // automations.* -- the account's Open WebUI scheduled tasks (core's
   // Automations), behind Settings' Advanced as on the phone.
@@ -1398,6 +1506,23 @@ abstract final class ConduitMethods {
   /// Gateway's `config.yaml`), read and changed one at a time.
   static const String hermesGatewaySettingsGet = 'hermes.gatewaySettings.get';
   static const String hermesGatewaySettingsSet = 'hermes.gatewaySettings.set';
+
+  /// The gateway's default model and the models it offers, and a change of
+  /// it (which the gateway may hold for a confirmation first).
+  static const String hermesGatewayModelGet = 'hermes.gatewayModel.get';
+  static const String hermesGatewayModelSet = 'hermes.gatewayModel.set';
+
+  /// The models the gateway tries when its default model fails, and a
+  /// change of that list (written whole).
+  static const String hermesGatewayFallbacksGet = 'hermes.gatewayFallbacks.get';
+  static const String hermesGatewayFallbacksSet = 'hermes.gatewayFallbacks.set';
+
+  /// The models the gateway's background tasks use, a change of one task,
+  /// and every task back on the main model.
+  static const String hermesGatewayTasksGet = 'hermes.gatewayTasks.get';
+  static const String hermesGatewayTasksSet = 'hermes.gatewayTasks.set';
+  static const String hermesGatewayTasksUseMainForAll =
+      'hermes.gatewayTasks.useMainForAll';
 
   /// The sessions a scheduled agent's runs wrote, newest first (a Desktop
   /// Gateway's).

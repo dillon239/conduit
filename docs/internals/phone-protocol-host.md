@@ -180,8 +180,10 @@ and Profile configurations use, therefore turns the setting into two: without
 it each package's object is left out of the link
 (`EXCLUDED_SOURCE_FILE_NAMES`), and with it the Swift condition
 `CONDUIT_NATIVE_SCREENS` is on, which every Swift user of the packages in
-`ios/Runner` is behind. The debug placeholder is behind `DEBUG` as well, so a
-TestFlight build answers it `unavailable`. Excluding an object does not stop
+`ios/Runner` is behind. The debug placeholder is behind `DEBUG` as well, so
+a TestFlight build answers it `unavailable`, and the chat list's signposts
+record only under `DEBUG` or `CONDUIT_PROFILE` (which `Release.xcconfig` sets
+for the Profile configuration only). Excluding an object does not stop
 Xcode copying a package's resource bundle into the app, so the packages have
 no resources: the strings are generated as Swift tables, not `.lproj` files.
 What an App Store build does hold is the native-screen Pigeon call, which
@@ -245,17 +247,30 @@ a second router: "open this chat" or "share this chat" goes back, and
 Flutter opens the chat as the sidebar's Chats list does, or shows its share
 sheet for it. That list is `chats.list`'s: the account's chats (Open WebUI or
 LibreChat) and the device's Direct and Apple ones, which it opens alike.
-Hermes sessions are not in it. The core's `handedBackChat` decides, from the
-chats Flutter has listed: while Hermes is the only backend there is no Chats
-list, so no listed chat opens (a native screen shows that from
-`Capabilities.hermesOnly`), and a chat deleted or left with another account
-while the screen was up no longer opens either; Flutter says so.
+Hermes sessions are not in it. The core's `resolveHandedBackChat` decides.
+While Hermes is the only backend there is no Chats list, so nothing opens (a
+native screen shows that from `Capabilities.hermesOnly`). A chat in the list
+Flutter has loaded opens at once. Any other, such as one past the loaded
+page, a folder's, or another user's in a shared folder, is named as the
+sidebar would hold it: from the row stored here, else as its account's chat.
+Nothing is read in full until the open, which reads it once as it reads any
+chat (this device's copy, else the account's server), so a shared folder's
+chat is fetched once, as from the sidebar. A chat that is neither stored
+here nor on the account's server any more (deleted, or left with another
+account, while the screen was up) fails to open and says so, as any failed
+open does; so does one not stored here while offline. One deleted only on
+the server still opens from the copy stored here, as it does from the
+sidebar, until a sync removes that copy. An on-device chat
+not stored here does not open. Sharing reads nothing after, so a chat not
+stored here is read in full before its sheet shows. If another chat is picked
+or the router moves while a lookup waits, it is dropped without a word
+(`present`'s `whereShown`).
 
 Archived chats are listed only while the shared list includes them
 (`chats.setArchivedVisible`), which is the sidebar's own choice too: the
-screen includes them and leaves them in, so the chat it hands back is found,
-and the sidebar's call site puts its own choice back only after `present`
-has returned, the chat opened or shared.
+screen includes them and leaves them in, so the chat it hands back is found
+without a read, and the sidebar's call site puts its own choice back only
+after `present` has returned, the chat opened or shared.
 
 **Going somewhere underneath.** A notification tap, a share into the app, a
 link or an intent may move Flutter's router while a screen covers it. The
@@ -286,17 +301,73 @@ background leaves it there until Flutter reports `resumed`. A widget that asks
 whether it is seen, such as the chat page keeping its chat read, follows
 Flutter's view instead (`viewLifecycleProvider`).
 
-No frame comes while covered. The chat notifier waits for a frame to publish
-streamed text only while the view draws: it follows `viewLifecycleProvider`
-for that alone, publishes at its cadence without a frame while the view is
-gone, and publishes at once a flush that was waiting for a frame when the
-cover went up. A socket provider that rebuilds connects after a frame, so its
-new socket waits for the cover to go: until then a screen hears of changes
-made elsewhere only through the pulls the core still runs, and pull to
-refresh (`chats.refresh`) pulls at once.
+No frame comes while covered, but one: once the host has sent a shown screen
+nothing for a second (`NativeScreens.hostSent`), one frame is forced. The
+engine tells Dart it is idle only after a frame, and that is when Dart
+collects before it must; without it, the garbage of the screen's requests
+stays until the screen goes. The forced frame is drawn nowhere (the covered
+view has no surface) and runs whatever was waiting for a frame. The chat
+notifier waits for a frame to publish streamed text only while the view
+draws: it follows `viewLifecycleProvider` for that alone, publishes at its
+cadence without a frame while the view is gone, and publishes at once a
+flush that was waiting for a frame when the cover went up. A socket provider
+that rebuilds connects after a frame, so its new socket waits for the cover
+to go or for that forced frame: until then a screen hears of changes made
+elsewhere only through the pulls the core still runs, and pull to refresh
+(`chats.refresh`) pulls at once.
 
 A build without native screens, a screen the build leaves out, and Android
 answer `unavailable`.
+
+**The drawer.** The native chat list is not a cover but a drawer
+(`NativeDrawerHostApi`, [`native_drawer.dart`](../../lib/platform/native_drawer.dart),
+`NativeDrawerController` in `ios/ConduitScreens`): presented over full
+screen, so Flutter's view stays in the window, drawing and in front, and none
+of the cover's bookkeeping above applies (no picture, no covered lifecycle,
+no forced frame). Flutter keeps recognising the opening drag, from anywhere
+on the page, as its own drawer does (`ResponsiveDrawerLayout` with an
+`ExternalDrawer`): only Flutter knows which of its views own a sideways drag
+(a code block, a table), and a touch Flutter owns cannot be handed to UIKit.
+It streams each move (one `dragMoved`, an offset and the touch's time, which
+iOS turns into a signpost of the lag) and the drawer settles on release; its
+own pan, a tap on the page beside it and the escape gesture close it.
+It moves as the sliding sidebar does, in either of Flutter's layouts: the page
+is pushed aside, rounded, veiled and edged on Flutter's spring and thresholds,
+with the settle tap. UIKit moves both the panel and the page (Flutter's view,
+by its layer, with the veil and edge drawn over it in the drawer) in one
+animation, so the two cannot drift apart as they would with Flutter's layout
+pushing the page and UIKit following it a channel hop later; Flutter's
+layout leaves its page where it is while the drawer is external, and sends
+the corner radius and colours it would have used.
+What it hands off is a call Flutter answers, not the answer to a `present`:
+the drawer goes when the work is done or failed (Flutter's message is drawn
+under it), and stays otherwise. Settings and Share are the exceptions, opened
+once the drawer has gone: their sheets present over whatever is on top, and
+would leave with the drawer. A router move takes the drawer away by the
+cover's rule.
+The drawer's Archived panel pages archived chats into the shared list as the
+cover does, but Flutter keeps drawing under a drawer, and its sidebar's
+Chats list, still built there, would set its own choice back on its next
+frame, and the panel would set it again on the change: the drawer says while
+the panel shows (`NativeDrawerFlutterApi.archivedShown`, false again once the
+drawer has gone), and the sidebar leaves the list alone meanwhile and puts
+its choice back after.
+The drawer cannot see what Flutter shows, so Flutter tells it, as it opens
+and again on each change while it is up (`NativeDrawerHostApi.update`): the
+open chat, which it tints and never marks unread, the folder or destination
+page shown, and the destinations the core's tab rule offers. Those open the
+sliding sidebar's full pages in either layout, and leave the tab of
+Flutter's sidebar, still built under the drawer, as it was: selecting it
+would set a second list of that destination to work.
+Hermes is not one of those rows but the switcher's other history, as in the
+sliding sidebar. Which history shows is Flutter's
+(`sidebarHistoryTabProvider`, kept in memory), so turning the native list
+off leaves the sidebar on the same one: Flutter tells it with the rest, and
+the switcher tells Flutter (`NativeDrawerFlutterApi.historySelected`),
+keeping its own choice until Flutter reports it back, since a report sent
+meanwhile would flip it for a moment. The Hermes list is read only once its
+history shows: in this shared container `hermes.sessions` asks the gateway
+again each time, as a pull to refresh does.
 
 **No state restoration.** The app restores none of its own screens: after
 iOS ends it in the background, a launch starts at the splash route. A native

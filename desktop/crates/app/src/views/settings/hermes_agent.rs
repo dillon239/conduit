@@ -1,7 +1,9 @@
-//! Settings › Hermes Agent's gateway settings: **Chat** (personality, time
-//! zone, reasoning, attached pictures), **Safety** (approval mode and
-//! timeout, always-allowed commands, hidden secrets, checkpoints) and
-//! **Archiving**, as the connection in use's Desktop Gateway holds them.
+//! Settings › Hermes Agent's gateway settings: **Model** (the default
+//! model, its context length, reasoning effort and speed), **Chat**
+//! (personality, time zone, reasoning, attached pictures), **Safety**
+//! (approval mode and timeout, always-allowed commands, hidden secrets,
+//! checkpoints) and **Archiving**, as the connection in use's Desktop
+//! Gateway holds them.
 //!
 //! Each setting is saved when it is changed (a number on Return or when
 //! its field loses focus); its control waits while its change is out.
@@ -30,7 +32,7 @@ use crate::stores::hermes_agent_settings::{
     self as agent, AgentSettings, Field, Notice, Section, keys,
 };
 
-use super::controls::{Choice, buttons, popup, value};
+use super::controls::{Choice, popup, value};
 
 /// The `SettingsChoice` menus of the settings' pop-ups: `hermes-setting:<key>`.
 pub const MENU_PREFIX: &str = "hermes-setting:";
@@ -47,7 +49,7 @@ struct Sender {
     drawn: Opened,
 }
 
-/// The text fields: the two numbers and the command being added.
+/// The text fields: the three numbers and the command being added.
 ///
 /// A number's text is a view of the store's value plus at most one
 /// uncommitted edit, which keeps the value the field showed when typing
@@ -60,8 +62,9 @@ pub struct AgentFields {
     stores: Stores,
     pub timeout: Entity<InputState>,
     pub days: Entity<InputState>,
+    pub context: Entity<InputState>,
     pub command: Entity<InputState>,
-    numbers: [Number; 2],
+    numbers: [Number; 3],
     /// The always-allowed commands as last drawn: a command added is sent
     /// against this list.
     commands_drawn: Option<(HermesSettingValueDto, Opened)>,
@@ -86,15 +89,21 @@ struct Edit {
     opened: Opened,
 }
 
-const NUMBERS: [&str; 2] = [keys::APPROVAL_TIMEOUT, keys::AUTO_ARCHIVE_DAYS];
+const NUMBERS: [&str; 3] = [
+    keys::APPROVAL_TIMEOUT,
+    keys::AUTO_ARCHIVE_DAYS,
+    keys::CONTEXT_LENGTH,
+];
 
 impl AgentFields {
     pub fn new(stores: Stores, window: &mut Window, cx: &mut Context<Self>) -> Self {
         let l = cx.l10n().clone();
         let timeout = crate::views::forms::input("", false, window, cx);
         let days = crate::views::forms::input("", false, window, cx);
+        // Empty is automatic: the row says what that is.
+        let context = crate::views::forms::input(l.desktop_effort_automatic(), false, window, cx);
         let command = crate::views::forms::input(l.desktop_hermes_add_command(), false, window, cx);
-        for (i, input) in [&timeout, &days].into_iter().enumerate() {
+        for (i, input) in [&timeout, &days, &context].into_iter().enumerate() {
             cx.subscribe_in(
                 input,
                 window,
@@ -130,6 +139,7 @@ impl AgentFields {
             stores,
             timeout,
             days,
+            context,
             command,
             numbers: Default::default(),
             commands_drawn: None,
@@ -222,9 +232,13 @@ impl AgentFields {
         self.commands_drawn = settings
             .field(keys::ALLOWED_COMMANDS)
             .map(|f| (f.value.clone(), opened));
-        for (i, input) in [self.timeout.clone(), self.days.clone()]
-            .into_iter()
-            .enumerate()
+        for (i, input) in [
+            self.timeout.clone(),
+            self.days.clone(),
+            self.context.clone(),
+        ]
+        .into_iter()
+        .enumerate()
         {
             let Some(field) = settings.field(NUMBERS[i]) else {
                 continue;
@@ -239,6 +253,8 @@ impl AgentFields {
                 continue;
             }
             let text = match field.value.number {
+                // An automatic context length is the empty field.
+                Some(0) if NUMBERS[i] == keys::CONTEXT_LENGTH => String::new(),
                 Some(n) => n.to_string(),
                 None => String::new(),
             };
@@ -353,6 +369,7 @@ fn ready(
     let applies = Some(SharedString::from(
         l.desktop_hermes_settings_applies_to_new_chats(),
     ));
+    let model = model_rows(stores, fields, s, &drawn, l, window, cx);
     let mut chat = vec![];
     if let Some(f) = s.field(keys::PERSONALITY) {
         let choices = f
@@ -363,6 +380,7 @@ fn ready(
         chat.push(choice_row(
             &drawn,
             s,
+            editable(stores, &f.key, cx),
             f,
             l.desktop_hermes_personality(),
             Some(l.desktop_hermes_personality_help()),
@@ -388,6 +406,7 @@ fn ready(
         chat.push(choice_row(
             &drawn,
             s,
+            editable(stores, &f.key, cx),
             f,
             l.desktop_hermes_time_zone(),
             None,
@@ -425,6 +444,7 @@ fn ready(
         chat.push(choice_row(
             &drawn,
             s,
+            editable(stores, &f.key, cx),
             f,
             l.desktop_hermes_image_input(),
             None,
@@ -445,6 +465,7 @@ fn ready(
         safety.push(choice_row(
             &drawn,
             s,
+            editable(stores, &f.key, cx),
             f,
             l.desktop_hermes_approval_mode(),
             Some(l.desktop_hermes_approval_mode_help()),
@@ -462,6 +483,7 @@ fn ready(
         );
         safety.push(number_row(
             s,
+            editable(stores, &f.key, cx),
             f,
             l.desktop_hermes_approval_timeout(),
             Some(l.desktop_hermes_approval_timeout_help()),
@@ -516,6 +538,7 @@ fn ready(
         let unit = unit_of(&l.desktop_hermes_days_value(n), n);
         archiving.push(number_row(
             s,
+            editable(stores, &f.key, cx),
             f,
             l.desktop_hermes_auto_archive_after(),
             None,
@@ -526,14 +549,160 @@ fn ready(
         ));
     }
 
+    let fallbacks = super::hermes_fallbacks::fallback_section(stores, &drawn, l, cx);
     vec![
+        settings_section(
+            l.desktop_hermes_settings_model(),
+            applies.clone(),
+            model,
+            cx,
+        )
+        .into_any_element(),
+    ]
+    .into_iter()
+    .chain(fallbacks)
+    .chain([
         settings_section(l.desktop_hermes_settings_chat(), applies.clone(), chat, cx)
             .into_any_element(),
         settings_section(l.desktop_hermes_settings_safety(), applies, safety, cx)
             .into_any_element(),
         settings_section(l.desktop_hermes_settings_archiving(), None, archiving, cx)
             .into_any_element(),
-    ]
+    ])
+    .collect()
+}
+
+/// The Model section's rows: the default model, then its context length,
+/// reasoning effort (unless the default model says it takes none) and
+/// speed (where it offers a faster tier).
+fn model_rows(
+    stores: &Stores,
+    fields: &Entity<AgentFields>,
+    s: &AgentSettings,
+    drawn: &Opened,
+    l: &L10n,
+    window: &mut Window,
+    cx: &mut App,
+) -> Vec<AnyElement> {
+    let model = stores.hermes_admin.read(cx).model.clone();
+    // The rows that depend on the model follow the default the gateway
+    // confirmed, not a pick still out.
+    let offered = model.verified_option().cloned();
+    let mut rows = vec![];
+    rows.extend(super::hermes_model::default_model_row(stores, drawn, l, cx));
+    rows.extend(super::hermes_tasks::stale_tasks_row(stores, drawn, l, cx));
+    if let Some(f) = s.field(keys::CONTEXT_LENGTH) {
+        let input = fields.read(cx).context.clone();
+        let title = l.desktop_hermes_context_length();
+        let help = match (f.value.number, model.detected()) {
+            (Some(0), Some(size)) => l.desktop_hermes_context_detected(
+                &crate::views::hermes_context_sheet::grouped_number(size, l.locale()),
+            ),
+            (Some(0), None) => l.desktop_effort_automatic(),
+            _ => l.desktop_hermes_context_length_help(),
+        };
+        rows.push(number_row(
+            s,
+            editable(stores, &f.key, cx),
+            f,
+            title,
+            Some(help),
+            &input,
+            String::new(),
+            l,
+            cx,
+        ));
+    }
+    if let Some(f) = s.field(keys::REASONING_EFFORT)
+        && takes_reasoning(offered.as_ref())
+    {
+        let choices = f
+            .choices
+            .iter()
+            .filter(|c| !c.is_empty())
+            .map(|c| Choice::new(c.clone(), effort_label(c, l)))
+            .collect();
+        // Never set, Hermes uses medium: shown as such.
+        let mut shown = f.clone();
+        if shown.value.text.as_deref() == Some("") {
+            shown.value = agent::text("medium");
+        }
+        rows.push(choice_row(
+            drawn,
+            s,
+            editable(stores, &f.key, cx),
+            &shown,
+            l.desktop_reasoning_effort(),
+            Some(l.desktop_hermes_reasoning_default_help()),
+            choices,
+            l,
+            window,
+            cx,
+        ));
+    }
+    if let Some(f) = s.field(keys::SERVICE_TIER)
+        && offers_fast(offered.as_ref())
+    {
+        let choices = vec![
+            Choice::new("", l.desktop_hermes_speed_standard()),
+            Choice::new("fast", l.desktop_hermes_speed_fast()),
+        ];
+        // `normal` is the standard tier by another name; any other tier
+        // is shown as it is stored.
+        let mut shown = f.clone();
+        if shown.value.text.as_deref() == Some("normal") {
+            shown.value = agent::text("");
+        }
+        rows.push(choice_row(
+            drawn,
+            s,
+            editable(stores, &f.key, cx),
+            &shown,
+            l.desktop_hermes_speed(),
+            Some(l.desktop_hermes_speed_help()),
+            choices,
+            l,
+            window,
+            cx,
+        ));
+    }
+    rows.extend(super::hermes_tasks::tasks_row(stores, drawn, l, cx));
+    rows
+}
+
+/// Whether `key`'s control is enabled: what its send asks
+/// ([`HermesAdminStore::can_change_agent_setting`]).
+///
+/// [`HermesAdminStore::can_change_agent_setting`]: crate::stores::hermes_admin::HermesAdminStore::can_change_agent_setting
+fn editable(stores: &Stores, key: &str, cx: &App) -> bool {
+    stores.hermes_admin.read(cx).can_change_agent_setting(key)
+}
+
+/// Whether the default model takes a reasoning effort: yes unless the
+/// gateway says it takes none (as the composer decides).
+pub fn takes_reasoning(model: Option<&conduit_protocol::HermesGatewayModelOptionDto>) -> bool {
+    model.and_then(|o| o.reasoning) != Some(false)
+}
+
+/// Whether the default model offers a faster tier: only when the gateway
+/// says so.
+pub fn offers_fast(model: Option<&conduit_protocol::HermesGatewayModelOptionDto>) -> bool {
+    model.is_some_and(|o| o.fast)
+}
+
+/// A reasoning effort's name.
+pub(super) fn effort_label(effort: &str, l: &L10n) -> String {
+    match effort {
+        "none" => l.reasoning_effort_none(),
+        "minimal" => l.reasoning_effort_minimal(),
+        "low" => l.reasoning_effort_low(),
+        "medium" => l.reasoning_effort_medium(),
+        "high" => l.reasoning_effort_high(),
+        "xhigh" => l.reasoning_effort_extra_high(),
+        "max" => l.reasoning_effort_maximum(),
+        "ultra" => l.desktop_reasoning_effort_ultra(),
+        other => other.to_string(),
+    }
 }
 
 /// The subtitle under a setting: how its last change ended, else its help.
@@ -575,6 +744,7 @@ fn note(text: String, cx: &App) -> AnyElement {
 fn choice_row(
     drawn: &Opened,
     s: &AgentSettings,
+    editable: bool,
     f: &Field,
     title: String,
     help: Option<String>,
@@ -592,7 +762,7 @@ fn choice_row(
         &title,
         choices,
         &selected,
-        !s.can_change(&f.key),
+        !editable,
         window,
         cx,
     );
@@ -661,6 +831,7 @@ fn toggle_row(
 #[allow(clippy::too_many_arguments)]
 fn number_row(
     s: &AgentSettings,
+    editable: bool,
     f: &Field,
     title: String,
     help: Option<String>,
@@ -670,7 +841,6 @@ fn number_row(
     cx: &mut App,
 ) -> AnyElement {
     let t = cx.conduit().clone();
-    let editable = s.can_change(&f.key);
     let shown_unreadable = f.value.unreadable.then(|| value(UNREADABLE, cx));
     let field = div()
         .id(SharedString::from(format!("hermes-setting-{}", f.key)))
@@ -789,6 +959,7 @@ fn command_rows(
     };
     rows.push(
         div()
+            .debug_selector(|| "hermes-command-add-row".into())
             .px(px(12.))
             .py(px(8.))
             .flex()
@@ -796,6 +967,7 @@ fn command_rows(
             .gap(px(8.))
             .child(
                 field_frame(false, t.metrics.control_height, cx)
+                    .debug_selector(|| "hermes-command-field".into())
                     .flex_1()
                     .when(!editable, |d| d.opacity(0.45))
                     .child(
@@ -803,7 +975,7 @@ fn command_rows(
                             .disabled(!editable),
                     ),
             )
-            .child(buttons(vec![add.into_any_element()]))
+            .child(add)
             .into_any_element(),
     );
     rows
@@ -1015,9 +1187,9 @@ mod tests {
 
     /// A gateway whose settings read `settings(timeout)` for the connection
     /// in use, and whose changes are made.
-    fn setup(cx: &mut TestAppContext, name: &str) -> (FakeDaemon, Stores) {
+    fn setup(cx: &mut TestAppContext) -> (FakeDaemon, Stores) {
         let daemon = FakeDaemon::new();
-        let scratch = std::env::temp_dir().join(format!("conduit-{name}-{}", std::process::id()));
+        let scratch = crate::temp_dir_kept_for_test();
         let stores = cx.update(|cx| {
             crate::views::test_globals(cx);
             Stores::for_test(daemon.rpc(), &scratch, cx)
@@ -1062,7 +1234,7 @@ mod tests {
     fn a_change_that_ends_after_a_switch_shows_nothing_under_the_new_connection(
         cx: &mut TestAppContext,
     ) {
-        let (daemon, stores) = setup(cx, "agent-switch");
+        let (daemon, stores) = setup(cx);
         let held = daemon.hold::<methods::HermesGatewaySettingsSet>();
         cx.update(|cx| {
             change(
@@ -1114,7 +1286,7 @@ mod tests {
     /// connection in use, with the value shown.
     #[gpui_kit::test]
     fn turning_approvals_off_or_secrets_shown_is_asked_first(cx: &mut TestAppContext) {
-        let (daemon, stores) = setup(cx, "agent-ask");
+        let (daemon, stores) = setup(cx);
         let vcx = cx.add_empty_window();
         vcx.update(|_, cx| cx.set_global(AutoAnswer(Some(false))));
         vcx.update(|window, cx| pick(&stores, keys::APPROVAL_MODE, "off", window, cx));
@@ -1151,7 +1323,7 @@ mod tests {
     /// Refresh reads them again and lets them change.
     #[gpui_kit::test]
     fn refresh_lifts_read_only_after_a_change_not_stored(cx: &mut TestAppContext) {
-        let (daemon, stores) = setup(cx, "agent-not-stored");
+        let (daemon, stores) = setup(cx);
         daemon.returns::<methods::HermesStatus>(Default::default());
         daemon.once::<methods::HermesGatewaySettingsSet>(Ok(HermesSettingChange {
             outcome: HermesSettingOutcome::Refused,
@@ -1229,7 +1401,7 @@ mod tests {
     /// as changed elsewhere rather than it overwriting a value never seen.
     #[gpui_kit::test]
     fn a_number_is_sent_against_the_value_shown_when_typing_began(cx: &mut TestAppContext) {
-        let (daemon, stores) = setup(cx, "agent-typed-seen");
+        let (daemon, stores) = setup(cx);
         let (fields, vcx) = fields_in_window(&stores, cx);
         draw(&stores, &fields, vcx);
         let timeout = fields.read_with(vcx, |f, _| f.timeout.clone());
@@ -1261,7 +1433,7 @@ mod tests {
     /// the field ends on the store's value.
     #[gpui_kit::test]
     fn typing_during_a_change_sends_nothing_and_ends_on_the_saved_value(cx: &mut TestAppContext) {
-        let (daemon, stores) = setup(cx, "agent-typed-busy");
+        let (daemon, stores) = setup(cx);
         let (fields, vcx) = fields_in_window(&stores, cx);
         draw(&stores, &fields, vcx);
         let timeout = fields.read_with(vcx, |f, _| f.timeout.clone());
@@ -1280,7 +1452,7 @@ mod tests {
     /// the value shown clears it, with nothing sent.
     #[gpui_kit::test]
     fn a_number_corrected_back_to_the_value_shown_clears_its_problem(cx: &mut TestAppContext) {
-        let (daemon, stores) = setup(cx, "agent-typed-fixed");
+        let (daemon, stores) = setup(cx);
         let (fields, vcx) = fields_in_window(&stores, cx);
         draw(&stores, &fields, vcx);
         let timeout = fields.read_with(vcx, |f, _| f.timeout.clone());
@@ -1309,7 +1481,7 @@ mod tests {
     /// read landed since.
     #[gpui_kit::test]
     fn a_command_is_added_to_the_list_as_drawn(cx: &mut TestAppContext) {
-        let (daemon, stores) = setup(cx, "agent-commands-seen");
+        let (daemon, stores) = setup(cx);
         let (fields, vcx) = fields_in_window(&stores, cx);
         draw(&stores, &fields, vcx);
         let with = |list: &[&str]| {
@@ -1344,6 +1516,65 @@ mod tests {
         );
     }
 
+    /// The pane's sections drawn `width` wide.
+    struct Drawn {
+        stores: Stores,
+        fields: Entity<AgentFields>,
+        width: f32,
+    }
+
+    impl Render for Drawn {
+        fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+            let l = cx.l10n().clone();
+            div().w(px(self.width)).flex().flex_col().children(sections(
+                &self.stores,
+                &self.fields,
+                &l,
+                window,
+                cx,
+            ))
+        }
+    }
+
+    /// The field a command is typed into takes the add row's width beside
+    /// its button, at a narrow and a wide pane.
+    #[gpui_kit::test]
+    fn the_command_field_takes_the_rows_width(cx: &mut TestAppContext) {
+        let (daemon, stores) = setup(cx);
+        daemon.returns::<methods::HermesGatewaySettingsGet>(with_commands(&["ls"]));
+        stores
+            .hermes_admin
+            .update(cx, |a, cx| a.refresh_agent_settings(cx));
+        cx.run_until_parked();
+        for width in [480., 650.] {
+            let stores_ = stores.clone();
+            let (_, vcx) = cx.add_window_view(|window, cx| {
+                let fields = cx.new(|cx| AgentFields::new(stores_.clone(), window, cx));
+                Drawn {
+                    stores: stores_,
+                    fields,
+                    width,
+                }
+            });
+            vcx.run_until_parked();
+            let row = vcx
+                .debug_bounds("hermes-command-add-row")
+                .expect("add row drawn");
+            let field = vcx
+                .debug_bounds("hermes-command-field")
+                .expect("field drawn");
+            // Inside the row's padding (12 each side) and gap (8), the field
+            // gets what the button leaves, at least half the row.
+            let inner = row.size.width - px(32.);
+            assert!(
+                field.size.width >= inner / 2.,
+                "at {width}: field {:?} of row {:?}",
+                field.size.width,
+                row.size.width
+            );
+        }
+    }
+
     /// The connection in use as `list` names it, on another profile.
     fn on_profile(active: &str, profile: &str) -> HermesConnections {
         let mut l = list(active);
@@ -1358,7 +1589,7 @@ mod tests {
     /// use sends nothing.
     #[gpui_kit::test]
     fn a_yes_after_a_profile_change_changes_nothing(cx: &mut TestAppContext) {
-        let (daemon, stores) = setup(cx, "agent-held-profile");
+        let (daemon, stores) = setup(cx);
         let vcx = cx.add_empty_window();
         vcx.update(|_, cx| cx.set_global(HeldAnswers::default()));
         vcx.update(|window, cx| pick(&stores, keys::APPROVAL_MODE, "off", window, cx));
@@ -1384,7 +1615,7 @@ mod tests {
     /// comes into use; the field shows the new profile's value.
     #[gpui_kit::test]
     fn a_number_typed_before_a_profile_change_is_dropped(cx: &mut TestAppContext) {
-        let (daemon, stores) = setup(cx, "agent-typed-profile");
+        let (daemon, stores) = setup(cx);
         let (fields, vcx) = fields_in_window(&stores, cx);
         draw(&stores, &fields, vcx);
         let timeout = fields.read_with(vcx, |f, _| f.timeout.clone());
@@ -1412,7 +1643,7 @@ mod tests {
     /// before another profile came into use send nothing.
     #[gpui_kit::test]
     fn controls_drawn_before_a_profile_change_send_nothing(cx: &mut TestAppContext) {
-        let (daemon, stores) = setup(cx, "agent-drawn-profile");
+        let (daemon, stores) = setup(cx);
         daemon.returns::<methods::HermesGatewaySettingsGet>(with_commands(&["ls"]));
         stores
             .hermes_admin
@@ -1461,7 +1692,7 @@ mod tests {
     /// in use, even before the pane draws again: nothing is sent.
     #[gpui_kit::test]
     fn a_key_in_a_field_drawn_for_the_profile_before_starts_no_edit(cx: &mut TestAppContext) {
-        let (daemon, stores) = setup(cx, "agent-typed-stale");
+        let (daemon, stores) = setup(cx);
         let (fields, vcx) = fields_in_window(&stores, cx);
         draw(&stores, &fields, vcx);
         let timeout = fields.read_with(vcx, |f, _| f.timeout.clone());
@@ -1478,10 +1709,35 @@ mod tests {
         );
     }
 
+    #[test]
+    fn the_model_rows_follow_what_the_default_model_offers() {
+        let model =
+            |reasoning: Option<bool>, fast: bool| conduit_protocol::HermesGatewayModelOptionDto {
+                choice: conduit_protocol::HermesGatewayModelChoiceDto {
+                    provider: "custom".into(),
+                    model: "demo-model".into(),
+                },
+                name: "Demo Model".into(),
+                provider_name: "custom".into(),
+                reasoning,
+                fast,
+            };
+        // Reasoning effort shows unless the model says it takes none, also
+        // when the gateway says nothing of it or doesn't offer the model.
+        assert!(takes_reasoning(None));
+        assert!(takes_reasoning(Some(&model(None, false))));
+        assert!(takes_reasoning(Some(&model(Some(true), false))));
+        assert!(!takes_reasoning(Some(&model(Some(false), false))));
+        // Speed shows only for a model that offers a faster tier.
+        assert!(!offers_fast(None));
+        assert!(!offers_fast(Some(&model(Some(true), false))));
+        assert!(offers_fast(Some(&model(None, true))));
+    }
+
     /// A Yes given after another connection came into use changes nothing.
     #[gpui_kit::test]
     fn a_yes_after_a_switch_changes_nothing(cx: &mut TestAppContext) {
-        let (daemon, stores) = setup(cx, "agent-held");
+        let (daemon, stores) = setup(cx);
         let vcx = cx.add_empty_window();
         vcx.update(|_, cx| cx.set_global(HeldAnswers::default()));
         vcx.update(|window, cx| pick(&stores, keys::APPROVAL_MODE, "off", window, cx));

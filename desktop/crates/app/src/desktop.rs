@@ -2489,8 +2489,9 @@ pub fn on_tray_command(command: crate::shell::tray::TrayCommand, cx: &mut App) {
         }
         T::QuickAsk => show_quick_ask(cx),
         T::Settings => crate::open_settings(None, cx),
-        // As ⌘Q: a sheet down ends first, and unsaved notes are saved.
-        T::Quit => crate::views::sheet::quit(cx),
+        // As ⌘Q: a sheet down ends first, unsaved notes are saved, and the
+        // Admin Panel closes by its rule.
+        T::Quit => crate::quit_app(cx),
         T::ShowCall => {
             show_main(cx);
             cx.dispatch_action(&crate::actions::ShowCall);
@@ -2709,7 +2710,8 @@ mod route_tests {
             cue: false,
             system_sound: false,
         });
-        let scratch = std::env::temp_dir().join(format!("conduit-route-{}", std::process::id()));
+        let temp = crate::temp_dir_for_test();
+        let scratch = temp.path().to_path_buf();
         let stores = cx.update(|cx| {
             install_without_services(cx);
             crate::stores::Stores::for_test(daemon.rpc(), &scratch, cx)
@@ -2780,7 +2782,8 @@ mod route_tests {
             cue: false,
             system_sound: false,
         });
-        let scratch = std::env::temp_dir().join(format!("conduit-held-{}", std::process::id()));
+        let temp = crate::temp_dir_for_test();
+        let scratch = temp.path().to_path_buf();
         let stores = cx.update(|cx| {
             install_without_services(cx);
             crate::stores::Stores::for_test(daemon.rpc(), &scratch, cx)
@@ -3009,11 +3012,12 @@ mod widget_tests {
         }
     }
 
-    fn scratch(name: &str) -> PathBuf {
-        let dir =
-            std::env::temp_dir().join(format!("conduit-widget-feed-{}-{name}", std::process::id()));
-        std::fs::create_dir_all(&dir).unwrap();
-        dir
+    /// A folder of the test's own, removed when the returned guard drops.
+    fn scratch(name: &str) -> tempfile::TempDir {
+        tempfile::Builder::new()
+            .prefix(&format!("conduit-widget-feed-{name}-"))
+            .tempdir()
+            .unwrap()
     }
 
     /// LibreChat owns the chats: another LibreChat account is another
@@ -3061,7 +3065,7 @@ mod widget_tests {
     #[test]
     fn the_snapshot_on_disk_keeps_its_owner_across_a_launch() {
         let dir = scratch("launch");
-        let path = dir.join(widget::FILE_NAME);
+        let path = dir.path().join(widget::FILE_NAME);
         let owner = widget::owner_tag(Some("a"));
         let old = Snapshot::signed_in(&[chat("c1", "Seed swap notes")], "en", "New Chat")
             .owned_by(owner.clone());
@@ -3079,13 +3083,15 @@ mod widget_tests {
     #[gpui_kit::test]
     fn a_refused_sign_out_write_takes_the_titles_away_and_tries_again(cx: &mut TestAppContext) {
         let dir = scratch("refused");
-        let path = dir.join(widget::FILE_NAME);
+        let path = dir.path().join(widget::FILE_NAME);
         let owner = widget::owner_tag(Some("a"));
         let old = Snapshot::signed_in(&[chat("c1", "Seed swap notes")], "en", "New Chat")
             .owned_by(owner.clone());
         widget::write(&path, &old.to_json()).unwrap();
         // The temporary file can't be made: every write fails.
-        let tmp = dir.join(format!(".{}.{}.tmp", widget::FILE_NAME, std::process::id()));
+        let tmp = dir
+            .path()
+            .join(format!(".{}.{}.tmp", widget::FILE_NAME, std::process::id()));
         std::fs::create_dir_all(tmp.join("inner")).unwrap();
         cx.update(|cx| {
             install_without_services(cx);

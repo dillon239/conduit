@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:checks/checks.dart';
 import 'package:conduit_core/auth/openwebui_account_security.dart';
+import 'package:conduit_core/auth/openwebui_two_step.dart';
 import 'package:conduit_core/auth/openwebui_user_variables.dart';
 import 'package:conduit_core/models/server_config.dart';
 import 'package:conduit_core/services/api_service.dart';
@@ -239,6 +240,88 @@ void main() {
       },
     );
 
+    test(
+      'replacing the authenticator: a start gives the new step; a confirm '
+      'gives the codes, and an expired step is told apart from the session',
+      () async {
+        const start = '/api/v1/auths/mfa/replace';
+        const confirm = '/api/v1/auths/mfa/enroll/confirm';
+        server.answer('POST', start, 200, {
+          'challenge_token': 'demo-step',
+          'next_step': 'enroll',
+          'expires_in': 300,
+        });
+        final step = await api.startTwoStepReplacement('123456');
+        check(step.kind).equals(OpenWebUiTwoStepKind.enroll);
+        check(step.challengeToken).equals('demo-step');
+        // No enrol step to go on with: not known whether one was made.
+        for (final body in <Object>[
+          '<html>proxy</html>',
+          {'next_step': 'verify', 'challenge_token': 'demo-step'},
+          {'next_step': 'enroll'},
+        ]) {
+          server.answer('POST', start, 200, body);
+          await check(
+            because: '$body',
+            api.startTwoStepReplacement('123456'),
+          ).throws<OpenWebUiTwoStepChangeException>(
+            (e) => e
+                .has((e) => e.failure, 'failure')
+                .equals(OpenWebUiTwoStepChangeFailure.outcomeUnknown),
+          );
+        }
+        server.answer('POST', start, 403, {
+          'detail': 'reauthentication_required',
+        });
+        await check(api.startTwoStepReplacement('123456'))
+            .throws<OpenWebUiTwoStepChangeException>(
+              (e) => e
+                  .has((e) => e.failure, 'failure')
+                  .equals(OpenWebUiTwoStepChangeFailure.signInFirst),
+            );
+
+        server.answer('POST', confirm, 200, {
+          'recovery_codes': ['demo-cccc-3333'],
+        });
+        check(await api.confirmTwoStepReplacement('demo-step', '654321'))
+            .deepEquals(['demo-cccc-3333']);
+        server.answer('POST', confirm, 200, '<html>proxy</html>');
+        check(await api.confirmTwoStepReplacement('demo-step', '654321'))
+            .isEmpty();
+        for (final (body, failure) in [
+          (
+            {'detail': 'This authentication step expired. Please start again.'},
+            OpenWebUiTwoStepChangeFailure.expired,
+          ),
+          (
+            {'detail': 'Invalid code. Check your authenticator and try again.'},
+            OpenWebUiTwoStepChangeFailure.invalidCode,
+          ),
+          (
+            {'detail': 'Session expired. Please sign in again.'},
+            OpenWebUiTwoStepChangeFailure.sessionExpired,
+          ),
+        ]) {
+          server.answer('POST', confirm, 401, body);
+          await check(
+            because: '$body',
+            api.confirmTwoStepReplacement('demo-step', '654321'),
+          ).throws<OpenWebUiTwoStepChangeException>(
+            (e) => e.has((e) => e.failure, 'failure').equals(failure),
+          );
+        }
+        server.asked.clear();
+        server.lose('POST', confirm);
+        await check(api.confirmTwoStepReplacement('demo-step', '654321'))
+            .throws<OpenWebUiTwoStepChangeException>(
+              (e) => e
+                  .has((e) => e.failure, 'failure')
+                  .equals(OpenWebUiTwoStepChangeFailure.outcomeUnknown),
+            );
+        check(server.asked).deepEquals(['POST $confirm']);
+      },
+    );
+
     test('a key made whose answer was lost is not known to be made', () async {
       server.lose('POST', '/api/v1/auths/api_key');
       await check(api.createApiKey()).throws<OpenWebUiAccountSecurityException>(
@@ -250,14 +333,25 @@ void main() {
       check(server.asked).deepEquals(['POST /api/v1/auths/api_key']);
     });
 
-    test('a change whose answer body cannot be used was still made', () async {
-      server.answer('POST', '/api/v1/auths/api_key', 200, 'x');
-      await api.createApiKey();
+    test('a key made is handed over from its own answer; a change whose '
+        'answer body cannot be used was still made, with no key', () async {
+      server.answer('POST', '/api/v1/auths/api_key', 200, {
+        'api_key': 'sk-demo-made',
+      });
+      check(await api.createApiKey()).equals('sk-demo-made');
+      for (final body in <Object>[
+        'x',
+        <String, Object?>{},
+        {'api_key': ''},
+      ]) {
+        server.answer('POST', '/api/v1/auths/api_key', 200, body);
+        check(await api.createApiKey()).isNull();
+      }
       server.answer('DELETE', '/api/v1/auths/api_key', 200, '<html></html>');
       await api.deleteApiKey();
       // Not JSON at all, under a JSON content type.
       server.answerRaw('POST', '/api/v1/auths/api_key', 200, '{"api_key": ');
-      await api.createApiKey();
+      check(await api.createApiKey()).isNull();
       server.answerRaw('DELETE', '/api/v1/auths/api_key', 200, '<html>');
       await api.deleteApiKey();
     });

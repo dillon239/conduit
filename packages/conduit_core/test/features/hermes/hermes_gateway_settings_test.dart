@@ -14,15 +14,21 @@ import 'package:test/test.dart';
 
 const _secret = 'synthetic-deleg-key-7f3a';
 
-/// A gateway whose `config.yaml` is [config]: GET `/api/config` answers it,
-/// PUT `/api/config` merges into it as the gateway does (unless [keeps] is
-/// false: a package-managed install that says ok and saves nothing), and
-/// [putStatus] / [readFails] break the calls.
+/// A gateway whose `config.yaml` is [config]: GET `/api/config` answers it
+/// with each `${NAME}` reference expanded from [env], as Hermes's
+/// `load_config()` does, and `?include_defaults=false` answers it as
+/// written. PUT `/api/config` merges into it as the gateway does (unless
+/// [keeps] is false: a package-managed install that says ok and saves
+/// nothing), and [putStatus] / [readFails] / [rawReadFails] break the calls.
 final class _Gateway implements HttpClientAdapter {
   _Gateway(this.config);
 
   Map<String, Object?> config;
+  Map<String, String> env = const {};
   bool keeps = true;
+
+  /// Whether the read as written (`include_defaults=false`) fails.
+  bool rawReadFails = false;
   int putStatus = 200;
 
   /// The reads of `/api/config` (counting from 1) that fail.
@@ -67,11 +73,24 @@ final class _Gateway implements HttpClientAdapter {
           },
         },
       );
+    } else if (path == '/api/config' &&
+        options.method == 'GET' &&
+        options.uri.queryParameters['include_defaults'] == 'false') {
+      answer = rawReadFails
+          ? (503, {'detail': 'busy'})
+          : (200, jsonDecode(jsonEncode(config)));
     } else if (path == '/api/config' && options.method == 'GET') {
       _reads++;
       answer = readFails.contains(_reads)
           ? (503, {'detail': 'busy'})
-          : (200, jsonDecode(jsonEncode(config)));
+          // Merged with Hermes's defaults: an unset list reads as empty.
+          : (
+              200,
+              _expanded({
+                'command_allowlist': <Object?>[],
+                ...jsonDecode(jsonEncode(config)) as Map<String, Object?>,
+              }),
+            );
     } else if (path == '/api/config' && options.method == 'PUT') {
       final body = options.data is String
           ? jsonDecode(options.data as String)
@@ -95,6 +114,18 @@ final class _Gateway implements HttpClientAdapter {
     );
   }
 
+  Object? _expanded(Object? value) => switch (value) {
+    final String text => text.replaceAllMapped(
+      RegExp(r'\$\{([^}]+)\}'),
+      (m) => env[m[1]] ?? m[0]!,
+    ),
+    final Map<String, Object?> map => {
+      for (final MapEntry(:key, :value) in map.entries) key: _expanded(value),
+    },
+    final List<Object?> list => [for (final item in list) _expanded(item)],
+    _ => value,
+  };
+
   static Map<String, Object?> _merge(Map<String, Object?> into, Map from) {
     final out = Map<String, Object?>.of(into);
     for (final MapEntry(:key, :value) in from.entries) {
@@ -111,6 +142,7 @@ final class _Gateway implements HttpClientAdapter {
 /// with secrets beside the settings.
 Map<String, Object?> _config() => {
   'model': 'demo-model',
+  'model_context_length': 0,
   'timezone': 'Europe/Lisbon',
   'display': {'personality': 'helpful', 'show_reasoning': true},
   'agent': {
@@ -236,6 +268,7 @@ void main() {
           'image_input_mode': 'auto',
           'max_turns': 'lots',
           'personalities': {'quiet': 'Say little.'},
+          'service_tier': 'cold',
         },
         'approvals': {'mode': 'sometimes', 'timeout': 'soon'},
       });
@@ -253,6 +286,14 @@ void main() {
       // such, not coerced.
       check(_of(settings, 'approvals.mode').unreadable).isTrue();
       check(_of(settings, 'approvals.timeout').unreadable).isTrue();
+      // The default model's: automatic context, an effort never set (Hermes
+      // then uses medium), and a tier Conduit doesn't offer, as stored.
+      check(_of(settings, 'model_context_length'))
+          .equals(const HermesGatewaySettingValue.number(0));
+      check(_of(settings, 'agent.reasoning_effort'))
+          .equals(const HermesGatewaySettingValue.text(''));
+      check(_of(settings, 'agent.service_tier'))
+          .equals(const HermesGatewaySettingValue.text('cold'));
       check(settings.firstWhere((s) => s.key == 'display.personality').choices)
           .contains('quiet');
       check(settings.firstWhere((s) => s.key == 'timezone').choices)
@@ -279,14 +320,35 @@ void main() {
           seen: const HermesGatewaySettingValue.number(300),
         );
 
+        // The context length's own name; 0 (automatic) is taken beside
+        // its bounds.
+        final pinned = await service.changeGatewaySetting(
+          'model_context_length',
+          const HermesGatewaySettingValue.number(32768),
+          seen: const HermesGatewaySettingValue.number(0),
+        );
+        final automatic = await service.changeGatewaySetting(
+          'model_context_length',
+          const HermesGatewaySettingValue.number(0),
+          seen: const HermesGatewaySettingValue.number(32768),
+        );
+
         check(change.outcome).equals(HermesGatewaySettingOutcome.made);
         check(change.setting?.value)
             .equals(const HermesGatewaySettingValue.number(120));
+        check(pinned.outcome).equals(HermesGatewaySettingOutcome.made);
+        check(automatic.outcome).equals(HermesGatewaySettingOutcome.made);
         check(gateway.puts).deepEquals([
           {
             'config': {
               'approvals': {'timeout': 120},
             },
+          },
+          {
+            'config': {'model_context_length': 32768},
+          },
+          {
+            'config': {'model_context_length': 0},
           },
         ]);
       },
@@ -376,6 +438,18 @@ void main() {
               HermesGatewaySettingValue.items(['ls', 'rm -rf a\nb']),
               HermesGatewaySettingValue.items(['ls']),
               HermesGatewaySettingReason.commandInvalid,
+            ),
+            (
+              'model_context_length',
+              const HermesGatewaySettingValue.number(512),
+              const HermesGatewaySettingValue.number(0),
+              HermesGatewaySettingReason.outOfRange,
+            ),
+            (
+              'agent.reasoning_effort',
+              const HermesGatewaySettingValue.text('hgih'),
+              const HermesGatewaySettingValue.text(''),
+              HermesGatewaySettingReason.notAllowed,
             ),
             (
               'approvals.mode',
@@ -598,6 +672,109 @@ void main() {
       seen: shown,
     );
     check(repaired.outcome).equals(HermesGatewaySettingOutcome.made);
+  });
+
+  group('the always-allowed commands are read as written', () {
+    const reference = r'echo token=${SYNTH_ALLOW_TOKEN}';
+    const value = 'synthetic-allow-value-5e1d';
+    (HermesDesktopApiService, _Gateway) referenced() {
+      final (service, gateway) = _service({
+        ..._config(),
+        'command_allowlist': ['ls', 'git status', reference],
+      });
+      gateway.env = {'SYNTH_ALLOW_TOKEN': value};
+      return (service, gateway);
+    }
+
+    test('a reference is shown as its text, read for the profile', () async {
+      final (service, gateway) = referenced();
+
+      final settings = await service.gatewaySettings();
+
+      check(_of(settings, 'command_allowlist').items)
+          .isNotNull()
+          .deepEquals(['ls', 'git status', reference]);
+      check(settings.toString()).not((it) => it.contains(value));
+      check(gateway.queries.where((q) => q['include_defaults'] == 'false'))
+          .every((q) => q['profile'].equals('ops'));
+    });
+
+    test(
+      'a remove that moves a reference sends its text, never its value '
+      '(Hermes keeps a reference only where it is unchanged in place)',
+      () async {
+        final (service, gateway) = referenced();
+
+        final change = await service.changeGatewaySetting(
+          'command_allowlist',
+          HermesGatewaySettingValue.items(['git status', reference]),
+          seen: HermesGatewaySettingValue.items([
+            'ls',
+            'git status',
+            reference,
+          ]),
+        );
+
+        check(change.outcome).equals(HermesGatewaySettingOutcome.made);
+        check(gateway.puts.single as Map<String, Object?>).deepEquals({
+          'config': {
+            'command_allowlist': ['git status', reference],
+          },
+        });
+        check(jsonEncode(gateway.puts)).not((it) => it.contains(value));
+      },
+    );
+
+    test('with none written (most installs), the list reads as empty: a '
+        'first command is added, and removing the last is made', () async {
+      final (service, gateway) = _service(
+        {..._config()}..remove('command_allowlist'),
+      );
+
+      final shown = _of(await service.gatewaySettings(), 'command_allowlist');
+      check(shown.items).isNotNull().isEmpty();
+
+      final first = await service.changeGatewaySetting(
+        'command_allowlist',
+        HermesGatewaySettingValue.items(['ls']),
+        seen: shown,
+      );
+      check(first.outcome).equals(HermesGatewaySettingOutcome.made);
+      check(gateway.puts.single as Map<String, Object?>).deepEquals({
+        'config': {
+          'command_allowlist': ['ls'],
+        },
+      });
+
+      final last = await service.changeGatewaySetting(
+        'command_allowlist',
+        HermesGatewaySettingValue.items(<String>[]),
+        seen: HermesGatewaySettingValue.items(['ls']),
+      );
+      check(last.outcome).equals(HermesGatewaySettingOutcome.made);
+
+      // One written but not as a list stays unreadable.
+      final (written, _) = _service({..._config(), 'command_allowlist': 'ls'});
+      check(
+        _of(await written.gatewaySettings(), 'command_allowlist').unreadable,
+      ).isTrue();
+    });
+
+    test('a read as written that fails is never made up from the expanded '
+        'one', () async {
+      final (service, gateway) = referenced();
+      gateway.rawReadFails = true;
+
+      await check(service.gatewaySettings()).throws<Object>();
+      final change = await service.changeGatewaySetting(
+        'command_allowlist',
+        HermesGatewaySettingValue.items(['git status', reference]),
+        seen: HermesGatewaySettingValue.items(['ls', 'git status', reference]),
+      );
+      check(change.outcome).equals(HermesGatewaySettingOutcome.refused);
+      check(change.reason).equals(HermesGatewaySettingReason.failed);
+      check(gateway.puts).isEmpty();
+    });
   });
 
   test('no secret of a reply reaches a log, on any ending', () async {

@@ -70,7 +70,13 @@
   },
   "releaseNotesTitle": "Novinky",
   "releaseNotesAnnouncementTitle": "Novinky v {version}",
-  "@releaseNotesAnnouncementTitle": {"placeholders": {"version": {"type": "String"}}},
+  "@releaseNotesAnnouncementTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "releaseNotesLearnMore": "Zistiť viac",
   "releaseNotesReviewButton": "Ohodnotiť Conduit",
   "releaseNotesDoneButton": "Hotovo",
@@ -1547,7 +1553,9 @@
     "description": "Explains what the server-provided model setting does."
   },
   "messageActionsAutomatic": "Automatické akcie",
-  "@messageActionsAutomatic": {"description": "Toggle for choosing response actions automatically from the actions eligible for each message."},
+  "@messageActionsAutomatic": {
+    "description": "Toggle for choosing response actions automatically from the actions eligible for each message."
+  },
   "messageActionsTitle": "Akcie správ",
   "messageActionsDescription": "Vyberte akcie zobrazené pod odpoveďami. Poradie zapnutých akcií zmeníte potiahnutím. Ostatné akcie zostanú v ponuke Viac.",
   "messageActionsInline": "Pod odpoveďami",
@@ -2729,9 +2737,24 @@
   "chatSettingErrorNotANumber": "Zadajte číslo.",
   "chatSettingErrorNotAWholeNumber": "Zadajte celé číslo.",
   "chatSettingErrorRange": "Zadajte hodnotu od {min} do {max}.",
-  "@chatSettingErrorRange": {"placeholders": {"min": {"type": "String"}, "max": {"type": "String"}}},
+  "@chatSettingErrorRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "chatSettingErrorMinimum": "Zadajte {min} alebo viac.",
-  "@chatSettingErrorMinimum": {"placeholders": {"min": {"type": "String"}}},
+  "@chatSettingErrorMinimum": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
   "chatSettingErrorNotJson": "Zadajte slovo, napr. json, alebo platnú schému JSON.",
   "chatSettingErrorNotAChoice": "Vyberte podporovanú hodnotu.",
   "personalConnectionsTitle": "Osobné pripojenia",
@@ -2971,13 +2994,21 @@
   },
   "sidebarChannelsTab": "Kanály",
   "sidebarResizeHandle": "Zmeniť šírku bočného panela",
-  "@sidebarResizeHandle": {"description": "Accessibility label for the draggable tablet sidebar divider."},
+  "@sidebarResizeHandle": {
+    "description": "Accessibility label for the draggable tablet sidebar divider."
+  },
   "sidebarResizeResetHint": "Dvojitým ťuknutím obnovíte šírku bočného panela",
-  "@sidebarResizeResetHint": {"description": "Accessibility hint for resetting the tablet sidebar width."},
+  "@sidebarResizeResetHint": {
+    "description": "Accessibility hint for resetting the tablet sidebar width."
+  },
   "sidebarWidthValue": "{width} bodov",
   "@sidebarWidthValue": {
     "description": "Accessibility value describing the current tablet sidebar width.",
-    "placeholders": {"width": {"type": "int"}}
+    "placeholders": {
+      "width": {
+        "type": "int"
+      }
+    }
   },
   "@sidebarChannelsTab": {
     "description": "Label for the Channels tab in the sidebar"
@@ -4364,7 +4395,9 @@
   },
   "workspaceModelBaseModelNone": "Žiadny (vlastný)",
   "workspaceModelBaseModelRequired": "Vyberte základný model.",
-  "@workspaceModelBaseModelRequired": {"description": "Validation shown when a non-admin model create or protected edit has no base model."},
+  "@workspaceModelBaseModelRequired": {
+    "description": "Validation shown when a non-admin model create or protected edit has no base model."
+  },
   "@workspaceModelBaseModelNone": {
     "description": "Base-model option meaning no base model is used."
   },
@@ -5216,7 +5249,13 @@
   "workspaceToolManifestFunding": "Financovanie: {url}",
   "workspaceToolSpecs": "Vygenerované špecifikácie",
   "workspaceToolFunctionCount": "Počet funkcií: {count}",
-  "@workspaceToolFunctionCount": {"placeholders":{"count":{"type":"int"}}},
+  "@workspaceToolFunctionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "workspaceToolSpecsEmpty": "Pre tento nástroj sa nevygenerovali žiadne špecifikácie.",
   "workspaceToolIncompatible": "Tento nástroj vyžaduje Open WebUI v{required}, ale server má v{current}. Na uloženie aktualizujte server.",
   "workspaceToolValves": "Ventily",
@@ -5269,11 +5308,17 @@
   "hermesApprovalRequired": "Vyžaduje sa schválenie",
   "hermesApprovalFallback": "Agent žiada o povolenie pokračovať.",
   "openWebUiPromptOther": "Iné",
-  "@openWebUiPromptOther": {"description": "Label for a free-form answer to an Open WebUI ask-user question."},
+  "@openWebUiPromptOther": {
+    "description": "Label for a free-form answer to an Open WebUI ask-user question."
+  },
   "openWebUiPromptAnswerHint": "Napíšte svoju odpoveď",
-  "@openWebUiPromptAnswerHint": {"description": "Placeholder for a free-form Open WebUI ask-user answer."},
+  "@openWebUiPromptAnswerHint": {
+    "description": "Placeholder for a free-form Open WebUI ask-user answer."
+  },
   "openWebUiPromptSubmit": "Odoslať",
-  "@openWebUiPromptSubmit": {"description": "Action that submits all answers to an Open WebUI ask-user prompt."},
+  "@openWebUiPromptSubmit": {
+    "description": "Action that submits all answers to an Open WebUI ask-user prompt."
+  },
   "hermesApprovalApproved": "Schválené ✓",
   "hermesApprovalDenied": "Zamietnuté",
   "hermesApprovalApproveAction": "Schváliť",
@@ -5300,6 +5345,8 @@
   "hermesConversationsTitle": "Konverzácie",
   "hermesBotsTitle": "Boti",
   "hermesConversationsLoadError": "Konverzácie Hermes sa nepodarilo načítať.\nSkontrolujte pripojenie v časti Nastavenia → Hermes Agent.",
+  "hermesSearchTitlesOnlyNoServerSearch": "Toto pripojenie Hermes nevie prehľadávať obsah četov, preto sa hľadá len v názvoch četov.",
+  "hermesSearchTitlesOnlyUnreachable": "Vyhľadávanie Hermes teraz nie je dostupné, preto sa hľadá len v názvoch už načítaných četov.",
   "hermesSchedulesLoading": "Načítavajú sa plány…",
   "hermesSchedulesUnavailable": "Plány nie sú k dispozícii",
   "hermesNoSchedulesYet": "Žiadne plány",
@@ -5336,7 +5383,14 @@
   "openWebUiDirectConnectionsUnavailable": "Pripojenia Open WebUI nie sú dostupné.",
   "directConnectionNoLongerExists": "Toto pripojenie už neexistuje.",
   "openWebUiDirectConnectionDeleteMessage": "Pripojenie {name} sa odstráni z vášho účtu Open WebUI aj z ostatných prihlásených klientov.",
-  "@openWebUiDirectConnectionDeleteMessage": {"description":"Confirmation message shown before deleting an Open WebUI-synced direct connection.","placeholders":{"name":{"type":"String"}}},
+  "@openWebUiDirectConnectionDeleteMessage": {
+    "description": "Confirmation message shown before deleting an Open WebUI-synced direct connection.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "addDirectConnection": "Pridať pripojenie",
   "editDirectConnection": "Upraviť pripojenie",
   "directConnectionName": "Názov pripojenia",
@@ -5382,7 +5436,9 @@
   "directCustomHeaders": "Vlastné hlavičky",
   "directManualModelIds": "Ručne zadané ID modelov",
   "directManualModelIdsDescription": "Voliteľné. Ak server nedokáže vypísať modely, zadajte jedno ID na riadok.",
-  "@directManualModelIdsDescription": {"placeholders":{}},
+  "@directManualModelIdsDescription": {
+    "placeholders": {}
+  },
   "directModelIdPrefix": "Predpona ID modelu",
   "directModelIdPrefixDescription": "Voliteľné. Pridá viditeľný menný priestor, napríklad studio.model-name, bez zmeny ID modelu odosielaného poskytovateľovi.",
   "directModelTags": "Štítky modelu",
@@ -5475,7 +5531,13 @@
   "hermesMemoryKeyShortDescription": "Priradí dlhodobú pamäť agenta k vám. Nechajte prázdne a Conduit vytvorí kľúč.",
   "hermesConnectAction": "Pripojiť Hermes",
   "hermesToolCount": "{count, plural, one{1 nástroj} few{{count} nástroje} other{{count} nástrojov}}",
-  "@hermesToolCount": {"placeholders":{"count":{"type":"int"}}},
+  "@hermesToolCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesNoToolsets": "Server neohlásil žiadne sady nástrojov.",
   "hermesToolsetsNewSessions": "Zmeny sa použijú na nové relácie Hermes. Existujúce chaty si ponechajú svoje súčasné nástroje.",
   "hermesServerStatusTitle": "Stav servera",
@@ -5492,6 +5554,8 @@
   "hermesAuthNative": "Natívne",
   "hermesAuthDashboard": "Nástenka",
   "hermesNativeSignIn": "Prihlásiť sa cez Hermes",
+  "hermesSwitchToNativeSignIn": "Prepnúť na Prihlásiť sa cez Hermes",
+  "hermesNativeSignInOffer": "Tento server ponúka aj Prihlásiť sa cez Hermes, ktoré sa pripája priamo, nie cez stránku nástenky. Prihlásite sa ešte raz; čety a nastavenia tohto pripojenia zostanú.",
   "hermesDashboardSignIn": "Otvoriť prihlásenie do nástenky",
   "hermesGatewayAccessHeaders": "Prístupové hlavičky brány",
   "hermesGatewayAccessHeadersHelp": "Voliteľné hlavičky pre chránenú nástenku Hermes.",
@@ -5517,7 +5581,13 @@
   "hermesJobStopUnsupported": "Aktualizujte Hermes, aby ste mohli zastavovať bežiace úlohy.",
   "hermesJobRunning": "Práve beží",
   "hermesJobLastCancelled": "Posledné spustenie zastavené: {reason}",
-  "@hermesJobLastCancelled": {"placeholders": {"reason": {"type": "String"}}},
+  "@hermesJobLastCancelled": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "hermesJobLastCancelledNoReason": "Posledné spustenie zastavené",
   "hermesJobCatchUpLabel": "Zmeškané spustenia",
   "hermesJobCatchUpHint": "Čo robiť so spusteniami zmeškanými, keď Hermes nebežal.",
@@ -5530,9 +5600,21 @@
   "hermesJobDeliverBotChats": "Chaty s botmi",
   "hermesJobDeliverGroupChats": "Skupinové chaty",
   "hermesJobDeliverBotChat": "Chat s botom: {name}",
-  "@hermesJobDeliverBotChat": {"placeholders": {"name": {"type": "String"}}},
+  "@hermesJobDeliverBotChat": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hermesJobDeliverGroupChat": "Skupinový chat: {name}",
-  "@hermesJobDeliverGroupChat": {"placeholders": {"name": {"type": "String"}}},
+  "@hermesJobDeliverGroupChat": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hermesJobDeliverNeedsHomeChannel": "Najprv v Hermes nastavte domovský kanál.",
   "hermesJobDeliverRoomHint": "Skupinové chaty prebudia len botov, ktorých úloha spomenie cez @.",
   "hermesRoomsTitle": "Miestnosti",
@@ -5545,11 +5627,24 @@
   "hermesRoomScheduled": "Naplánované",
   "hermesRoomEveryone": "Všetci",
   "hermesRoomBotCount": "{count, plural, =1{1 bot} few{{count} boti} many{{count} bota} other{{count} botov}}",
-  "@hermesRoomBotCount": {"placeholders": {"count": {"type": "int", "example": "2"}}},
+  "@hermesRoomBotCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
   "hermesRoomWorking": "pracuje",
   "hermesRoomWaiting": "čaká",
   "hermesRoomQuiet": "ticho {elapsed}",
-  "@hermesRoomQuiet": {"placeholders": {"elapsed": {"type": "String"}}},
+  "@hermesRoomQuiet": {
+    "placeholders": {
+      "elapsed": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomNeedsYou": "Čaká na vašu odpoveď",
   "hermesRoomTurnFailed": "Odpoveď zlyhala",
   "hermesRoomTurnCancelled": "Odpoveď zrušená",
@@ -5560,29 +5655,85 @@
   "hermesRoomAuthorityLost": "Túto miestnosť prevzala iná brána",
   "hermesRoomWorkLimit": "Dosiahnutý limit odpovedí",
   "hermesRoomRoutedTo": "Pridelené: {names}",
-  "@hermesRoomRoutedTo": {"placeholders": {"names": {"type": "String"}}},
+  "@hermesRoomRoutedTo": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomRoutedEveryone": "Pridelené všetkým",
   "hermesRoomRoutedFallback": "Nepodarilo sa vybrať, kto odpovie, preto odpovedia všetci",
   "hermesRoomAssigned": "{lead} odovzdáva: {names}",
-  "@hermesRoomAssigned": {"placeholders": {"lead": {"type": "String"}, "names": {"type": "String"}}},
+  "@hermesRoomAssigned": {
+    "placeholders": {
+      "lead": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomLeadTaking": "{lead} to preberá",
-  "@hermesRoomLeadTaking": {"placeholders": {"lead": {"type": "String"}}},
+  "@hermesRoomLeadTaking": {
+    "placeholders": {
+      "lead": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomContinued": "Pokračované",
   "hermesRoomHandoff": "{from} oslovuje {to}",
-  "@hermesRoomHandoff": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "@hermesRoomHandoff": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomPaused": "{count, plural, =1{Pozastavené po 1 správe} few{Pozastavené po {count} správach} many{Pozastavené po {count} správy} other{Pozastavené po {count} správach}}",
-  "@hermesRoomPaused": {"placeholders": {"count": {"type": "int", "example": "2"}}},
+  "@hermesRoomPaused": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
   "hermesRoomRetryPrompt": "Odpoveď bota {name} skončila bez jasného výsledku.",
-  "@hermesRoomRetryPrompt": {"placeholders": {"name": {"type": "String"}}},
+  "@hermesRoomRetryPrompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomLoadFailed": "Túto miestnosť sa nepodarilo načítať.",
   "hermesRoomRefreshFailed": "Miestnosť sa nepodarilo obnoviť.",
   "hermesRoomGone": "Táto miestnosť už nie je dostupná.",
   "hermesRoomNotRunning": "Hermes túto miestnosť teraz nespúšťa, takže nemôže prijímať správy.",
   "hermesRoomSendUnclear": "Hermes správu nepotvrdil. Pošlite ju znova; nebude zverejnená dvakrát.",
   "hermesRoomStoppedCount": "{count, plural, =0{Nič nebežalo} =1{Zastavená 1 úloha} few{Zastavené {count} úlohy} many{Zastavené {count} úlohy} other{Zastavených {count} úloh}}",
-  "@hermesRoomStoppedCount": {"placeholders": {"count": {"type": "int", "example": "2"}}},
+  "@hermesRoomStoppedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
   "hermesRoomRefused": "Hermes odmietol: {reason}",
-  "@hermesRoomRefused": {"placeholders": {"reason": {"type": "String"}}},
+  "@hermesRoomRefused": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomActionFailed": "Nefungovalo to. Skúste to znova.",
   "hermesRoomInfoTitle": "Informácie o miestnosti",
   "hermesRoomPurpose": "Účel",
@@ -5602,7 +5753,13 @@
   "hermesRoomStopWork": "Zastaviť všetku prácu",
   "hermesRoomDisband": "Rozpustiť miestnosť",
   "hermesRoomDisbandTitle": "Rozpustiť „{name}“?",
-  "@hermesRoomDisbandTitle": {"placeholders": {"name": {"type": "String"}}},
+  "@hermesRoomDisbandTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hermesRoomDisbandMessage": "Jej práca sa zastaví a miestnosť navždy zmizne.",
   "hermesRoomRenameTitle": "Premenovať miestnosť",
   "hermesApprovalAllowOnce": "Povoliť raz",
@@ -5627,12 +5784,20 @@
   "hermesTurnControlsUnsupported": "Aktualizujte Hermes, aby ste povolili bezpečné ovládanie ťahov.",
   "sidebarHermesTab": "Hermes",
   "markdownShowMoreLines": "{count, plural, one{Zobraziť 1 ďalší riadok} few{Zobraziť ďalšie {count} riadky} other{Zobraziť ďalších {count} riadkov}}",
-  "@markdownShowMoreLines": {"placeholders":{"count":{"type":"int"}}},
+  "@markdownShowMoreLines": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "markdownShowLess": "Zobraziť menej",
   "voiceBargeIn": "Skákať do reči",
   "voiceBargeInDescription": "Počúva aj počas toho, ako asistent hovorí, takže ho môžete prerušiť.",
+  "voiceBargeInDeviceOnlyDescription": "Vyžaduje rozpoznávanie reči v zariadení.",
   "voiceCallSpeakerOn": "Zapnúť reproduktor",
   "voiceCallSpeakerOff": "Vypnúť reproduktor",
+  "voiceCallStopSpeaking": "Zastaviť hovorenie",
   "colorScheme": "Farebná schéma",
   "channelEmptyHint": "Vytvorte kanál a začnite skupinovú konverzáciu.",
   "passwordChangeDescription": "Aktualizovať heslo účtu",
@@ -5688,56 +5853,151 @@
   "hermesSessionDeleteFailed": "Konverzáciu sa nepodarilo odstrániť.",
   "hermesSessionLoadFailed": "Túto konverzáciu sa nepodarilo načítať. Skontrolujte pripojenie a skúste to znova.",
   "hermesMemoryKeyFieldLabel": "Kľúč pamäte",
-  "directMcpServersTitle": "Servery MCP", "directMcpEmptyTitle": "Zatiaľ žiadne servery MCP", "directMcpReachabilityHelp": "Pridajte koncový bod Streamable HTTP, ktorý je z tohto zariadenia dostupný.", "directMcpEditorTitle": "Upraviť server MCP", "directMcpAddTitle": "Pridať server MCP", "directMcpName": "Názov servera", "directMcpEndpoint": "Koncový bod Streamable HTTP", "directMcpBearerToken": "Token Bearer (voliteľné)", "directMcpCustomHeaders": "Vlastné hlavičky (voliteľné)", "directMcpCustomHeadersHint": "Jedna na riadok: Názov: Hodnota", "directMcpTestConnection": "Otestovať pripojenie", "directMcpTesting": "Testuje sa pripojenie…", "directMcpTestSucceeded": "{count, plural, one{Pripojené – našiel sa 1 nástroj.} few{Pripojené – našli sa {count} nástroje.} other{Pripojené – našlo sa {count} nástrojov.}}", "directMcpTestFailed": "Nástroje z tohto servera MCP sa nepodarilo načítať.", "directMcpSaveFailed": "Tento server MCP sa nepodarilo uložiť.", "directMcpLoadFailed": "Servery MCP sa nepodarilo načítať z bezpečného úložiska.", "directMcpMissing": "Tento server MCP už neexistuje.", "directMcpCredentialTransferTitle": "Použiť prihlasovacie údaje s novým serverom?", "directMcpCredentialTransferMessage": "Token Bearer a vlastné hlavičky sa odošlú na nový server. Pokračujte, iba ak mu dôverujete. Voľba Zrušiť uloží server bez prihlasovacích údajov.", "directMcpCredentialTransferConfirm": "Použiť prihlasovacie údaje", "directMcpDeleteTitle": "Odstrániť server MCP?", "directMcpDeleteMessage": "Týmto z tohto zariadenia odstránite {name} a jeho prihlasovacie údaje.", "directMcpDeleteFailed": "Tento server MCP sa nepodarilo odstrániť.", "directMcpAuthMode": "Overenie", "directMcpAuthNone": "Žiadne", "directMcpAuthBearer": "Token Bearer", "directMcpAuthOAuth": "OAuth", "directMcpOAuthConnect": "Pripojiť v prehliadači", "directMcpOAuthReconnect": "Znova pripojiť v prehliadači", "directMcpOAuthDisconnect": "Odpojiť OAuth", "directMcpOAuthPending": "Čaká sa na autorizáciu v prehliadači…", "directMcpOAuthConnected": "OAuth je pripojené.", "directMcpOAuthConnectionDetails": "Pripojené k {issuerHost} · {scopes}", "directMcpOAuthNoScopes": "Neboli uvedené žiadne rozsahy", "directMcpOAuthConnectFailed": "Tento server MCP sa nepodarilo pripojiť cez OAuth.", "directMcpOAuthDisconnectFailed": "OAuth sa od tohto servera MCP nepodarilo odpojiť.", "directMcpApprovalTitle": "Schválenie nástroja", "directMcpApprovalAllowOnce": "Povoliť raz", "directMcpApprovalAllowSession": "Povoliť pre túto reláciu", "directMcpApprovalAllowAlways": "Vždy povoliť", "directMcpApprovalAlwaysTitle": "Vždy povoliť tento nástroj?", "directMcpApprovalAlwaysMessage": "{serverName} bude môcť spúšťať {toolName} bez ďalšieho opýtania. Ak sa zmení schéma nástroja, schválenie sa automaticky zruší.", "@directMcpApprovalAlwaysMessage": {"placeholders":{"serverName":{"type":"String"},"toolName":{"type":"String"}}}, "directMcpApprovalSaveFailed": "Toto schválenie sa nepodarilo uložiť. Môžete to skúsiť znova alebo zvoliť inú možnosť.", "directMcpApprovalDeny": "Zamietnuť", "directMcpApprovalAllowed": "Povolené raz", "directMcpApprovalAllowedSession": "Povolené pre túto reláciu", "directMcpApprovalAllowedAlways": "Vždy povolené", "directMcpApprovalDenied": "Zamietnuté", "directMcpApprovalExpired": "Platnosť schválenia vypršala", "directMcpRememberedApprovalsTitle": "Vždy povolené nástroje", "directMcpRememberedApprovalsSubtitle": "Práve tieto nástroje sa môžu spúšťať bez opýtania, kým sa ich server a vstupná schéma nezmenia.", "directMcpRememberedApprovalRevoke": "Odvolať", "directMcpRememberedApprovalsRevokeAll": "Odvolať všetko", "directMcpRememberedApprovalRevokeFailed": "Uložené schválenie sa nepodarilo odvolať."
-  ,"directMcpContentAction": "Obsah MCP"
-  ,"directMcpContentTitle": "Obsah MCP"
-  ,"directMcpContentServer": "Server MCP"
-  ,"directMcpContentSearch": "Hľadať prompty a zdroje"
-  ,"directMcpContentPrompts": "Prompty"
-  ,"directMcpContentResources": "Zdroje"
-  ,"directMcpContentEmpty": "Tento server nemá žiadne prompty ani zdroje."
-  ,"directMcpContentNoMatches": "Žiadne zodpovedajúce prompty ani zdroje."
-  ,"directMcpContentLoadFailed": "Obsah z tohto servera MCP sa nepodarilo načítať."
-  ,"directMcpContentRefresh": "Obnoviť obsah MCP"
-  ,"directMcpContentPreviewTitle": "Ukážka"
-  ,"directMcpContentInsert": "Vložiť"
-  ,"directMcpContentPromptHeading": "Prompt MCP zo servera {serverName}: {promptName}"
-  ,"@directMcpContentPromptHeading": {"placeholders":{"serverName":{"type":"String"},"promptName":{"type":"String"}}}
-  ,"directMcpContentResourceHeading": "Zdroj MCP zo servera {serverName}: {resourceUri}"
-  ,"@directMcpContentResourceHeading": {"placeholders":{"serverName":{"type":"String"},"resourceUri":{"type":"String"}}}
-  ,"directMcpContentRoleUser": "Používateľ"
-  ,"directMcpContentRoleAssistant": "Asistent"
-  ,"directMcpContentRequestFailed": "Tento obsah MCP sa nepodarilo načítať. Skúste to znova."
-  ,"directMcpContentUnsupported": "Táto položka je binárna alebo nepodporovaná. Vyberte textový prompt alebo textový zdroj."
-  ,"directMcpContentChanged": "Táto položka sa na serveri zmenila. Obnovte obsah a vyberte ju znova."
-  ,"directMcpContentTooLarge": "Tento obsah je príliš veľký na vloženie."
-  ,"directMcpContentComposerTooLarge": "Koncept a tento obsah spolu prekračujú limit správy 256 KiB. Skráťte koncept alebo obsah a skúste to znova."
-  ,"directMcpContentLoading": "Načítava sa obsah MCP…"
-  ,"directMcpInsecureCredentialsTitle": "Odoslať prihlasovacie údaje bez šifrovania?"
-  ,"directMcpInsecureCredentialsMessage": "Tento server používa nešifrované HTTP. Váš bearer token, token OAuth a vlastné hlavičky by mohli byť v sieti prečítané alebo zmenené."
-  ,"directMcpInsecureCredentialsConfirm": "Odoslať bez šifrovania"
-  ,"hermesSessionTooLarge": "Táto konverzácia je príliš veľká na načítanie na tomto zariadení."
-  ,"hermesSessionNotFound": "Táto konverzácia už nie je na serveri Hermes dostupná."
-  ,"hermesSessionLoadFailedDetail": "Túto konverzáciu sa nepodarilo načítať: {detail}"
-  ,"@hermesSessionLoadFailedDetail": {
+  "directMcpServersTitle": "Servery MCP",
+  "directMcpEmptyTitle": "Zatiaľ žiadne servery MCP",
+  "directMcpReachabilityHelp": "Pridajte koncový bod Streamable HTTP, ktorý je z tohto zariadenia dostupný.",
+  "directMcpEditorTitle": "Upraviť server MCP",
+  "directMcpAddTitle": "Pridať server MCP",
+  "directMcpName": "Názov servera",
+  "directMcpEndpoint": "Koncový bod Streamable HTTP",
+  "directMcpBearerToken": "Token Bearer (voliteľné)",
+  "directMcpCustomHeaders": "Vlastné hlavičky (voliteľné)",
+  "directMcpCustomHeadersHint": "Jedna na riadok: Názov: Hodnota",
+  "directMcpTestConnection": "Otestovať pripojenie",
+  "directMcpTesting": "Testuje sa pripojenie…",
+  "directMcpTestSucceeded": "{count, plural, one{Pripojené – našiel sa 1 nástroj.} few{Pripojené – našli sa {count} nástroje.} other{Pripojené – našlo sa {count} nástrojov.}}",
+  "directMcpTestFailed": "Nástroje z tohto servera MCP sa nepodarilo načítať.",
+  "directMcpSaveFailed": "Tento server MCP sa nepodarilo uložiť.",
+  "directMcpLoadFailed": "Servery MCP sa nepodarilo načítať z bezpečného úložiska.",
+  "directMcpMissing": "Tento server MCP už neexistuje.",
+  "directMcpCredentialTransferTitle": "Použiť prihlasovacie údaje s novým serverom?",
+  "directMcpCredentialTransferMessage": "Token Bearer a vlastné hlavičky sa odošlú na nový server. Pokračujte, iba ak mu dôverujete. Voľba Zrušiť uloží server bez prihlasovacích údajov.",
+  "directMcpCredentialTransferConfirm": "Použiť prihlasovacie údaje",
+  "directMcpDeleteTitle": "Odstrániť server MCP?",
+  "directMcpDeleteMessage": "Týmto z tohto zariadenia odstránite {name} a jeho prihlasovacie údaje.",
+  "directMcpDeleteFailed": "Tento server MCP sa nepodarilo odstrániť.",
+  "directMcpAuthMode": "Overenie",
+  "directMcpAuthNone": "Žiadne",
+  "directMcpAuthBearer": "Token Bearer",
+  "directMcpAuthOAuth": "OAuth",
+  "directMcpOAuthConnect": "Pripojiť v prehliadači",
+  "directMcpOAuthReconnect": "Znova pripojiť v prehliadači",
+  "directMcpOAuthDisconnect": "Odpojiť OAuth",
+  "directMcpOAuthPending": "Čaká sa na autorizáciu v prehliadači…",
+  "directMcpOAuthConnected": "OAuth je pripojené.",
+  "directMcpOAuthConnectionDetails": "Pripojené k {issuerHost} · {scopes}",
+  "directMcpOAuthNoScopes": "Neboli uvedené žiadne rozsahy",
+  "directMcpOAuthConnectFailed": "Tento server MCP sa nepodarilo pripojiť cez OAuth.",
+  "directMcpOAuthDisconnectFailed": "OAuth sa od tohto servera MCP nepodarilo odpojiť.",
+  "directMcpApprovalTitle": "Schválenie nástroja",
+  "directMcpApprovalAllowOnce": "Povoliť raz",
+  "directMcpApprovalAllowSession": "Povoliť pre túto reláciu",
+  "directMcpApprovalAllowAlways": "Vždy povoliť",
+  "directMcpApprovalAlwaysTitle": "Vždy povoliť tento nástroj?",
+  "directMcpApprovalAlwaysMessage": "{serverName} bude môcť spúšťať {toolName} bez ďalšieho opýtania. Ak sa zmení schéma nástroja, schválenie sa automaticky zruší.",
+  "@directMcpApprovalAlwaysMessage": {
+    "placeholders": {
+      "serverName": {
+        "type": "String"
+      },
+      "toolName": {
+        "type": "String"
+      }
+    }
+  },
+  "directMcpApprovalSaveFailed": "Toto schválenie sa nepodarilo uložiť. Môžete to skúsiť znova alebo zvoliť inú možnosť.",
+  "directMcpApprovalDeny": "Zamietnuť",
+  "directMcpApprovalAllowed": "Povolené raz",
+  "directMcpApprovalAllowedSession": "Povolené pre túto reláciu",
+  "directMcpApprovalAllowedAlways": "Vždy povolené",
+  "directMcpApprovalDenied": "Zamietnuté",
+  "directMcpApprovalExpired": "Platnosť schválenia vypršala",
+  "directMcpRememberedApprovalsTitle": "Vždy povolené nástroje",
+  "directMcpRememberedApprovalsSubtitle": "Práve tieto nástroje sa môžu spúšťať bez opýtania, kým sa ich server a vstupná schéma nezmenia.",
+  "directMcpRememberedApprovalRevoke": "Odvolať",
+  "directMcpRememberedApprovalsRevokeAll": "Odvolať všetko",
+  "directMcpRememberedApprovalRevokeFailed": "Uložené schválenie sa nepodarilo odvolať.",
+  "directMcpContentAction": "Obsah MCP",
+  "directMcpContentTitle": "Obsah MCP",
+  "directMcpContentServer": "Server MCP",
+  "directMcpContentSearch": "Hľadať prompty a zdroje",
+  "directMcpContentPrompts": "Prompty",
+  "directMcpContentResources": "Zdroje",
+  "directMcpContentEmpty": "Tento server nemá žiadne prompty ani zdroje.",
+  "directMcpContentNoMatches": "Žiadne zodpovedajúce prompty ani zdroje.",
+  "directMcpContentLoadFailed": "Obsah z tohto servera MCP sa nepodarilo načítať.",
+  "directMcpContentRefresh": "Obnoviť obsah MCP",
+  "directMcpContentPreviewTitle": "Ukážka",
+  "directMcpContentInsert": "Vložiť",
+  "directMcpContentPromptHeading": "Prompt MCP zo servera {serverName}: {promptName}",
+  "@directMcpContentPromptHeading": {
+    "placeholders": {
+      "serverName": {
+        "type": "String"
+      },
+      "promptName": {
+        "type": "String"
+      }
+    }
+  },
+  "directMcpContentResourceHeading": "Zdroj MCP zo servera {serverName}: {resourceUri}",
+  "@directMcpContentResourceHeading": {
+    "placeholders": {
+      "serverName": {
+        "type": "String"
+      },
+      "resourceUri": {
+        "type": "String"
+      }
+    }
+  },
+  "directMcpContentRoleUser": "Používateľ",
+  "directMcpContentRoleAssistant": "Asistent",
+  "directMcpContentRequestFailed": "Tento obsah MCP sa nepodarilo načítať. Skúste to znova.",
+  "directMcpContentUnsupported": "Táto položka je binárna alebo nepodporovaná. Vyberte textový prompt alebo textový zdroj.",
+  "directMcpContentChanged": "Táto položka sa na serveri zmenila. Obnovte obsah a vyberte ju znova.",
+  "directMcpContentTooLarge": "Tento obsah je príliš veľký na vloženie.",
+  "directMcpContentComposerTooLarge": "Koncept a tento obsah spolu prekračujú limit správy 256 KiB. Skráťte koncept alebo obsah a skúste to znova.",
+  "directMcpContentLoading": "Načítava sa obsah MCP…",
+  "directMcpInsecureCredentialsTitle": "Odoslať prihlasovacie údaje bez šifrovania?",
+  "directMcpInsecureCredentialsMessage": "Tento server používa nešifrované HTTP. Váš bearer token, token OAuth a vlastné hlavičky by mohli byť v sieti prečítané alebo zmenené.",
+  "directMcpInsecureCredentialsConfirm": "Odoslať bez šifrovania",
+  "hermesSessionTooLarge": "Táto konverzácia je príliš veľká na načítanie na tomto zariadení.",
+  "hermesSessionNotFound": "Táto konverzácia už nie je na serveri Hermes dostupná.",
+  "hermesSessionLoadFailedDetail": "Túto konverzáciu sa nepodarilo načítať: {detail}",
+  "@hermesSessionLoadFailedDetail": {
     "placeholders": {
       "detail": {
         "type": "String"
       }
     }
-  }
-  ,"directBearerDescription": "Odošle prihlasovacie údaje v hlavičke Authorization: Bearer. Väčšina serverov kompatibilných s OpenAI (llama.cpp, vLLM, LM Studio, Ollama) to očakáva."
-  ,"directApiKeyHeaderAzureOnlyDescription": "Odošle prihlasovacie údaje v hlavičke api-key. Používajte iba pre Azure OpenAI; ostatné servery kompatibilné s OpenAI očakávajú token Bearer.",
+  },
+  "directBearerDescription": "Odošle prihlasovacie údaje v hlavičke Authorization: Bearer. Väčšina serverov kompatibilných s OpenAI (llama.cpp, vLLM, LM Studio, Ollama) to očakáva.",
+  "directApiKeyHeaderAzureOnlyDescription": "Odošle prihlasovacie údaje v hlavičke api-key. Používajte iba pre Azure OpenAI; ostatné servery kompatibilné s OpenAI očakávajú token Bearer.",
   "appleOnDeviceUnavailable": "Apple On-Device nie je na tomto zariadení dostupný.",
   "applePccContextSize": "Kontext {tokens} tokenov",
-  "@applePccContextSize": {"description": "Apple PCC context size label.", "placeholders": {"tokens": {"type": "String"}}},
+  "@applePccContextSize": {
+    "description": "Apple PCC context size label.",
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "applePccCurrentLanguageUnsupported": "Aktuálny jazyk zariadenia nemusí byť podporovaný.",
   "applePccOnDeviceFallback": "Záloha v zariadení",
   "applePccOnDeviceFallbackSubtitle": "Použiť menší model Apple v zariadení, keď je PCC nedostupné. Požiadavky s uvažovaním túto zálohu nikdy nepoužijú.",
   "applePccQuotaApproaching": "Blížite sa k dennému limitu využitia",
   "applePccQuotaReached": "Denný limit využitia vyčerpaný",
   "applePccQuotaResetsAt": "Obnovenie: {time}",
-  "@applePccQuotaResetsAt": {"description": "Apple PCC quota reset time.", "placeholders": {"time": {"type": "String"}}},
+  "@applePccQuotaResetsAt": {
+    "description": "Apple PCC quota reset time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "applePccShowQuotaOptions": "Zobraziť možnosti využitia",
   "applePccStatusAvailable": "Dostupné",
   "applePccUnavailable": "Apple Private Cloud Compute nie je na tomto zariadení dostupný.",
@@ -5756,7 +6016,14 @@
   "directContextCompactionPickerDescription": "Vyberte kontextové okno, ktoré má Conduit použiť na automatické zhustenie.",
   "directContextCompactionTitle": "Zhustenie kontextu",
   "directContextLimit": "Limit kontextu: {tokens}",
-  "@directContextLimit": {"description": "Provider-neutral model context limit label.", "placeholders": {"tokens": {"type": "String"}}},
+  "@directContextLimit": {
+    "description": "Provider-neutral model context limit label.",
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "notificationSystemSettingsDescription": "Zmeňte povolenia, zvuk a možnosti bannerov pre Conduit.",
   "notificationSystemSettingsOpenFailed": "Systémové nastavenia upozornení sa nepodarilo otvoriť.",
   "notificationTargetsTitle": "Ciele webhookov",
@@ -5789,7 +6056,13 @@
   "notificationTargetTestFailed": "Testovacie upozornenie sa nepodarilo doručiť.",
   "notificationTargetDelete": "Odstrániť cieľ",
   "notificationTargetDeleteConfirm": "Odstrániť {name}? Váš server mu prestane posielať upozornenia.",
-  "@notificationTargetDeleteConfirm": {"placeholders":{"name":{"type":"String"}}},
+  "@notificationTargetDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "notificationSystemSettingsTitle": "Systémové nastavenia upozornení",
   "proxyAuthSignInAgain": "Znova sa prihlásiť cez proxy",
   "readOnly": "Iba na čítanie",
@@ -5799,7 +6072,15 @@
   "reasoningEffortModerate": "Stredné",
   "sharedBadge": "Zdieľané",
   "sharedFolderOwner": "Zdieľa {name}",
-  "@sharedFolderOwner": {"description": "Owner label on a folder another user shared with this account.", "placeholders": {"name": {"type": "String", "example": "Alex"}}},
+  "@sharedFolderOwner": {
+    "description": "Owner label on a folder another user shared with this account.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
   "transcribingAudio": "Prepis...",
   "chatTaskProgress": "Úlohy: dokončené {completed} z {total}",
   "@chatTaskProgress": {
@@ -5819,7 +6100,14 @@
   "chatTaskCancelled": "Zrušené",
   "webSearchSettingsFooterAuto": "Používajú modely Direct bez vlastného vyhľadávania na webe. Vyhľadávanie prebieha z tohto zariadenia: dopyty idú do DuckDuckGo, a ak neodpovie, do Brave, Bing, Mojeek alebo Wikipédie. Stránky, ktoré model číta, sa tiež načítavajú z tohto zariadenia.",
   "webSearchSettingsFooterEngine": "Používajú modely Direct bez vlastného vyhľadávania na webe. Vyhľadávanie prebieha z tohto zariadenia a dopyty idú iba do {engine}. Stránky, ktoré model číta, sa tiež načítavajú z tohto zariadenia.",
-  "@webSearchSettingsFooterEngine": {"placeholders": {"engine": {"type": "String", "example": "DuckDuckGo"}}},
+  "@webSearchSettingsFooterEngine": {
+    "placeholders": {
+      "engine": {
+        "type": "String",
+        "example": "DuckDuckGo"
+      }
+    }
+  },
   "webSearchEngineLabel": "Vyhľadávač",
   "webSearchEngineAuto": "Automaticky",
   "webSearchSafeSearchLabel": "Bezpečné vyhľadávanie",
@@ -5838,9 +6126,27 @@
   "heldReplyStillRunning": "Server na tejto odpovedi stále pracuje. Otvorte tento chat neskôr znova, aby ste ju videli.",
   "directContextLimitOllamaNote": "Pri modeloch Ollama na vašom vlastnom serveri je tu zvolený limit zároveň veľkosťou kontextového okna, s ktorou Ollama model načíta. Väčšie okno spotrebuje viac pamäte.",
   "directContextCompactionModelCount": "{count, plural, one{{count} model} few{{count} modely} many{{count} modelu} other{{count} modelov}}",
-  "@directContextCompactionModelCount": {"placeholders": {"count": {"type": "int", "example": "42"}}},
+  "@directContextCompactionModelCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
   "imageViewerPosition": "{current} z {total}",
-  "@imageViewerPosition": {"placeholders": {"current": {"type": "int", "example": "2"}, "total": {"type": "int", "example": "5"}}},
+  "@imageViewerPosition": {
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "2"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
   "saveImage": "Uložiť obrázok",
   "imageSaved": "Obrázok bol uložený",
   "imageSaveFailed": "Obrázok sa nepodarilo uložiť.",
@@ -5864,11 +6170,17 @@
   },
   "askConduitAction": "Opýtať sa Conduitu",
   "voiceCallStartTimeout": "Spustenie hlasového hovoru trvalo príliš dlho. Skúste to znova.",
-  "@voiceCallStartTimeout": {"description": "Error shown when starting a voice call takes too long."},
+  "@voiceCallStartTimeout": {
+    "description": "Error shown when starting a voice call takes too long."
+  },
   "voiceCallNoSpeech": "Nebola zistená žiadna reč.",
-  "@voiceCallNoSpeech": {"description": "Message shown when the voice call heard no speech for several tries."},
+  "@voiceCallNoSpeech": {
+    "description": "Message shown when the voice call heard no speech for several tries."
+  },
   "voiceCallFailed": "Hlasový hovor nemohol pokračovať.",
-  "@voiceCallFailed": {"description": "Generic error shown when a voice call fails for a reason with no specific message."},
+  "@voiceCallFailed": {
+    "description": "Generic error shown when a voice call fails for a reason with no specific message."
+  },
   "personalToolSettings": "Nastavenia nástrojov",
   "personalToolSettingsDescription": "Vaše osobné možnosti pre vybrané nástroje a model.",
   "personalToolSettingsYours": "Vaše nastavenia",
@@ -5908,7 +6220,15 @@
   "channelMembersAdd": "Pridať členov",
   "channelMembersAddConfirm": "Pridať",
   "channelMembersRemoveMember": "Odstrániť {name}",
-  "@channelMembersRemoveMember": {"description": "Accessibility label for the button that removes one person from the channel.", "placeholders": {"name": {"type": "String", "example": "Alex"}}},
+  "@channelMembersRemoveMember": {
+    "description": "Accessibility label for the button that removes one person from the channel.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
   "channelMembersChangeFailed": "Členov sa nepodarilo aktualizovať. Skúste to znova.",
   "channelMembersChangeDenied": "Server túto zmenu nepovolil.",
   "channelMembersChangeNotPermitted": "Nemôžete spravovať členov tohto kanála.",
@@ -5979,8 +6299,20 @@
   "folderProjectReadOnly": "Tento zdieľaný priečinok je len na čítanie, takže jeho nastavenia projektu sa nedajú zmeniť.",
   "folderProjectGone": "Tento priečinok už nie je dostupný.",
   "folderProjectModelFallbackNotice": "Predvolený model tohto priečinka nie je dostupný, preto sa použije tvoj predvolený model.",
-  "@folderProjectMoveUp": {"placeholders": {"name": {"type": "String"}}},
-  "@folderProjectRemove": {"placeholders": {"name": {"type": "String"}}},
+  "@folderProjectMoveUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@folderProjectRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTasksTitle": "Naplánované úlohy",
   "scheduledTasksDescription": "Váš server Open WebUI spúšťa tieto úlohy podľa vlastného plánu, aj keď je tento telefón offline.",
   "scheduledTasksUnavailable": "Naplánované úlohy nie sú pre tento účet na tomto serveri k dispozícii.",
@@ -5999,20 +6331,53 @@
   "scheduledTaskStatusActive": "Aktívna",
   "scheduledTaskStatusPaused": "Pozastavená",
   "scheduledTaskNextRun": "Ďalšie spustenie: {time}",
-  "@scheduledTaskNextRun": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduledTaskNextRun": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskNoNextRun": "Žiadne ďalšie spustenie",
   "scheduledTaskLastRun": "Posledné spustenie: {time}",
-  "@scheduledTaskLastRun": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduledTaskLastRun": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskNeverRun": "Zatiaľ nespustená",
   "scheduledTaskScheduleOnce": "Raz",
   "scheduledTaskScheduleDaily": "Denne",
   "scheduledTaskScheduleWeekly": "Týždenne",
   "scheduledTaskScheduleOnceSummary": "Raz, {date}",
-  "@scheduledTaskScheduleOnceSummary": {"placeholders": {"date": {"type": "String"}}},
+  "@scheduledTaskScheduleOnceSummary": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleDailySummary": "Denne o {time}",
-  "@scheduledTaskScheduleDailySummary": {"placeholders": {"time": {"type": "String"}}},
+  "@scheduledTaskScheduleDailySummary": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleWeeklySummary": "{days} o {time}",
-  "@scheduledTaskScheduleWeeklySummary": {"placeholders": {"days": {"type": "String"}, "time": {"type": "String"}}},
+  "@scheduledTaskScheduleWeeklySummary": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleCustom": "Vlastný plán",
   "scheduledTaskNewTitle": "Nová naplánovaná úloha",
   "scheduledTaskEditTitle": "Upraviť naplánovanú úlohu",
@@ -6022,7 +6387,13 @@
   "scheduledTaskModelLabel": "Model",
   "scheduledTaskModelChoose": "Vyberte model",
   "scheduledTaskModelUnavailable": "{id} (už nie je k dispozícii)",
-  "@scheduledTaskModelUnavailable": {"placeholders": {"id": {"type": "String"}}},
+  "@scheduledTaskModelUnavailable": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskScheduleLabel": "Plán",
   "scheduledTaskTimeLabel": "Čas",
   "scheduledTaskDateLabel": "Dátum",
@@ -6064,7 +6435,13 @@
   "scheduledTaskOpenResultFailed": "Tento výsledok sa nepodarilo otvoriť.",
   "scheduledTaskDelete": "Odstrániť úlohu",
   "scheduledTaskDeleteConfirm": "Úloha {name} sa na serveri prestane spúšťať a jej história spustení bude odstránená.",
-  "@scheduledTaskDeleteConfirm": {"placeholders": {"name": {"type": "String"}}},
+  "@scheduledTaskDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "scheduledTaskChangeFailed": "Túto úlohu sa nepodarilo zmeniť.",
   "scheduledTaskTerminalKept": "K tejto úlohe je pripojený terminál. Pri úprave zostane zachovaný.",
   "scheduledTaskPromptSection": "Pokyny",
@@ -6077,12 +6454,27 @@
   "queuedDraftFileFailed": "Súbor sa nenahral. Skúste to znova alebo ho odstráňte.",
   "queuedDraftsSendFailed": "Správy vo fronte sa nepodarilo odoslať. Zostávajú vo fronte.",
   "queuedDraftsSending": "Odosielanie správ z fronty…",
-  "@queuedDraftsCount": {"placeholders": {"count": {"type": "int"}}},
+  "@queuedDraftsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "calendarTitle": "Kalendár",
   "calendarUnavailable": "Kalendár nie je pre tento účet na tomto serveri k dispozícii.",
   "calendarTimezoneNote": "Časy sa zobrazujú v časovom pásme tohto zariadenia.",
   "calendarRangeLabel": "{start} – {end}",
-  "@calendarRangeLabel": {"placeholders": {"start": {"type": "String"}, "end": {"type": "String"}}},
+  "@calendarRangeLabel": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
   "calendarToday": "Dnes",
   "calendarEmpty": "V tomto období nie sú žiadne udalosti.",
   "calendarLoadFailed": "Kalendár sa nepodarilo načítať.",
@@ -6109,9 +6501,21 @@
   "calendarEventDelete": "Odstrániť",
   "calendarEventDeleteSeries": "Odstrániť sériu",
   "calendarEventDeleteConfirm": "Odstrániť {title}? Túto akciu nemožno vrátiť späť.",
-  "@calendarEventDeleteConfirm": {"placeholders": {"title": {"type": "String"}}},
+  "@calendarEventDeleteConfirm": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "calendarEventDeleteSeriesConfirm": "Odstrániť {title} a všetky jej opakovania? Túto akciu nemožno vrátiť späť.",
-  "@calendarEventDeleteSeriesConfirm": {"placeholders": {"title": {"type": "String"}}},
+  "@calendarEventDeleteSeriesConfirm": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "calendarEventDeleteFailed": "Túto udalosť sa nepodarilo odstrániť.",
   "calendarEventLoadFailed": "Túto udalosť sa nepodarilo otvoriť na úpravu.",
   "calendarEventReadOnly": "Túto udalosť nemôžete meniť. Na pozvánku však stále môžete odpovedať.",
@@ -6144,7 +6548,13 @@
   "calendarAddPeople": "Pridať ľudí",
   "calendarInvitedPerson": "Pozvaná osoba",
   "calendarRemovePerson": "Odstrániť {name}",
-  "@calendarRemovePerson": {"placeholders": {"name": {"type": "String"}}},
+  "@calendarRemovePerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "calendarAttendeesNote": "Pozvaní ľudia odpovedajú sami za seba. Ich odpovede zostanú zachované, keď zmeníte zoznam.",
   "calendarNoWritableCalendar": "Nemáte žiadny kalendár, do ktorého môžete pridávať udalosti. Ak chcete pokračovať, vytvorte kalendár.",
   "calendarTitleRequired": "Zadajte názov.",
@@ -6723,7 +7133,13 @@
   "libreChatMemoryUsage": "Využité {used} z {limit} tokenov",
   "hermesReadOnlySessionNotice": "Tento chat sa začal v inej aplikácii Hermes. Môžete si ho tu prečítať, ale Hermes dovoľuje Conduitu odpovedať iba v chatoch, ktoré Conduit začal.",
   "hermesReadOnlySessionNoticeFrom": "Tento chat sa začal v aplikácii: {source}. Môžete si ho tu prečítať, ale Hermes dovoľuje Conduitu odpovedať iba v chatoch, ktoré Conduit začal.",
-  "@hermesReadOnlySessionNoticeFrom": {"placeholders": {"source": {"type": "String"}}},
+  "@hermesReadOnlySessionNoticeFrom": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
   "hermesContinueInCopy": "Pokračovať v kópii",
   "hermesContinueInCopyFailed": "Tento chat sa nepodarilo skopírovať. Skúste to znova.",
   "hermesContinueHere": "Pokračovať tu",
@@ -6744,7 +7160,16 @@
   "hermesUndoLastTurnFailed": "Poslednú výmenu správ sa nepodarilo vrátiť. Skúste to znova.",
   "hermesArchivedLoadError": "Archivované chaty sa nepodarilo načítať.",
   "hermesClarifyProgress": "Vybavené {answered} z {total}",
-  "@hermesClarifyProgress": {"placeholders": {"answered": {"type": "int"}, "total": {"type": "int"}}},
+  "@hermesClarifyProgress": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "hermesClarifySendFailed": "Odpovede sa nepodarilo odoslať. Skúste to znova.",
   "hermesClarifyAlreadySettled": "Na túto otázku už bolo odpovedané inde alebo jej platnosť vypršala, takže vaša odpoveď nebola odoslaná.",
   "hermesClarifyAnswerOrSkip": "Odpovedzte na každú otázku alebo ju preskočte.",
@@ -6753,35 +7178,117 @@
   "hermesClarifySkipped": "Preskočené",
   "hermesClarifyRecommended": "Odporúčané",
   "hermesChangedFiles": "{count, plural, =1{Zmenený 1 súbor} few{Zmenené {count} súbory} other{Zmenených {count} súborov}}",
-  "@hermesChangedFiles": {"placeholders": {"count": {"type": "int"}}},
+  "@hermesChangedFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesChangedFilesMore": "{count, plural, =1{Ešte 1 súbor} few{Ešte {count} súbory} other{Ešte {count} súborov}}",
-  "@hermesChangedFilesMore": {"placeholders": {"count": {"type": "int"}}},
+  "@hermesChangedFilesMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesDiffUnnamedFile": "Zmenený súbor",
   "hermesDiffLineCounts": "Pridané riadky: {added}, odstránené: {removed}",
-  "@hermesDiffLineCounts": {"placeholders": {"added": {"type": "int"}, "removed": {"type": "int"}}},
+  "@hermesDiffLineCounts": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "removed": {
+        "type": "int"
+      }
+    }
+  },
   "hermesApprovalSpentOfLimit": "Využité približne {spent} z {limit}",
-  "@hermesApprovalSpentOfLimit": {"placeholders": {"spent": {"type": "String"}, "limit": {"type": "String"}}},
+  "@hermesApprovalSpentOfLimit": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
   "hermesApprovalSpent": "Využité približne {spent}",
-  "@hermesApprovalSpent": {"placeholders": {"spent": {"type": "String"}}},
+  "@hermesApprovalSpent": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      }
+    }
+  },
   "hermesApprovalSpendLimit": "Limit {limit}",
-  "@hermesApprovalSpendLimit": {"placeholders": {"limit": {"type": "String"}}},
+  "@hermesApprovalSpendLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
   "hermesApprovalOverLimit": "Toto volanie prekročí limit výdavkov tohto chatu. Môžete ho povoliť iba raz.",
   "hermesApprovalCost": "Odhadovaná cena: {cost}",
-  "@hermesApprovalCost": {"placeholders": {"cost": {"type": "String"}}},
+  "@hermesApprovalCost": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
   "hermesPlanTitle": "Plán",
   "hermesPlanProgress": "Hotové {done} z {total}",
-  "@hermesPlanProgress": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "@hermesPlanProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "hermesPlanShow": "Zobraziť plán",
   "hermesPlanHide": "Skryť plán",
   "hermesContextUsage": "Kontext a využitie",
   "hermesContextWindow": "Kontextové okno",
   "hermesContextUsed": "{used} z {max} tokenov",
-  "@hermesContextUsed": {"placeholders": {"used": {"type": "String", "example": "32,768"}, "max": {"type": "String", "example": "131,072"}}},
+  "@hermesContextUsed": {
+    "placeholders": {
+      "used": {
+        "type": "String",
+        "example": "32,768"
+      },
+      "max": {
+        "type": "String",
+        "example": "131,072"
+      }
+    }
+  },
   "hermesContextPercentFull": "zaplnené na {percent} %",
-  "@hermesContextPercentFull": {"placeholders": {"percent": {"type": "int", "example": "25"}}},
+  "@hermesContextPercentFull": {
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "25"
+      }
+    }
+  },
   "hermesContextEstimatedNote": "Odhad",
   "hermesContextRequestEstimate": "Asi {tokens} tokenov na požiadavku",
-  "@hermesContextRequestEstimate": {"placeholders": {"tokens": {"type": "String", "example": "13,036"}}},
+  "@hermesContextRequestEstimate": {
+    "placeholders": {
+      "tokens": {
+        "type": "String",
+        "example": "13,036"
+      }
+    }
+  },
   "hermesContextNoWindow": "Toto pripojenie nehlási kontextové okno.",
   "hermesContextBreakdown": "Čo ho zapĺňa",
   "hermesContextSystemPrompt": "Systémový prompt",
@@ -6805,19 +7312,65 @@
   "hermesContextGaugeMonth": "Tento mesiac",
   "hermesContextGaugeTopTier": "Najvyššie modely",
   "hermesContextUsedPercent": "využité na {percent} %",
-  "@hermesContextUsedPercent": {"placeholders": {"percent": {"type": "int", "example": "63"}}},
+  "@hermesContextUsedPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "63"
+      }
+    }
+  },
   "hermesContextResets": "Obnovenie: {time}",
-  "@hermesContextResets": {"placeholders": {"time": {"type": "String", "example": "3:00 PM"}}},
+  "@hermesContextResets": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3:00 PM"
+      }
+    }
+  },
   "hermesContextLeftOf": "Zostáva {remaining} z {total}",
-  "@hermesContextLeftOf": {"placeholders": {"remaining": {"type": "String", "example": "$12.00"}, "total": {"type": "String", "example": "$20.00"}}},
+  "@hermesContextLeftOf": {
+    "placeholders": {
+      "remaining": {
+        "type": "String",
+        "example": "$12.00"
+      },
+      "total": {
+        "type": "String",
+        "example": "$20.00"
+      }
+    }
+  },
   "hermesContextRenews": "Predĺženie: {date}",
-  "@hermesContextRenews": {"placeholders": {"date": {"type": "String", "example": "Dec 1"}}},
+  "@hermesContextRenews": {
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Dec 1"
+      }
+    }
+  },
   "hermesContextTopUp": "Dobité kredity",
   "hermesContextRateLimited": "Obmedzenie počtu požiadaviek",
   "hermesContextRateLimitedUntil": "Obmedzenie počtu požiadaviek do {time}",
-  "@hermesContextRateLimitedUntil": {"placeholders": {"time": {"type": "String", "example": "3:00 PM"}}},
+  "@hermesContextRateLimitedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3:00 PM"
+      }
+    }
+  },
   "hermesContextUsageLevel": "Náročnosť tohto modelu: {level}",
-  "@hermesContextUsageLevel": {"placeholders": {"level": {"type": "String", "example": "medium"}}},
+  "@hermesContextUsageLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "example": "medium"
+      }
+    }
+  },
   "hermesContextLevelFree": "zadarmo",
   "hermesContextLevelLow": "nízka",
   "hermesContextLevelMedium": "stredná",
@@ -6828,9 +7381,31 @@
   "hermesContextCompactNow": "Zhustiť teraz",
   "hermesContextCompacted": "Chat bol zhustený.",
   "hermesContextCompactedTokens": "Tokeny: ~{before} → ~{after}",
-  "@hermesContextCompactedTokens": {"placeholders": {"before": {"type": "String", "example": "12,351"}, "after": {"type": "String", "example": "4,020"}}},
+  "@hermesContextCompactedTokens": {
+    "placeholders": {
+      "before": {
+        "type": "String",
+        "example": "12,351"
+      },
+      "after": {
+        "type": "String",
+        "example": "4,020"
+      }
+    }
+  },
   "hermesContextCompactedMessages": "Správy: {before} → {after}",
-  "@hermesContextCompactedMessages": {"placeholders": {"before": {"type": "int", "example": "24"}, "after": {"type": "int", "example": "8"}}},
+  "@hermesContextCompactedMessages": {
+    "placeholders": {
+      "before": {
+        "type": "int",
+        "example": "24"
+      },
+      "after": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
   "hermesContextCompactUnchanged": "Zatiaľ nie je čo zhustiť.",
   "hermesContextCompactRefused": "Ponechané bez zmeny: zhrnutie by bolo dlhšie ako správy, ktoré nahrádza.",
   "hermesContextCompactAborted": "Zhustenie zlyhalo. Žiadne správy neboli odstránené.",
@@ -6862,21 +7437,54 @@
   "hermesErrorBlocking": "Zablokované, kým sa to nevyrieši",
   "hermesErrorDegraded": "Môžete pokračovať v chate",
   "hermesErrorResetsAt": "Obnoví sa o {time}",
-  "@hermesErrorResetsAt": {"placeholders": {"time": {"type": "String", "example": "3:00 PM"}}},
+  "@hermesErrorResetsAt": {
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "3:00 PM"
+      }
+    }
+  },
   "hermesErrorPartialKept": "Doterajšia odpoveď zostala vyššie.",
   "hermesErrorContinue": "Pokračovať",
   "hermesErrorCompact": "Zhustiť chat",
   "hermesErrorSwitchModel": "Prepnúť na {model}",
-  "@hermesErrorSwitchModel": {"placeholders": {"model": {"type": "String", "example": "Hermes 4 70B"}}},
+  "@hermesErrorSwitchModel": {
+    "placeholders": {
+      "model": {
+        "type": "String",
+        "example": "Hermes 4 70B"
+      }
+    }
+  },
   "hermesErrorOpenProviderSettings": "Otvoriť nastavenia {provider}",
-  "@hermesErrorOpenProviderSettings": {"placeholders": {"provider": {"type": "String", "example": "OpenRouter"}}},
+  "@hermesErrorOpenProviderSettings": {
+    "placeholders": {
+      "provider": {
+        "type": "String",
+        "example": "OpenRouter"
+      }
+    }
+  },
   "hermesErrorOpenBilling": "Otvoriť fakturáciu",
   "hermesErrorUseCredits": "Použiť kredity",
   "hermesErrorActionFailed": "Nepodarilo sa. Skúste to znova.",
   "hermesBackgroundAgentCount": "{count, plural, =1{1 agent} few{{count} agenti} many{{count} agenta} other{{count} agentov}}",
-  "@hermesBackgroundAgentCount": {"placeholders": {"count": {"type": "int"}}},
+  "@hermesBackgroundAgentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesBackgroundProcessCount": "{count, plural, =1{1 proces} few{{count} procesy} many{{count} procesu} other{{count} procesov}}",
-  "@hermesBackgroundProcessCount": {"placeholders": {"count": {"type": "int"}}},
+  "@hermesBackgroundProcessCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hermesBackgroundWorkShow": "Zobraziť prácu na pozadí",
   "hermesBackgroundWorkTitle": "Práca na pozadí",
   "hermesBackgroundWorkEmpty": "Na pozadí nič nebeží.",
@@ -6884,7 +7492,13 @@
   "hermesBackgroundProcesses": "Procesy",
   "hermesSubagentQueued": "v poradí",
   "hermesSubagentLastTool": "posledný nástroj: {tool}",
-  "@hermesSubagentLastTool": {"placeholders": {"tool": {"type": "String"}}},
+  "@hermesSubagentLastTool": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
   "hermesSubagentFinished": "Tento agent skončil.",
   "hermesSubagentOutput": "Živý výstup",
   "hermesSubagentNoOutput": "Zatiaľ žiadny výstup.",
@@ -6901,11 +7515,23 @@
   "hermesProcessKillLabel": "Ukončiť proces",
   "hermesProcessKillTitle": "Ukončiť tento proces?",
   "hermesProcessKillMessage": "Hermes sa pokúsi zastaviť tento príkaz a všetko, čo spustil:\n{command}\nNiektoré procesy môžu bežať ďalej.",
-  "@hermesProcessKillMessage": {"placeholders": {"command": {"type": "String"}}},
+  "@hermesProcessKillMessage": {
+    "placeholders": {
+      "command": {
+        "type": "String"
+      }
+    }
+  },
   "hermesProcessKilled": "Proces bol ukončený.",
   "hermesProcessAlreadyStopped": "Už bol zastavený.",
   "hermesProcessKillFailed": "Nepodarilo sa ho ukončiť: {error}",
-  "@hermesProcessKillFailed": {"placeholders": {"error": {"type": "String"}}},
+  "@hermesProcessKillFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "modelPickerCodingAgents": "Programovací agenti",
   "modelControlServiceTier": "Úroveň služby",
   "scheduledTaskWorkingFolderLabel": "Pracovný priečinok",
@@ -7520,7 +8146,19 @@
   "labsTitle": "Laboratórium",
   "labsArchivedChats": "Natívne archivované chaty",
   "labsFooter": "Vyskúšajte natívne verzie niektorých obrazoviek. Môžu sa zmeniť alebo zmiznúť. Relácie Hermes majú vlastný zoznam Archivované.",
+  "labsChatList": "Natívny zoznam chatov",
+  "labsChatListFooter": "Tento zoznam chatov je nový. Jeho história Hermes zatiaľ nemá „Naplánovaní agenti“, „Boti“, „Miestnosti“ ani „Prepnúť pripojenie“; vypnutím ich vrátite. Kým je Hermes vaším jediným backendom, bočný panel zostáva bez zmeny.",
+  "chatListSectionExpanded": "Rozbalené",
+  "chatListSectionCollapsed": "Zbalené",
   "archivedChatsEmpty": "Žiadne archivované chaty",
+  "chatShowEarlier": "Zobraziť staršie",
+  "chatShowEarlierFailed": "Staršie správy sa nepodarilo načítať. Skúste to znova.",
+  "@chatShowEarlier": {
+    "description": "Button at the top of a chat transcript that loads an older page of messages."
+  },
+  "memoryServerOff": "Pamäte sú na tomto serveri vypnuté.",
+  "ttsVoiceRequiresNetwork": "Vyžaduje sieť",
+  "voiceCallPowerSaveBlocked": "Úsporný režim môže blokovať rozpoznávanie reči v zariadení. Vypnite úsporný režim alebo prepnite prevod reči na text na Server.",
   "largeResponseSafeMode": "Dlhá odpoveď · obyčajný text (história zachovaná)",
   "largeResponseFirstPage": "Prvá",
   "largeResponseLatestPage": "Najnovšia"

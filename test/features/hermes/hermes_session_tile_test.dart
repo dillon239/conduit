@@ -1190,6 +1190,112 @@ void main() {
       });
     }
 
+    testWidgets('a session the native drawer names by id says whether it '
+        'opened, failed or was overtaken', (tester) async {
+      Future<(BuildContext, WidgetRef, ProviderContainer)> pump(
+        _FakeHermesApiService service,
+      ) async {
+        final container = ProviderContainer(
+          retry: (retryCount, error) => null,
+          overrides: [
+            secureStorageProvider.overrideWithValue(
+              FlutterSecureKeyValueStore(),
+            ),
+            hermesApiServiceProvider.overrideWithValue(service),
+            modelsProvider.overrideWith(_FailingModels.new),
+            authStateManagerProvider.overrideWith(
+              _SignedOutAuthStateManager.new,
+            ),
+            reviewerModeProvider.overrideWithValue(false),
+          ],
+        );
+        addTearDown(container.dispose);
+        late BuildContext actionContext;
+        late WidgetRef widgetRef;
+        final router = GoRouter(
+          routes: [
+            GoRoute(
+              path: '/',
+              builder: (context, state) => Consumer(
+                builder: (context, ref, child) {
+                  actionContext = context;
+                  widgetRef = ref;
+                  return const Scaffold(body: SizedBox.shrink());
+                },
+              ),
+            ),
+            GoRoute(
+              path: Routes.chat,
+              builder: (context, state) =>
+                  const Scaffold(body: SizedBox.shrink()),
+            ),
+          ],
+        );
+        addTearDown(router.dispose);
+        NavigationService.attachRouter(router);
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: MaterialApp.router(
+              routerConfig: router,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        return (actionContext, widgetRef, container);
+      }
+
+      var (context, ref, container) = await pump(_FakeHermesApiService());
+      check(
+        await openHermesSessionById(context, ref, 'session-1'),
+      ).equals(HermesSessionOpenOutcome.opened);
+      check(
+        container.read(activeConversationProvider)?.id,
+      ).equals('local:hermes_session-1');
+      await tester.pumpAndSettle();
+
+      (context, ref, container) = await pump(
+        _FakeHermesApiService(messagesError: StateError('socket closed')),
+      );
+      check(
+        await openHermesSessionById(context, ref, 'session-1'),
+      ).equals(HermesSessionOpenOutcome.failed);
+      await tester.pumpAndSettle();
+
+      final gate = Completer<void>();
+      final held = _FakeHermesApiService(messagesGate: gate);
+      (context, ref, container) = await pump(held);
+      final first = openHermesSessionById(context, ref, 'session-1');
+      await held.messagesStarted.future;
+      final second = openHermesSessionById(context, ref, 'session-2');
+      gate.complete();
+      check(await first).equals(HermesSessionOpenOutcome.overtaken);
+      check(await second).equals(HermesSessionOpenOutcome.opened);
+      await tester.pumpAndSettle();
+
+      // The person went somewhere else while the session was read: it does
+      // not open over that.
+      final waiting = Completer<void>();
+      final slow = _FakeHermesApiService(messagesGate: waiting);
+      (context, ref, container) = await pump(slow);
+      var wanted = true;
+      final late = openHermesSessionById(
+        context,
+        ref,
+        'session-1',
+        stillWanted: () => wanted,
+      );
+      await slow.messagesStarted.future;
+      wanted = false;
+      waiting.complete();
+      check(await late).equals(HermesSessionOpenOutcome.overtaken);
+      check(container.read(activeConversationProvider)).isNull();
+      check(container.read(hermesActiveSessionProvider)).isNull();
+      await tester.pumpAndSettle();
+    });
+
     test('server-provided detail is bounded and stripped of control text', () {
       final message = hermesSessionLoadFailureMessage(
         l10n,
@@ -1411,6 +1517,263 @@ void main() {
       ).length.equals(1);
     },
   );
+
+  testWidgets(
+    'HermesSessionTile opens on the latest tail page, shows loading state, and cancels on switch',
+    (tester) async {
+      final firstPageGate = Completer<void>();
+      final firstPageRequested = Completer<void>();
+      var firstCancelled = false;
+      final requestedQueries = <Map<String, String>>[];
+
+      final service = HermesDesktopApiService(
+        config: HermesConfig(
+          enabled: true,
+          baseUrl: 'https://hermes.example',
+          mode: HermesBackendMode.desktopGateway,
+          desktopCredentials: HermesDesktopCredentials(legacyToken: 'token'),
+        ),
+        dio: Dio()
+          ..httpClientAdapter = _ScriptedTileAdapter((options, cancelFuture) async {
+            if (options.path.endsWith('/api/status')) {
+              return ResponseBody.fromString(
+                jsonEncode({'auth_required': false, 'gateway_running': true}),
+                200,
+                headers: {
+                  Headers.contentTypeHeader: [Headers.jsonContentType],
+                },
+              );
+            }
+            if (options.path.contains('/messages')) {
+              requestedQueries.add(
+                Map<String, String>.from(options.uri.queryParameters),
+              );
+              if (options.path.contains('/sess-slow/messages')) {
+                if (!firstPageRequested.isCompleted) {
+                  firstPageRequested.complete();
+                }
+                unawaited(
+                  cancelFuture?.then((_) {
+                    firstCancelled = true;
+                    if (!firstPageGate.isCompleted) {
+                      firstPageGate.complete();
+                    }
+                  }),
+                );
+                await firstPageGate.future;
+              }
+              final limit = int.parse(
+                options.uri.queryParameters['limit'] ?? '50',
+              );
+              final rows = [
+                for (var i = 1; i <= limit; i++)
+                  {
+                    'id': 100 + i,
+                    'role': i.isOdd ? 'user' : 'assistant',
+                    'content': 'Tail $i',
+                  },
+              ];
+              return ResponseBody.fromString(
+                jsonEncode({
+                  'session_id': 'sess-fast',
+                  'messages': rows,
+                  'pagination': {
+                    'limit': limit,
+                    'offset': 0,
+                    'order': 'latest',
+                    'returned': rows.length,
+                  },
+                }),
+                200,
+                headers: {
+                  Headers.contentTypeHeader: [Headers.jsonContentType],
+                },
+              );
+            }
+            return ResponseBody.fromString('{}', 404);
+          }),
+        rpc: HermesDesktopRpcClient(
+          channelFactory: (_, _, {httpClient}) {
+            final incoming = StreamController<dynamic>.broadcast();
+            final channel = _TileWsChannel();
+            final sink = _TileWsSink();
+            when(() => channel.ready).thenAnswer((_) async {});
+            when(() => channel.stream).thenAnswer((_) {
+              scheduleMicrotask(() {
+                if (!incoming.isClosed) {
+                  incoming.add(
+                    jsonEncode({
+                      'jsonrpc': '2.0',
+                      'method': 'event',
+                      'params': {
+                        'type': 'gateway.ready',
+                        'payload': {
+                          'session_authority': true,
+                          'heartbeat': false,
+                        },
+                      },
+                    }),
+                  );
+                }
+              });
+              return incoming.stream;
+            });
+            when(() => channel.sink).thenReturn(sink);
+            when(() => sink.close(any(), any())).thenAnswer((_) => incoming.close());
+            when(() => sink.add(any())).thenAnswer((invocation) {
+              final raw = invocation.positionalArguments.single as String;
+              final frame = jsonDecode(raw) as Map<String, dynamic>;
+              final id = frame['id'];
+              final method = frame['method'];
+              if (id == null) return;
+              if (method == 'session.resume') {
+                final params = frame['params'] as Map<String, dynamic>;
+                final sid = params['session_id']?.toString() ?? 'sess-fast';
+                scheduleMicrotask(
+                  () => incoming.add(
+                    jsonEncode({
+                      'jsonrpc': '2.0',
+                      'id': id,
+                      'result': {
+                        'session_id': sid,
+                        'stored_session_id': sid,
+                        'running': false,
+                        'messages': const <Object?>[],
+                        'info': {'desktop_protocol': 2},
+                      },
+                    }),
+                  ),
+                );
+                return;
+              }
+              scheduleMicrotask(
+                () => incoming.add(
+                  jsonEncode({'jsonrpc': '2.0', 'id': id, 'result': const {}}),
+                ),
+              );
+            });
+            return channel;
+          },
+        ),
+      );
+      addTearDown(service.close);
+
+      final router = GoRouter(
+        initialLocation: '/',
+        routes: [
+          GoRoute(
+            path: '/',
+            builder: (context, state) => Scaffold(
+              body: Column(
+                children: const [
+                  HermesSessionTile(
+                    session: HermesSessionSummary(
+                      id: 'sess-slow',
+                      title: 'Long Slow Session',
+                    ),
+                  ),
+                  HermesSessionTile(
+                    session: HermesSessionSummary(
+                      id: 'sess-fast',
+                      title: 'Fast Tail Session',
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          GoRoute(
+            path: Routes.chat,
+            builder: (context, state) => const Scaffold(body: Text('ChatView')),
+          ),
+        ],
+      );
+      NavigationService.attachRouter(router);
+      addTearDown(router.dispose);
+
+      final container = ProviderContainer(
+        overrides: [
+          secureStorageProvider.overrideWithValue(FlutterSecureKeyValueStore()),
+          authStateManagerProvider.overrideWith(_SignedOutAuthStateManager.new),
+          hermesConfigProvider.overrideWith(
+            () => _FixedHermesConfigController(service.config),
+          ),
+          hermesApiServiceProvider.overrideWithValue(service),
+          modelsProvider.overrideWith(
+            () => _TestModels([hermesSyntheticModel(name: 'Hermes')]),
+          ),
+          selectedModelProvider.overrideWith(
+            () => _SeededSelectedModel(hermesSyntheticModel(name: 'Hermes')),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp.router(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            routerConfig: router,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Tap the slow session: loading state appears on its tile while pending.
+      await tester.tap(find.text('Long Slow Session'));
+      await tester.pump();
+      for (var i = 0; i < 20 && !firstPageRequested.isCompleted; i++) {
+        await tester.pump(const Duration(milliseconds: 20));
+      }
+      check(firstPageRequested.isCompleted).isTrue();
+      await tester.pump();
+      check(container.read(hermesOpeningSessionIdProvider)).equals('sess-slow');
+
+      // Tap the fast session before the slow one finishes: cancels the first
+      // request's CancelToken and opens immediately on the single tail page.
+      await tester.tap(find.text('Fast Tail Session'));
+      await tester.pumpAndSettle();
+      if (!firstPageGate.isCompleted) firstPageGate.complete();
+      for (var i = 0;
+          i < 20 && container.read(hermesOpeningSessionIdProvider) != null;
+          i++) {
+        await tester.pump(const Duration(milliseconds: 20));
+      }
+
+      check(firstCancelled).isTrue();
+      check(container.read(hermesOpeningSessionIdProvider)).isNull();
+      check(container.read(hermesActiveSessionProvider)).equals('sess-fast');
+      final paging = container.read(hermesTranscriptPagingProvider);
+      check(paging).isNotNull();
+      check(paging!.sessionId).equals('sess-fast');
+      check(paging.hasOlder).isTrue();
+      check(paging.nextOffset).equals(50);
+      check(requestedQueries.last['order']).equals('latest');
+      check(requestedQueries.last['limit']).equals('50');
+      check(find.text('ChatView').evaluate()).length.equals(1);
+    },
+  );
+}
+
+final class _ScriptedTileAdapter implements HttpClientAdapter {
+  _ScriptedTileAdapter(this._handler);
+
+  final Future<ResponseBody> Function(
+    RequestOptions options,
+    Future<void>? cancelFuture,
+  ) _handler;
+
+  @override
+  void close({bool force = false}) {}
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) => _handler(options, cancelFuture);
 }
 
 final class _TileWsChannel extends Mock implements WebSocketChannel {}

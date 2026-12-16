@@ -415,7 +415,7 @@ List<AssistantBlock> assistantMessageBlocks(
   return _assemble(
     content: content ?? message.content,
     streaming: isStreaming,
-    live: isStreaming ? live : null,
+    live: live,
     files: message.files,
     embeds: message.embeds,
     output: message.output,
@@ -526,13 +526,17 @@ List<AssistantBlock> _assemble({
   final tail = split?.tailFor(content, streaming: streaming);
   if (split != null && tail != null) {
     blocks.addAll(
-      live?._headBlocks(split, sourceNumbers) ??
+      live?._headBlocks(split, sourceNumbers, streaming: streaming) ??
           split.headBlocks(streaming: streaming, sourceNumbers: sourceNumbers),
     );
     final text = assistantDisplayContent(tail);
     if (text.trim().isNotEmpty) {
       final markdown = live != null
-          ? live.blocks(text, sourceNumbers: sourceNumbers)
+          ? live.blocks(
+              text,
+              sourceNumbers: sourceNumbers,
+              streaming: streaming,
+            )
           : plainMarkdownContentBlocks(
               text,
               streaming: streaming,
@@ -544,7 +548,11 @@ List<AssistantBlock> _assemble({
     final text = assistantDisplayContent(content);
     if (text.trim().isNotEmpty) {
       final markdown = live != null
-          ? live.blocks(text, sourceNumbers: sourceNumbers)
+          ? live.blocks(
+              text,
+              sourceNumbers: sourceNumbers,
+              streaming: streaming,
+            )
           : plainMarkdownContentBlocks(
               text,
               streaming: streaming,
@@ -696,7 +704,34 @@ List<MessageBlock> plainMarkdownContentBlocks(
 /// Falls back to a whole parse each frame when the text was replaced rather
 /// than extended, when the sources' numbers changed, and when it holds a
 /// link reference definition (whose removal reflows the whole message).
+/// Immutable snapshot of [StreamingContentBlocks]'s closed prefix, so a final
+/// synchronous parse on another isolate can reuse the closed stretch without
+/// re-parsing it.
+final class StreamingContentPrefix {
+  const StreamingContentPrefix({
+    required this.prefix,
+    required this.blocks,
+    required this.sourceNumbers,
+  });
+
+  final String prefix;
+  final List<MessageBlock> blocks;
+  final List<int> sourceNumbers;
+
+  StreamingContentBlocks toStreamingBlocks() =>
+      StreamingContentBlocks.fromClosedPrefix(this);
+}
+
 final class StreamingContentBlocks {
+  StreamingContentBlocks();
+
+  /// Restores a previously closed prefix snapshot (used for finalizing a turn
+  /// with `streaming: false` without re-parsing what is already closed).
+  StreamingContentBlocks.fromClosedPrefix(StreamingContentPrefix snapshot)
+    : _prefix = snapshot.prefix,
+      _prefixBlocks = snapshot.blocks,
+      _sourceNumbers = snapshot.sourceNumbers;
+
   /// The closed stretch: the answer's first [_prefix.length] characters.
   String _prefix = '';
   List<MessageBlock> _prefixBlocks = const <MessageBlock>[];
@@ -708,12 +743,22 @@ final class StreamingContentBlocks {
   @visibleForTesting
   int get closedLength => _prefix.length;
 
+  /// Snapshot of the closed prefix, or null while nothing is closed yet.
+  StreamingContentPrefix? get closedPrefix => _prefix.isEmpty
+      ? null
+      : StreamingContentPrefix(
+          prefix: _prefix,
+          blocks: _prefixBlocks,
+          sourceNumbers: _sourceNumbers,
+        );
+
   /// The answer's output cut at its compactions, and the blocks of the
   /// stretch before its last one: kept while the output stays the same, so
   /// a frame re-reads only the text after that compaction.
   _CompactionSplit? _split;
   List<AssistantBlock>? _head;
   List<int> _headNumbers = const <int>[];
+  bool _headStreaming = true;
 
   _CompactionSplit? _compactionSplit(List<Map<String, dynamic>> output) {
     final kept = _split;
@@ -724,25 +769,32 @@ final class StreamingContentBlocks {
 
   List<AssistantBlock> _headBlocks(
     _CompactionSplit split,
-    List<int> sourceNumbers,
-  ) {
+    List<int> sourceNumbers, {
+    required bool streaming,
+  }) {
     final kept = _head;
     if (kept != null &&
+        _headStreaming == streaming &&
         const ListEquality<int>().equals(sourceNumbers, _headNumbers)) {
       return kept;
     }
     _headNumbers = sourceNumbers;
+    _headStreaming = streaming;
     return _head = split.headBlocks(
-      streaming: true,
+      streaming: streaming,
       sourceNumbers: sourceNumbers,
     );
   }
 
-  /// [content]'s blocks, as [plainMarkdownContentBlocks] gives them while
-  /// streaming.
+  /// [content]'s blocks, as [plainMarkdownContentBlocks] gives them.
+  ///
+  /// The closed prefix has no open fences, math, HTML or `<details>` sections,
+  /// so its blocks match both streaming and final parses; when [streaming] is
+  /// false (the final snapshot of a turn), only the unclosed tail re-parses.
   List<MessageBlock> blocks(
     String content, {
     required List<int> sourceNumbers,
+    bool streaming = true,
   }) {
     final references =
         ConduitMarkdownPreprocessor.hasLinkReferenceDefinitionLine(content);
@@ -750,17 +802,24 @@ final class StreamingContentBlocks {
         references ||
         !content.startsWith(_prefix)) {
       _reset(sourceNumbers);
-      if (references) return _parse(content);
+      if (references) return _parse(content, streaming: streaming);
     }
 
-    final cut = _scanner.advance(content);
-    if (cut > _prefix.length) {
-      final closed = _parse(content.substring(_prefix.length, cut));
-      _prefixBlocks = _join(_prefixBlocks, closed);
-      _prefix = content.substring(0, cut);
+    if (streaming) {
+      final cut = _scanner.advance(content);
+      if (cut > _prefix.length) {
+        final closed = _parse(
+          content.substring(_prefix.length, cut),
+          streaming: true,
+        );
+        _prefixBlocks = _join(_prefixBlocks, closed);
+        _prefix = content.substring(0, cut);
+      }
     }
     final tail = content.substring(_prefix.length);
-    return List<MessageBlock>.unmodifiable(_join(_prefixBlocks, _parse(tail)));
+    return List<MessageBlock>.unmodifiable(
+      _join(_prefixBlocks, _parse(tail, streaming: streaming)),
+    );
   }
 
   void _reset(List<int> sourceNumbers) {
@@ -770,11 +829,12 @@ final class StreamingContentBlocks {
     _scanner = _CutScanner();
   }
 
-  List<MessageBlock> _parse(String content) => plainMarkdownContentBlocks(
-    content,
-    streaming: true,
-    sourceNumbers: _sourceNumbers,
-  );
+  List<MessageBlock> _parse(String content, {required bool streaming}) =>
+      plainMarkdownContentBlocks(
+        content,
+        streaming: streaming,
+        sourceNumbers: _sourceNumbers,
+      );
 
   /// [before] then [after], as one parse of both would give them: text on
   /// either side of a cut is one block. (A cut never falls right before a

@@ -7,8 +7,13 @@ extension HermesDesktopGatewaySettings on HermesDesktopApiService {
   /// be read.
   Future<List<HermesGatewaySetting>> gatewaySettings() async {
     final config = await _gatewayConfig();
+    final asWritten = await _gatewayConfig(asWritten: true);
     final timeZones = await _gatewayTimeZones();
-    return readHermesGatewaySettings(config, timeZones: timeZones);
+    return readHermesGatewaySettings(
+      config,
+      asWritten: asWritten,
+      timeZones: timeZones,
+    );
   }
 
   /// Sets [key] to [value], if it still holds [seen] (what was shown when
@@ -93,12 +98,25 @@ extension HermesDesktopGatewaySettings on HermesDesktopApiService {
     String key,
     HermesGatewaySettingValue value,
     bool Function()? stillCurrent,
-  ) async {
+  ) => _sendGatewayConfig(
+    hermesGatewaySettingPatch(key, value),
+    key: key,
+    stillCurrent: stillCurrent,
+  );
+
+  /// Sends [patch] (only the keys it holds) to PUT `/api/config`, once:
+  /// how the request ended, or null when [stillCurrent] withdrew it
+  /// unsent. Only [key] and a status reach the log.
+  Future<HermesGatewaySettingSend?> _sendGatewayConfig(
+    Map<String, Object?> patch, {
+    required String key,
+    bool Function()? stillCurrent,
+  }) async {
     try {
       await _requestJson(
         'PUT',
         '/api/config',
-        body: {'config': hermesGatewaySettingPatch(key, value)},
+        body: {'config': patch},
         resend: false,
         dashboardBeforeSend: stillCurrent,
         beforeNativeSend: stillCurrent,
@@ -129,20 +147,31 @@ extension HermesDesktopGatewaySettings on HermesDesktopApiService {
   }
 
   Future<HermesGatewaySetting> _gatewaySetting(String key) async {
-    final config = await _gatewayConfig();
+    // Only the read the setting is taken from: the other is never a
+    // stand-in for it.
+    final config = await _gatewayConfig(
+      asWritten: hermesGatewaySettingsReadAsWritten.contains(key),
+    );
     final timeZones = key == HermesGatewaySettingKeys.timezone
         ? await _gatewayTimeZones()
         : const <String>[];
     return readHermesGatewaySettings(
       config,
+      asWritten: config,
       timeZones: timeZones,
     ).firstWhere((setting) => setting.key == key);
   }
 
-  /// The gateway's config merged with its defaults. It holds secrets: it
-  /// never leaves this file except through [readHermesGatewaySettings].
-  Future<Map<String, Object?>> _gatewayConfig() async {
-    final reply = await _requestJson('GET', '/api/config');
+  /// The gateway's config merged with its defaults, with each `${NAME}`
+  /// reference expanded; or, [asWritten], as written, references kept as
+  /// text. It holds secrets: it never leaves this file except through
+  /// [readHermesGatewaySettings].
+  Future<Map<String, Object?>> _gatewayConfig({bool asWritten = false}) async {
+    final reply = await _requestJson(
+      'GET',
+      '/api/config',
+      query: asWritten ? const {'include_defaults': false} : null,
+    );
     if (reply is! Map) {
       throw const FormatException('Hermes answered its settings without a map.');
     }

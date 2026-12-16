@@ -40,6 +40,7 @@ final class HermesGatewaySettingSpec {
     this.choices = const <String>[],
     this.min,
     this.max,
+    this.zeroIsAutomatic = false,
   });
 
   /// The dotted key in `config.yaml` (`approvals.mode`).
@@ -53,6 +54,10 @@ final class HermesGatewaySettingSpec {
   /// A number's bounds, inclusive.
   final int? min;
   final int? max;
+
+  /// A number whose 0 means "the gateway decides" (allowed beside the
+  /// bounds).
+  final bool zeroIsAutomatic;
 }
 
 /// The keys of the settings (the one place they are named).
@@ -68,6 +73,12 @@ abstract final class HermesGatewaySettingKeys {
   static const checkpoints = 'checkpoints.enabled';
   static const autoArchive = 'sessions.auto_archive';
   static const autoArchiveDays = 'sessions.auto_archive_days';
+
+  /// The context window override; the gateway's GET `/api/config` gives
+  /// `model.context_length` under this name, 0 for automatic.
+  static const contextLength = 'model_context_length';
+  static const reasoningEffort = 'agent.reasoning_effort';
+  static const serviceTier = 'agent.service_tier';
 }
 
 /// The settings, in the order they are shown.
@@ -122,6 +133,37 @@ const List<HermesGatewaySettingSpec> hermesGatewaySettings = [
     min: 1,
     max: 3650,
   ),
+  // The default model's (Model).
+  HermesGatewaySettingSpec(
+    HermesGatewaySettingKeys.contextLength,
+    HermesGatewaySettingKind.number,
+    min: 1024,
+    max: 10000000,
+    zeroIsAutomatic: true,
+  ),
+  // Absent ('') until set: Hermes then uses medium.
+  HermesGatewaySettingSpec(
+    HermesGatewaySettingKeys.reasoningEffort,
+    HermesGatewaySettingKind.choice,
+    choices: [
+      '',
+      'none',
+      'minimal',
+      'low',
+      'medium',
+      'high',
+      'xhigh',
+      'max',
+      'ultra',
+    ],
+  ),
+  // Every tier the gateway takes; Conduit offers '' and 'fast', and shows
+  // the others as they are stored.
+  HermesGatewaySettingSpec(
+    HermesGatewaySettingKeys.serviceTier,
+    HermesGatewaySettingKind.choice,
+    choices: ['', 'normal', 'fast', 'auto', 'cold', 'priority', 'ultrafast'],
+  ),
 ];
 
 /// The spec for [key], or null for a key Conduit does not edit.
@@ -159,8 +201,8 @@ const List<String> hermesBuiltinPersonalities = [
 /// An unreadable value carries a [fingerprint] of what the gateway holds,
 /// so a change made where it was shown is refused if the gateway now holds
 /// another unreadable value. It is a hash of the one key's own value; the
-/// keys listed here are display, safety and archiving choices, never
-/// credentials, so it carries no secret.
+/// keys listed here are display, safety, archiving and model-default
+/// choices, never credentials, so it carries no secret.
 @immutable
 final class HermesGatewaySettingValue {
   const HermesGatewaySettingValue._(
@@ -256,12 +298,24 @@ enum HermesGatewaySettingProblem {
   notAllowed,
 }
 
+/// The settings read only from the config as written
+/// (`GET /api/config?include_defaults=false`), never from [config]: their
+/// values are sent back whole, and the merged read expands each `${NAME}`
+/// reference to its value, which Hermes keeps as a reference again only
+/// where it is unchanged at the same place. So a list built from the
+/// merged read writes a secret as plain text once an item moves.
+const hermesGatewaySettingsReadAsWritten = {
+  HermesGatewaySettingKeys.commandAllowlist,
+};
+
 /// Reads the settings out of the gateway's `GET /api/config` reply
-/// ([config], merged with defaults), with each choice's names: the time
-/// zones from [timeZones] (the schema's `timezone` options). Nothing else
-/// of [config] is kept.
+/// ([config], merged with defaults), those in
+/// [hermesGatewaySettingsReadAsWritten] out of [asWritten] (the config as
+/// written), with each choice's names: the time zones from [timeZones] (the
+/// schema's `timezone` options). Nothing else of either is kept.
 List<HermesGatewaySetting> readHermesGatewaySettings(
   Map<String, Object?> config, {
+  required Map<String, Object?> asWritten,
   required List<String> timeZones,
 }) {
   final custom = switch (_at(config, 'agent.personalities')) {
@@ -271,7 +325,14 @@ List<HermesGatewaySetting> readHermesGatewaySettings(
   };
   return [
     for (final spec in hermesGatewaySettings)
-      _settingFrom(spec, _at(config, spec.key), timeZones, custom),
+      _settingFrom(
+        spec,
+        hermesGatewaySettingsReadAsWritten.contains(spec.key)
+            ? _asWritten(spec, asWritten)
+            : _at(config, spec.key),
+        timeZones,
+        custom,
+      ),
   ];
 }
 
@@ -323,8 +384,10 @@ HermesGatewaySettingValue _valueOf(
           ? HermesGatewaySettingValue.flag(stored)
           : HermesGatewaySettingValue.unreadableFrom(stored);
     case HermesGatewaySettingKind.choice:
-      // A blank personality or time zone may be stored as null.
-      if (stored == null && spec.choices.isEmpty) {
+      // A blank personality or time zone may be stored as null, and an
+      // effort never set is absent.
+      if (stored == null &&
+          (spec.choices.isEmpty || spec.choices.contains(''))) {
         return const HermesGatewaySettingValue.text('');
       }
       return stored is String
@@ -342,6 +405,28 @@ HermesGatewaySettingValue _valueOf(
       }
       return HermesGatewaySettingValue.unreadableFrom(stored);
   }
+}
+
+/// What the config as written holds for [spec]: a key it doesn't hold
+/// (most installs, for the always-allowed commands) is what Hermes then
+/// uses, by the setting's kind; a value it does hold, as it is.
+Object? _asWritten(
+  HermesGatewaySettingSpec spec,
+  Map<String, Object?> asWritten,
+) {
+  final parts = spec.key.split('.');
+  Object? holder = asWritten;
+  for (final part in parts.take(parts.length - 1)) {
+    holder = holder is Map ? holder[part] : null;
+  }
+  if (holder is Map && holder.containsKey(parts.last)) {
+    return holder[parts.last];
+  }
+  return switch (spec.kind) {
+    HermesGatewaySettingKind.commandList => const <Object?>[],
+    // No other kind is read as written yet; one that is states its own.
+    _ => null,
+  };
 }
 
 Object? _at(Map<String, Object?> config, String key) {
@@ -375,6 +460,7 @@ HermesGatewaySettingProblem? hermesGatewaySettingProblem(
           : HermesGatewaySettingProblem.notAllowed;
     case HermesGatewaySettingKind.number:
       final number = value.number;
+      if (number == 0 && spec.zeroIsAutomatic) return null;
       if (number == null ||
           (spec.min != null && number < spec.min!) ||
           (spec.max != null && number > spec.max!)) {

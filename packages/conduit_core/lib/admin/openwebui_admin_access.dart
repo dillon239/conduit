@@ -1,8 +1,10 @@
 import 'package:riverpod/riverpod.dart';
 
+import 'package:conduit_core/admin/openwebui_admin_permissions.dart';
 import 'package:conduit_core/admin/openwebui_admin_users.dart';
 import 'package:conduit_core/features/auth/providers/unified_auth_providers.dart';
 import 'package:conduit_core/providers/app_providers.dart';
+import 'package:conduit_core/utils/server_version_compat.dart';
 
 /// The role an admin call learned from `/api/v1/auths/`, for the session it
 /// learned it in ([openWebUiAuthSessionEpochProvider]).
@@ -42,4 +44,43 @@ final openWebUiAdminPanelOfferedProvider = Provider<bool>((ref) {
       ? observed.role
       : ref.watch(currentUserProvider2)?.role;
   return openWebUiAdminPanelOffered(role: role);
+});
+
+/// Whether the admin panel offers groups: to an admin, unless a config
+/// known to be [activeServerId]'s reports a version older than
+/// [ServerVersionCompat.adminGroupsVersion]. A version not read yet, read
+/// for another server, or not understood doesn't hide them (as the app's
+/// other version gates fail open); one that arrives later decides.
+bool openWebUiAdminGroupsOffered({
+  required bool panel,
+  required String? activeServerId,
+  required String? configServerId,
+  required String? version,
+}) {
+  if (!panel) return false;
+  if (activeServerId == null || configServerId != activeServerId) return true;
+  return ServerVersionCompat.isAtLeast(
+    version,
+    ServerVersionCompat.adminGroupsVersion,
+  );
+}
+
+/// The permission switches hidden with their server feature, for the
+/// account in use ([openWebUiPermissionsHidden]).
+final openWebUiPermissionsHiddenProvider = Provider<Set<(String, String)>>(
+  (ref) => openWebUiPermissionsHidden(
+    config: ref.watch(backendConfigProvider).asData?.value,
+    activeServerId: ref.watch(activeServerProvider).asData?.value?.id,
+  ),
+);
+
+/// [openWebUiAdminGroupsOffered] for the account in use.
+final openWebUiAdminGroupsOfferedProvider = Provider<bool>((ref) {
+  final config = ref.watch(backendConfigProvider).asData?.value;
+  return openWebUiAdminGroupsOffered(
+    panel: ref.watch(openWebUiAdminPanelOfferedProvider),
+    activeServerId: ref.watch(activeServerProvider).asData?.value?.id,
+    configServerId: config?.serverId,
+    version: config?.version,
+  );
 });
