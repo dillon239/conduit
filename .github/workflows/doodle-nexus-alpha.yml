@@ -66,12 +66,34 @@ jobs:
           trap 'rm -f "$DOODLE_NEXUS_KEYSTORE"' EXIT
           printf '%s' "$NEXUS_KEYSTORE_B64" | base64 --decode > "$DOODLE_NEXUS_KEYSTORE"
           unset NEXUS_KEYSTORE_B64
+          normalize_digest() { tr -d '[:space:]:' | tr '[:upper:]' '[:lower:]'; }
+          expected="$(printf '%s' "$NEXUS_CERT_SHA256" | normalize_digest)"
+          [[ "$expected" =~ ^[0-9a-f]{64}$ ]] || { echo 'Invalid configured Nexus certificate fingerprint'; exit 1; }
+          key_digest="$(keytool -exportcert -keystore "$DOODLE_NEXUS_KEYSTORE" -alias doodle-nexus -storepass:env DOODLE_NEXUS_KEYSTORE_PASSWORD | openssl dgst -sha256 -r | awk '{print $1}' | normalize_digest)"
+          test "$key_digest" = "$expected" || { echo "Configured signing key does not match pinned Nexus certificate (key: $key_digest; expected: $expected)"; exit 1; }
+          echo "Verified signing key certificate: $key_digest"
           flutter build apk --debug --target-platform android-arm64 --build-number "$((10000 + GITHUB_RUN_NUMBER))"
           signer="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)"
           test -x "$signer"
-          result="$("$signer" verify --print-certs build/app/outputs/flutter-apk/app-debug.apk)"
-          actual="$(printf '%s\n' "$result" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')"
-          test "${actual,,}" = "${NEXUS_CERT_SHA256,,}" || { echo 'APK signing certificate mismatch'; exit 1; }
+          apk=build/app/outputs/flutter-apk/app-debug.apk
+          apk_digest() {
+            local result count
+            result="$("$signer" verify --print-certs "$1")" || return 1
+            count="$(printf '%s\n' "$result" | grep -Ec '^Signer #[0-9]+ certificate SHA-256 digest:' || true)"
+            test "$count" = 1 || return 1
+            printf '%s\n' "$result" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | normalize_digest
+          }
+          actual="$(apk_digest "$apk" || true)"
+          if [[ "$actual" != "$expected" ]]; then
+            echo "Gradle APK signer did not match pinned Nexus identity (actual: ${actual:-unavailable}); explicitly signing final APK with verified persistent key."
+            signed="$RUNNER_TEMP/nexus-signed.apk"
+            "$signer" sign --ks "$DOODLE_NEXUS_KEYSTORE" --ks-key-alias doodle-nexus --ks-pass env:DOODLE_NEXUS_KEYSTORE_PASSWORD --key-pass env:DOODLE_NEXUS_KEYSTORE_PASSWORD --out "$signed" "$apk"
+            actual="$(apk_digest "$signed")"
+            test "$actual" = "$expected" || { echo "Final APK certificate mismatch (actual: $actual; expected: $expected)"; exit 1; }
+            mv "$signed" "$apk"
+          fi
+          actual="$(apk_digest "$apk")"
+          test "$actual" = "$expected" || { echo "APK signing certificate mismatch (actual: $actual; expected: $expected)"; exit 1; }
           echo "Verified Nexus signing certificate: $actual"
       - name: Upload test APK
         uses: actions/upload-artifact@v4
