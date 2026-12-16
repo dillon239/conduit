@@ -5,6 +5,8 @@ import 'package:conduit/shared/theme/app_theme.dart';
 import 'package:conduit/shared/theme/tweakcn_themes.dart';
 import 'package:conduit/shared/widgets/markdown/renderer/details_group_widget.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:conduit/shared/widgets/markdown/renderer/conduit_markdown_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -50,6 +52,50 @@ void main() {
         'name="run_command" arguments="unfinished';
     expect(largeResponseDisplayText(partial),
         'Progress\nTool: run_command (in progress)');
+  });
+
+  test('rich pages preserve fenced code and bound oversized paragraphs', () {
+    final code = '~~~bash\necho hello\n~~~';
+    final pages = largeResponseDisplayPages(
+      '# Heading\n\n**Bold**\n\n$code\n\n' + ('x' * 20000),
+    );
+    expect(pages.first.rich, isTrue);
+    expect(pages.first.text, contains(code));
+    expect(pages.skip(1).every((page) => !page.rich), isTrue);
+    expect(pages.every((page) => page.text.length <= largeResponsePageSize + 1),
+        isTrue);
+  });
+
+  testWidgets('large agent answer uses actual Markdown rendering', (tester) async {
+    final payload = 'x' * 140000;
+    final raw = '<details type="tool_calls" done="true" name="write_file" '
+        'result="&quot;$payload&quot;">\n'
+        '<summary>Tool Executed</summary>\n</details>\n\n'
+        '## Run it\n\n**Completed**\n\n~~~bash\necho hello\n~~~';
+    expect(needsLargeResponseView(raw), isTrue);
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.light(TweakcnThemes.t3Chat),
+          localizationsDelegates: conduitLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: LargeResponseView(content: raw, isStreaming: false),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(ConduitMarkdownWidget), findsOneWidget);
+    expect(find.text('Run it', findRichText: true), findsOneWidget);
+    expect(find.text('Completed', findRichText: true), findsOneWidget);
+    expect(find.textContaining('echo hello', findRichText: true), findsWidgets);
+    expect(find.textContaining('## Run it', findRichText: true), findsNothing);
+    expect(find.textContaining('&quot;', findRichText: true), findsNothing);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
   });
 
   test('page boundaries preserve surrogate pairs and empty content', () {

@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:conduit/l10n/app_localizations.dart';
 import 'package:conduit/shared/widgets/platform_ui/platform_ui.dart';
+import 'package:conduit/shared/widgets/markdown/renderer/block_renderer.dart';
+import 'package:conduit/shared/widgets/markdown/renderer/conduit_markdown_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Keep the rich renderer away from unusually large single answers.
@@ -85,6 +87,71 @@ String largeResponseDisplayText(String content) {
   return lines.join('\n');
 }
 
+/// Split the projected transcript at paragraph boundaries when possible.
+/// An oversized paragraph or code block keeps a bounded plain-text fallback,
+/// rather than passing a partial Markdown structure to the rich renderer.
+class LargeResponseDisplayPage {
+  const LargeResponseDisplayPage(this.text, {required this.rich});
+  final String text;
+  final bool rich;
+}
+
+List<LargeResponseDisplayPage> largeResponseDisplayPages(String content) {
+  final pages = <LargeResponseDisplayPage>[];
+  final buffer = StringBuffer();
+  void flush() {
+    if (buffer.isEmpty) return;
+    pages.add(LargeResponseDisplayPage(buffer.toString(), rich: true));
+    buffer.clear();
+  }
+
+  // Keep paragraphs together and never split a fenced code block between
+  // rich pages. A block bigger than the limit uses bounded literal pages.
+  final blocks = <String>[];
+  final block = StringBuffer();
+  String? fence;
+  for (final line in content.split('\n')) {
+    if (block.isNotEmpty) block.write('\n');
+    block.write(line);
+    final delimiter = _activityFence.firstMatch(line)?.group(1);
+    if (fence != null) {
+      if (delimiter != null &&
+          delimiter[0] == fence[0] &&
+          delimiter.length >= fence.length &&
+          line.trim() == delimiter) {
+        fence = null;
+      }
+    } else if (delimiter != null) {
+      fence = delimiter;
+    }
+    if (fence == null && line.trim().isEmpty) {
+      blocks.add(block.toString());
+      block.clear();
+    }
+  }
+  if (block.isNotEmpty) blocks.add(block.toString());
+
+  for (final text in blocks) {
+    if (text.length > largeResponsePageSize) {
+      flush();
+      for (var page = 0; page < largeResponsePageCount(text); page++) {
+        pages.add(LargeResponseDisplayPage(
+          largeResponsePage(text, page),
+          rich: false,
+        ));
+      }
+      continue;
+    }
+    if (buffer.length + text.length + 2 > largeResponsePageSize) flush();
+    if (buffer.isNotEmpty) buffer.write('\n');
+    buffer.write(text);
+  }
+  flush();
+  return pages.isEmpty
+      ? const [LargeResponseDisplayPage('', rich: false)]
+      : pages;
+}
+
 /// Presentation only: the canonical message and its tool output remain intact.
 class LargeResponseView extends StatefulWidget {
   const LargeResponseView({
@@ -102,11 +169,25 @@ class LargeResponseView extends StatefulWidget {
 
 class _LargeResponseViewState extends State<LargeResponseView> {
   late String _snapshot = widget.content;
-  late String _displaySnapshot = largeResponseDisplayText(_snapshot);
+  late List<LargeResponseDisplayPage> _pages = _projectPages(_snapshot);
+
+  List<LargeResponseDisplayPage> _projectPages(String content) {
+    final display = largeResponseDisplayText(content);
+    // Preserve existing bounded paging for enormous unstructured text.
+    if (!display.contains('\n') && display.length > largeResponsePageSize) {
+      return List.generate(
+        largeResponsePageCount(display),
+        (page) => LargeResponseDisplayPage(
+          largeResponsePage(display, page), rich: false,
+        ),
+      );
+    }
+    return largeResponseDisplayPages(display);
+  }
 
   void _updateSnapshot() {
     _snapshot = widget.content;
-    _displaySnapshot = largeResponseDisplayText(_snapshot);
+    _pages = _projectPages(_snapshot);
   }
 
   int? _selectedPage;
@@ -136,7 +217,7 @@ class _LargeResponseViewState extends State<LargeResponseView> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final count = largeResponsePageCount(_displaySnapshot);
+    final count = _pages.length;
     final last = count - 1;
     final page = (_selectedPage ?? last).clamp(0, last).toInt();
     return Column(
@@ -176,7 +257,14 @@ class _LargeResponseViewState extends State<LargeResponseView> {
             ),
           ],
         ),
-        SelectableText(largeResponsePage(_displaySnapshot, page)),
+        if (_pages[page].rich)
+          ConduitMarkdownWidget(
+            key: ValueKey(page),
+            data: _pages[page].text,
+            heavyBlockPolicy: MarkdownHeavyBlockPolicy.defer,
+          )
+        else
+          SelectableText(_pages[page].text),
       ],
     );
   }
