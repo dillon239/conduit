@@ -25,6 +25,33 @@ void main() {
     expect(needsLargeResponseView('x' * largeResponseLimit), isFalse);
   });
 
+  test('safe mode projects large agent tool calls before paging', () {
+    final payload = 'x' * 8000;
+    final raw = List.generate(
+      116,
+      (i) => '<details type="tool_calls" done="true" name="write_file" '
+          'arguments="&quot;$payload&quot;">\n'
+          '<summary>Tool Executed</summary>\n</details>\nProgress $i',
+    ).join('\n\n') + '\n\nLabPulse completed.';
+    expect(needsLargeResponseView(raw), isTrue);
+    final display = largeResponseDisplayText(raw);
+    expect(display, contains('Tool: write_file (completed)'));
+    expect(display, contains('Progress 115'));
+    expect(display, endsWith('LabPulse completed.'));
+    expect(display, isNot(contains('<details')));
+    expect(display, isNot(contains('&quot;')));
+    expect(largeResponsePageCount(display), 1);
+  });
+
+  test('safe mode preserves fenced examples and hides unfinished activity', () {
+    const example = '~~~html\n<details type="tool_calls">\n</details>\n~~~';
+    expect(largeResponseDisplayText(example), example);
+    const partial = 'Progress\n<details type="tool_calls" done="false" '
+        'name="run_command" arguments="unfinished';
+    expect(largeResponseDisplayText(partial),
+        'Progress\nTool: run_command (in progress)');
+  });
+
   test('page boundaries preserve surrogate pairs and empty content', () {
     final content = '${'x' * (largeResponsePageSize - 1)}😀tail';
     expect(largeResponsePage(content, 0), 'x' * (largeResponsePageSize - 1));
