@@ -21,6 +21,24 @@ const String kAppleOnDeviceModelSymbol = 'iphone';
 /// welcome screen draws it.
 const String kApplePrivateCloudModelSymbol = 'cloud';
 
+/// Doodle-selectable orchestration modes are presented as modes in the UI,
+/// even though Open WebUI exposes them through the model-compatible endpoint.
+const Set<String> kDoodleModeModelIds = <String>{
+  'doodle_freehand',
+  'doodle_hindsight',
+};
+
+bool isDoodleModeModel(Model model) =>
+    kDoodleModeModelIds.contains(model.id.trim().toLowerCase());
+
+String? doodleModeLogoUrl(Model model) {
+  return switch (model.id.trim().toLowerCase()) {
+    'doodle_freehand' => '${kModelLogoUrlScheme}doodle-freehand',
+    'doodle_hindsight' => '${kModelLogoUrlScheme}doodle-hindsight',
+    _ => null,
+  };
+}
+
 /// Returns the symbol name in [url] when it uses [kNativeSymbolUrlScheme].
 String? nativeSymbolNameFromUrl(String? url) {
   final trimmed = url?.trim();
@@ -183,6 +201,7 @@ String? resolveModelIconUrl(ApiService? api, String? rawUrl) {
 /// `/api/v1/models/model/profile/image?id={modelId}`
 String? resolveModelIconUrlForModel(ApiService? api, Model? model) {
   if (model == null) return null;
+  if (doodleModeLogoUrl(model) case final doodleLogo?) return doodleLogo;
   if (isHermesModel(model)) return 'asset:$kHermesModelAvatarAsset';
   // Apple's Foundation Models show where they run -- a phone, a cloud -- as
   // the welcome screen offers them, so the two never share one mark.
