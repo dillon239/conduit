@@ -248,13 +248,17 @@ class ModelSelectorSheetState extends ConsumerState<ModelSelectorSheet> {
       selectedModelId: markedModelId,
       // A terminal's coding agents come last, under their own heading.
       sectionOf: (model) =>
-          libreChatModelSection(model) ??
-          (isTerminalAgentModel(model)
-              ? (label: codingAgents, order: 1 << 20)
-              : null),
-      // An agent leads the list only when pinned or selected, so a short
-      // account list does not lift the agents out from under their heading.
-      fillsFallback: (model) => !isTerminalAgentModel(model),
+          isDoodleModeModel(model)
+              ? (label: 'Doodle Modes', order: -100)
+              : libreChatModelSection(model) ??
+                    (isTerminalAgentModel(model)
+                        ? (label: codingAgents, order: 1 << 20)
+                        : null),
+      // Agents and Doodle orchestration modes only lead the picker when the
+      // user explicitly pins or selects one. They are not ordinary fallback
+      // models, even though their transport is model-compatible.
+      fillsFallback: (model) =>
+          !isTerminalAgentModel(model) && !isDoodleModeModel(model),
     );
     final normalizedQuery = _searchQuery.trim().toLowerCase();
     final moreModels = layout.more
