@@ -72,6 +72,33 @@ void main() {
     });
   });
 
+  group('Doodle modes', () {
+    test('are classified separately from ordinary models', () {
+      const freeHand = Model(id: 'doodle_freehand', name: 'Doodle FreeHand');
+      const hindsight = Model(id: 'doodle_hindsight', name: 'Doodle Hindsight');
+      const ordinary = Model(id: 'qwen3', name: 'Qwen 3');
+
+      check(isDoodleModeModel(freeHand)).isTrue();
+      check(isDoodleModeModel(hindsight)).isTrue();
+      check(isDoodleModeModel(ordinary)).isFalse();
+    });
+
+    test('use bundled Doodle icons instead of the Open WebUI fallback', () {
+      check(
+        resolveModelIconUrlForModel(
+          null,
+          const Model(id: 'doodle_freehand', name: 'Doodle FreeHand'),
+        ),
+      ).equals('${kModelLogoUrlScheme}doodle-freehand');
+      check(
+        resolveModelIconUrlForModel(
+          null,
+          const Model(id: 'doodle_hindsight', name: 'Doodle Hindsight'),
+        ),
+      ).equals('${kModelLogoUrlScheme}doodle-hindsight');
+    });
+  });
+
   group('deriveModelIcon', () {
     Model model({Map<String, dynamic>? metadata, Map<String, dynamic>? caps}) =>
         Model(id: 'm', name: 'M', metadata: metadata, capabilities: caps);
